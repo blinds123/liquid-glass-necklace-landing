@@ -1,0 +1,1 @@
+{"agent":"builder","task":"builder-qa","verdict":"reject","issues":14,"critical":12,"artifacts":{"videos":1,"screenshots":47,"recordings":1,"reports":2,"chains":2},"reviewPath":"./qa/proof//builder-qa-self-review.json"}

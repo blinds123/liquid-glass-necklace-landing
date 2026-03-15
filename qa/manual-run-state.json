@@ -1,0 +1,29 @@
+{
+  "run_id": "teddy-20260312-091345",
+  "entrypoint": "/teddy",
+  "product_name": "Template Product",
+  "status": "running",
+  "current_phase": "research",
+  "owner": "jerry-orchestrator",
+  "retry_counts": {
+    "subagent": 0,
+    "department_head": 0
+  },
+  "artifacts": [],
+  "blocking_reason": "",
+  "next_action": "dispatch bounded research lane",
+  "history": [
+    {
+      "timestamp": "2026-03-12T09:13:45.912551+00:00",
+      "event": "run_initialized",
+      "owner": "rex",
+      "details": "Initialized Teddy run state for Template Product"
+    },
+    {
+      "timestamp": "2026-03-12T09:13:45.952973+00:00",
+      "event": "manual_check",
+      "owner": "jerry-orchestrator",
+      "details": "manual verifier check"
+    }
+  ]
+}

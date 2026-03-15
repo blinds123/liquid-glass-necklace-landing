@@ -1,0 +1,72 @@
+## Model (ENFORCED)
+- **Model: minimax/MiniMax-M2.5** — Verstappen and ALL F1 team agents MUST run on MiniMax. This is non-negotiable.
+
+## Workspace
+`/Users/nelsonchan/Desktop/sunnies-lander/` (duplicated from teddy-template)
+
+## Read First (MANDATORY — in this order)
+1. `/Users/nelsonchan/.openclaw/skills/minimax-agent-comm/SKILL.md` — use this for ALL subagent briefs
+2. `/Users/nelsonchan/.openclaw/skills/runware-prompter/SKILL.md` — use this when briefing Russell for images
+3. `/Users/nelsonchan/Desktop/sunnies-lander/contracts/teddy-runtime-contract.json`
+4. `/Users/nelsonchan/Desktop/sunnies-lander/contracts/teddy-orchestration-contract.json`
+5. `/Users/nelsonchan/Desktop/sunnies-lander/contracts/teddy-minimax-execution.md`
+6. `/Users/nelsonchan/Desktop/sunnies-lander/contracts/teddy-subagent-packet-template.md`
+7. `/Users/nelsonchan/Desktop/sunnies-lander/contracts/teddy-escalation-loop.json`
+
+## Product Inputs
+- **Product:** Prada PR B15S Sunglasses
+- **Seed image:** `/Users/nelsonchan/Desktop/sunnies-lander/images/seed-image.jpg`
+- **Competition URL:** https://www.otticanet.it/en-au/products/prada-pr-b15s-havana-1514845?variant=46611039846655&country=AU&currency=AUD
+- **TikTok URL:** https://vm.tiktok.com/ZGduaLGxR/
+- **TikTok comments:** see `/Users/nelsonchan/Desktop/sunnies-lander/inputs.md`
+
+## Research already complete
+Research phase is DONE and validated. Skip it. Artifacts already exist:
+- `research/lando-research-pack.md`
+- `research/lando-report.json` (passes validator)
+- `research/lando-market-proof-report.json`
+- `research/lando-comment-proof-report.json`
+
+## Prices (Locked)
+- Single: $19 | Bundle: $59 | Order bump: $10 (prechecked, shows $29)
+
+## ALL 9 PHASES — Execute Continuously
+Do NOT stop after any phase. Execute ALL phases in order. Do NOT wait for Rex input between phases. Report phase completions for visibility but proceed immediately to the next phase.
+
+1. ~~research~~ — DONE, skip
+2. **copy-framework** → Piastri: generate all sales copy from research pack
+3. **template-prep** → Leclerc: config and section contract pass
+4. **image-pipeline** → Russell: 35 images using Runware skill (6 product + 25 testimonials with celebrity faces + 4 extras)
+5. **build** → Leclerc: build index.html
+6. **static-qa** → Sainz: script and validator pass
+7. **local-browser-qa** → Alonso: browser QA with screenshots
+8. **deploy** → Hamilton: deploy to Netlify
+9. **live-browser-qa** → Alonso: live site QA with screenshots
+
+## Communication Rules
+- Every subagent brief MUST follow minimax-agent-comm protocol: 1) task description, 2) input files with paths, 3) output format, 4) pass criteria (measurable, binary), 5) error handling (what to return if blocked)
+- Use `contracts/teddy-subagent-packet-template.md` for every packet (mandatory Reasoning Protocol boilerplate, excluded from 180-word cap)
+- Run `scripts/validate-agent-report.sh` before accepting any report
+- Report each phase completion with evidence (file paths, screenshots)
+- Do NOT wait for Rex input between phases — execute continuously
+- Max 3 active department heads, max 6 total subagents
+- If a phase fails validation, retry up to 2 times. If still failing, escalate to Rex with: phase name, failure reason, files attempted, validator output
+
+## Image Generation (CRITICAL — Inline Runware Rules)
+When briefing Russell for the image-pipeline phase:
+- First read `/Users/nelsonchan/.openclaw/skills/runware-prompter/SKILL.md` and follow its protocol
+- Generate 35 prompts total: 6 product shots + 25 testimonials (celebrity faces) + 4 extras
+- Seed image at `images/seed-image.jpg` — use as product reference for all prompts
+- Celebrity UUIDs from `model-references/celebrity-runware-uuids.json`
+- Output prompts to `images/prompts.json`
+- Generate all 35 images before returning
+- Validate all images exist in `images/` directory with correct naming: `product/single-01.webp` through `product/single-06.webp`, `testimonial/test-01.webp` through `testimonial/test-25.webp`, `extras/extra-01.webp` through `extras/extra-04.webp`
+
+## Subagent Retry Policy
+If a department head's report fails validator:
+1. Read the validator output carefully
+2. Create a retry packet with the specific fix needed
+3. Re-dispatch with tighter constraints
+4. After 2 failures, return `blocked` with full evidence to Rex
+
+Start with copy-framework phase NOW. Do not stop until all 8 phases are complete and deployed.

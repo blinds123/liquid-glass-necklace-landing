@@ -1,0 +1,29 @@
+{
+  "testimonials": [
+    {"id": 1, "name": "Sarah Mitchell", "quote": "This is literally the prettiest thing I've ever seen. The liquid glass effect is stunning!", "celebrityUuid": "fa2f0032-dc3b-4c20-82c3-d818febbae4f", "rating": 5},
+    {"id": 2, "name": "Jessica Chen", "quote": "I've been looking for something like this for months. Worth every penny!", "celebrityUuid": "8ca7daf0-73a7-4b6c-8ebf-6ab42be3921c", "rating": 5},
+    {"id": 3, "name": "Amanda Roberts", "quote": "The way the light catches it is insane. Gets so many compliments!", "celebrityUuid": "9582ab87-3693-4026-a3f0-b858345ac522", "rating": 5},
+    {"id": 4, "name": "Emily Thompson", "quote": "This would go perfect with my wedding dress. It's absolutely elegant!", "celebrityUuid": "f2942ecb-925a-42c6-8fac-c4de648591fb", "rating": 5},
+    {"id": 5, "name": "Rachel Green", "quote": "My friend has this and it's gorgeous in person. Finally got my own!", "celebrityUuid": "1c791cde-e129-4676-b75f-424d11accd30", "rating": 5},
+    {"id": 6, "name": "Olivia Martinez", "quote": "The dewdrop effect is so unique. Can't stop staring at it!", "celebrityUuid": "b965ff34-5326-49ab-a29c-1773b190ff95", "rating": 5},
+    {"id": 7, "name": "Sophia Williams", "quote": "This would make the perfect gift. Already bought one for my mom!", "celebrityUuid": "a790a366-0b8d-40f2-af51-e786744141e9", "rating": 5},
+    {"id": 8, "name": "Isabella Brown", "quote": "Just got mine and it's even better than expected! The quality is amazing.", "celebrityUuid": "b077fca8-29aa-419f-8707-e593b933c36c", "rating": 5},
+    {"id": 9, "name": "Ava Johnson", "quote": "This is trending so hard right now. So glad I got mine early!", "celebrityUuid": "ae8fb0f6-12c3-438d-94b2-f077ce05f70b", "rating": 5},
+    {"id": 10, "name": "Mia Davis", "quote": "The quality is insane for the price. Looks way more expensive!", "celebrityUuid": "359a84bb-52c6-4aac-a802-2c701840b56f", "rating": 5},
+    {"id": 11, "name": "Charlotte Wilson", "quote": "I've seen this go viral so many times. It really is that beautiful!", "celebrityUuid": "36593801-13d8-477d-85f0-15f9aa1b62b8", "rating": 5},
+    {"id": 12, "name": "Amelia Taylor", "quote": "The sparkle is unreal. It catches every bit of light beautifully!", "celebrityUuid": "94d0a37c-01a0-4ef0-98b6-bad94bb51952", "rating": 5},
+    {"id": 13, "name": "Harper Anderson", "quote": "This is giving main character energy. Absolutely obsessed!", "celebrityUuid": "9e49b71b-0093-40f4-ade1-3bde7dcc1fe9", "rating": 5},
+    {"id": 14, "name": "Evelyn Thomas", "quote": "Perfect for summer outfits. Goes with everything I wear!", "celebrityUuid": "92f2253e-2e09-4bfc-b45b-33653460c7df", "rating": 5},
+    {"id": 15, "name": "Abigail Jackson", "quote": "Where can I get this?? Need it NOW - finally found it and ordered instantly!", "celebrityUuid": "bd1ef6e3-3baf-41f1-abcb-d113295a0f1e", "rating": 5},
+    {"id": 16, "name": "Elizabeth White", "quote": "How much is it?? Link please! - Worth every dollar spent!", "celebrityUuid": "0b0d5503-1752-4061-8969-962423f34223", "rating": 5},
+    {"id": 17, "name": "Sofia Harris", "quote": "Ordered mine yesterday can't wait! Arrived even faster than expected!", "celebrityUuid": "d8b62c74-257f-4688-a1df-f31121dada46", "rating": 5},
+    {"id": 18, "name": "Avery Clark", "quote": "Adding to my cart right now. Best decision I made this month!", "celebrityUuid": "3f41794b-e4b1-4978-a909-24dc4c1d808d", "rating": 5},
+    {"id": 19, "name": "Ella Lewis", "quote": "Saw this on Instagram and had to find it here. Even better in person!", "celebrityUuid": "dfbc4b71-f0a9-41df-a12a-6056813c103d", "rating": 5},
+    {"id": 20, "name": "Scarlett Walker", "quote": "My order is on the way can't wait to style it. Already planning outfits!", "celebrityUuid": "604db8c2-b51f-4fdc-b7a0-a59f410249a4", "rating": 5},
+    {"id": 21, "name": "Grace Lee", "quote": "The liquid glass effect is so realistic. People think it's real trapped dew!", "celebrityUuid": "de257758-13b2-4bb0-b6b9-1d321e2d5bc0", "rating": 5},
+    {"id": 22, "name": "Chloe Hall", "quote": "This necklace is my new favorite piece. It completes any look!", "celebrityUuid": "b74e48ed-a90d-42e6-8b6b-85f88b64b3e7", "rating": 5},
+    {"id": 23, "name": "Victoria Allen", "quote": "Received so many compliments at brunch. Everyone wanted the link!", "celebrityUuid": "ef073e18-1bcf-4237-bf27-1b3ffcaf6b72", "rating": 5},
+    {"id": 24, "name": "Riley Young", "quote": "The craftsmanship is incredible. You can tell it's high quality!", "celebrityUuid": "65cca5c9-9f62-4462-a81b-d2c5a6b4a6e0", "rating": 5},
+    {"id": 25, "name": "Aria King", "quote": "This is the most unique piece in my jewelry collection. Love it!", "celebrityUuid": "3394c6ba-63e1-4406-8334-ee9048e2199b", "rating": 5}
+  ]
+}

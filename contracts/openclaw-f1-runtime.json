@@ -1,0 +1,293 @@
+{
+  "version": "2026-03-13",
+  "global_defaults": {
+    "model": {
+      "primary": "minimax/MiniMax-M2.5",
+      "fallbacks": [
+        "openai-codex/gpt-5.4",
+        "anthropic/claude-opus-4-6"
+      ]
+    },
+    "image_model": {
+      "primary": "minimax/MiniMax-VL-01",
+      "fallbacks": [
+        "openai-codex/gpt-5.4"
+      ]
+    },
+    "models": {
+      "minimax/MiniMax-M2.5": {
+        "alias": "minimax"
+      },
+      "minimax/MiniMax-VL-01": {
+        "alias": "minimax-vl"
+      },
+      "openrouter/hunter-alpha": {
+        "alias": "hunter"
+      },
+      "openai-codex/gpt-5.4": {
+        "alias": "gpt5"
+      },
+      "anthropic/claude-opus-4-6": {
+        "alias": "opus"
+      },
+      "anthropic/claude-sonnet-4-6": {
+        "alias": "sonnet"
+      },
+      "zai/glm-5": {
+        "alias": "glm5"
+      }
+    },
+    "context_tokens": 130000,
+    "thinking_default": "high",
+    "max_concurrent": 6,
+    "subagents": {
+      "max_concurrent": 6,
+      "max_spawn_depth": 3,
+      "max_children_per_agent": 4,
+      "archive_after_minutes": 60,
+      "run_timeout_seconds": 1200,
+      "model": {
+        "primary": "minimax/MiniMax-M2.5",
+        "fallbacks": [
+          "openai-codex/gpt-5.4"
+        ]
+      }
+    }
+  },
+  "managed_agents": [
+    {
+      "id": "rex",
+      "name": "rex",
+      "default": true,
+      "workspace": "/Users/nelsonchan/.openclaw/workspace/rex",
+      "agentDir": "/Users/nelsonchan/.openclaw/agents/rex/agent",
+      "model": {
+        "primary": "hunter",
+        "fallbacks": [
+          "minimax/MiniMax-M2.5",
+          "openai-codex/gpt-5.4"
+        ]
+      },
+      "subagents": {
+        "allowAgents": [
+          "*"
+        ],
+        "model": {
+          "primary": "minimax/MiniMax-M2.5",
+          "fallbacks": [
+            "openai-codex/gpt-5.4"
+          ]
+        }
+      }
+    },
+    {
+      "id": "jerry-orchestrator",
+      "name": "jerry-orchestrator",
+      "workspace": "/Users/nelsonchan/.openclaw/workspace/jerry-orchestrator",
+      "agentDir": "/Users/nelsonchan/.openclaw/agents/jerry-orchestrator/agent",
+      "model": {
+        "primary": "minimax/MiniMax-M2.5",
+        "fallbacks": [
+          "openai-codex/gpt-5.4",
+          "zai/glm-5"
+        ]
+      },
+      "subagents": {
+        "allowAgents": [
+          "*"
+        ],
+        "model": {
+          "primary": "minimax/MiniMax-M2.5",
+          "fallbacks": [
+            "openai-codex/gpt-5.4"
+          ]
+        }
+      }
+    },
+    {
+      "id": "researcher",
+      "name": "researcher",
+      "workspace": "/Users/nelsonchan/.openclaw/workspace/researcher",
+      "agentDir": "/Users/nelsonchan/.openclaw/agents/researcher/agent",
+      "model": {
+        "primary": "minimax/MiniMax-M2.5",
+        "fallbacks": [
+          "openai-codex/gpt-5.4"
+        ]
+      },
+      "subagents": {
+        "allowAgents": [
+          "*"
+        ],
+        "model": {
+          "primary": "minimax/MiniMax-M2.5",
+          "fallbacks": [
+            "openai-codex/gpt-5.4"
+          ]
+        }
+      }
+    },
+    {
+      "id": "deployer",
+      "name": "deployer",
+      "workspace": "/Users/nelsonchan/.openclaw/workspace/deployer",
+      "agentDir": "/Users/nelsonchan/.openclaw/agents/deployer/agent",
+      "model": {
+        "primary": "minimax/MiniMax-M2.5",
+        "fallbacks": [
+          "openai-codex/gpt-5.4"
+        ]
+      },
+      "subagents": {
+        "allowAgents": [
+          "*"
+        ],
+        "model": {
+          "primary": "minimax/MiniMax-M2.5",
+          "fallbacks": [
+            "openai-codex/gpt-5.4"
+          ]
+        }
+      }
+    },
+    {
+      "id": "copywriter",
+      "name": "copywriter",
+      "workspace": "/Users/nelsonchan/.openclaw/workspace/copywriter",
+      "agentDir": "/Users/nelsonchan/.openclaw/agents/copywriter/agent",
+      "model": {
+        "primary": "minimax/MiniMax-M2.5",
+        "fallbacks": [
+          "openai-codex/gpt-5.4"
+        ]
+      },
+      "subagents": {
+        "allowAgents": [
+          "*"
+        ],
+        "model": {
+          "primary": "minimax/MiniMax-M2.5",
+          "fallbacks": [
+            "openai-codex/gpt-5.4"
+          ]
+        }
+      }
+    },
+    {
+      "id": "image-gen",
+      "name": "image-gen",
+      "workspace": "/Users/nelsonchan/.openclaw/workspace/image-gen",
+      "agentDir": "/Users/nelsonchan/.openclaw/agents/image-gen/agent",
+      "model": {
+        "primary": "minimax/MiniMax-M2.5",
+        "fallbacks": [
+          "openai-codex/gpt-5.4"
+        ]
+      },
+      "subagents": {
+        "allowAgents": [
+          "*"
+        ],
+        "model": {
+          "primary": "minimax/MiniMax-M2.5",
+          "fallbacks": [
+            "openai-codex/gpt-5.4"
+          ]
+        }
+      }
+    },
+    {
+      "id": "council",
+      "name": "council",
+      "workspace": "/Users/nelsonchan/.openclaw/workspace/council",
+      "agentDir": "/Users/nelsonchan/.openclaw/agents/council/agent",
+      "model": {
+        "primary": "minimax/MiniMax-M2.5",
+        "fallbacks": [
+          "openai-codex/gpt-5.4"
+        ]
+      },
+      "subagents": {
+        "allowAgents": [
+          "*"
+        ],
+        "model": {
+          "primary": "minimax/MiniMax-M2.5",
+          "fallbacks": [
+            "openai-codex/gpt-5.4"
+          ]
+        }
+      }
+    },
+    {
+      "id": "builder",
+      "name": "builder",
+      "workspace": "/Users/nelsonchan/.openclaw/workspace/builder",
+      "agentDir": "/Users/nelsonchan/.openclaw/agents/builder/agent",
+      "model": {
+        "primary": "minimax/MiniMax-M2.5",
+        "fallbacks": [
+          "openai-codex/gpt-5.4"
+        ]
+      },
+      "subagents": {
+        "allowAgents": [
+          "*"
+        ],
+        "model": {
+          "primary": "minimax/MiniMax-M2.5",
+          "fallbacks": [
+            "openai-codex/gpt-5.4"
+          ]
+        }
+      }
+    },
+    {
+      "id": "qa-agent",
+      "name": "qa-agent",
+      "workspace": "/Users/nelsonchan/.openclaw/workspace/qa-agent",
+      "agentDir": "/Users/nelsonchan/.openclaw/agents/qa-agent/agent",
+      "model": {
+        "primary": "minimax/MiniMax-M2.5",
+        "fallbacks": [
+          "openai-codex/gpt-5.4"
+        ]
+      },
+      "subagents": {
+        "allowAgents": [
+          "*"
+        ],
+        "model": {
+          "primary": "minimax/MiniMax-M2.5",
+          "fallbacks": [
+            "openai-codex/gpt-5.4"
+          ]
+        }
+      }
+    },
+    {
+      "id": "main",
+      "name": "main",
+      "default": false,
+      "workspace": "/Users/nelsonchan/.openclaw/workspace/main",
+      "agentDir": "/Users/nelsonchan/.openclaw/agents/main/agent",
+      "model": {
+        "primary": "openai-codex/gpt-5.4",
+        "fallbacks": [
+          "minimax/MiniMax-M2.5"
+        ]
+      },
+      "subagents": {
+        "allowAgents": [
+          "*"
+        ],
+        "model": {
+          "primary": "minimax/MiniMax-M2.5",
+          "fallbacks": [
+            "openai-codex/gpt-5.4"
+          ]
+        }
+      }
+    }
+  ]
+}

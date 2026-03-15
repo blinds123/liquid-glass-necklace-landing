@@ -1,0 +1,118 @@
+{
+  "task": "builder-qa-chain",
+  "url": "file:///Users/nelsonchan/Desktop/teddy-template/index.html",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "mobile": false,
+  "timestamp": "2026-03-13T02:24:40.892Z",
+  "owner": "builder",
+  "checkpoints": [
+    {
+      "name": "fullpage",
+      "path": "qa/proof/builder-qa-chain-fullpage.png",
+      "type": "full"
+    },
+    {
+      "name": "shopify-section-sections--17453745209443__fe1c8c67-b84c-4466-a515-70df3134c1c0",
+      "path": "qa/proof/builder-qa-chain-shopify-section-sections--17453745209443__fe1c8c67-b84c-4466-a515-70df3134c1c0.png",
+      "type": "element"
+    },
+    {
+      "name": "shopify-section-sections--17453745209443__header",
+      "path": "qa/proof/builder-qa-chain-shopify-section-sections--17453745209443__header.png",
+      "type": "element"
+    },
+    {
+      "name": "shopify-section-cart-drawer",
+      "path": "qa/proof/builder-qa-chain-shopify-section-cart-drawer.png",
+      "type": "element"
+    },
+    {
+      "name": "shopify-section-template--17453745111139__main",
+      "path": "qa/proof/builder-qa-chain-shopify-section-template--17453745111139__main.png",
+      "type": "element"
+    },
+    {
+      "name": "MainProduct-template--17453745111139__main",
+      "path": "qa/proof/builder-qa-chain-MainProduct-template--17453745111139__main.png",
+      "type": "element"
+    },
+    {
+      "name": "MediaGallery-template--17453745111139__main",
+      "path": "qa/proof/builder-qa-chain-MediaGallery-template--17453745111139__main.png",
+      "type": "element"
+    },
+    {
+      "name": "ProductInfo-template--17453745111139__main",
+      "path": "qa/proof/builder-qa-chain-ProductInfo-template--17453745111139__main.png",
+      "type": "element"
+    },
+    {
+      "name": "ProductForm-template--17453745111139__main",
+      "path": "qa/proof/builder-qa-chain-ProductForm-template--17453745111139__main.png",
+      "type": "element"
+    },
+    {
+      "name": "shopify-section-template--17453745111139__comparison_single_image",
+      "path": "qa/proof/builder-qa-chain-shopify-section-template--17453745111139__comparison_single_image.png",
+      "type": "element"
+    },
+    {
+      "name": "shopify-section-template--bridge-headline",
+      "path": "qa/proof/builder-qa-chain-shopify-section-template--bridge-headline.png",
+      "type": "element"
+    },
+    {
+      "name": "shopify-section-template--17453745111139__multirow_yVcQnP",
+      "path": "qa/proof/builder-qa-chain-shopify-section-template--17453745111139__multirow_yVcQnP.png",
+      "type": "element"
+    },
+    {
+      "name": "shopify-section",
+      "path": "qa/proof/builder-qa-chain-shopify-section.png",
+      "type": "element"
+    },
+    {
+      "name": "shopify-section-template--17453745111139__image_with_text_BJDyRi",
+      "path": "qa/proof/builder-qa-chain-shopify-section-template--17453745111139__image_with_text_BJDyRi.png",
+      "type": "element"
+    },
+    {
+      "name": "shopify-section-template--17453745111139__image_with_text_maMfND",
+      "path": "qa/proof/builder-qa-chain-shopify-section-template--17453745111139__image_with_text_maMfND.png",
+      "type": "element"
+    },
+    {
+      "name": "shopify-section-template--17453745111139__image_with_text_LTtPbK",
+      "path": "qa/proof/builder-qa-chain-shopify-section-template--17453745111139__image_with_text_LTtPbK.png",
+      "type": "element"
+    },
+    {
+      "name": "shopify-section-template--17453745111139__image_with_text_Cr7fh4",
+      "path": "qa/proof/builder-qa-chain-shopify-section-template--17453745111139__image_with_text_Cr7fh4.png",
+      "type": "element"
+    },
+    {
+      "name": "awards-section-final",
+      "path": "qa/proof/builder-qa-chain-awards-section-final.png",
+      "type": "element"
+    },
+    {
+      "name": "faq-section-teddy",
+      "path": "qa/proof/builder-qa-chain-faq-section-teddy.png",
+      "type": "element"
+    },
+    {
+      "name": "shopify-section-template--17453745111139__slideshow_CU6Tyc",
+      "path": "qa/proof/builder-qa-chain-shopify-section-template--17453745111139__slideshow_CU6Tyc.png",
+      "type": "element"
+    },
+    {
+      "name": "shopify-section-template--17453745111139__8beb6911-28c6-482c-976a-e5421ad3e8df",
+      "path": "qa/proof/builder-qa-chain-shopify-section-template--17453745111139__8beb6911-28c6-482c-976a-e5421ad3e8df.png",
+      "type": "element"
+    }
+  ]
+}

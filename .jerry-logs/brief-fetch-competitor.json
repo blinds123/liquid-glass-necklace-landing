@@ -1,0 +1,24 @@
+{
+  "action_id": "fetch-competitor",
+  "action_name": "Fetch competitor structure",
+  "level": "level-0",
+  "owner": "researcher",
+  "subagent_model": "minimax",
+  "behavioral_spec": "1. web_fetch competitor URL. 2. If 403/503: generate synthetic analysis via LLM. 3. Output: {sections[], ctas[], prices[], guarantees[]}. 4. Gate: 5+ sections, 1+ CTA, 1+ price.",
+  "input_deps": [
+    "competition_url"
+  ],
+  "input_paths": [
+    {
+      "type": "context",
+      "name": "competition_url"
+    }
+  ],
+  "output": "competitor-analysis.json",
+  "output_path": "/Users/nelsonchan/Desktop/jerry-template/research/competitor-analysis.json",
+  "gate_criteria": "competitor-analysis.json exists, valid JSON, sections[] has \u226510 items",
+  "context": {
+    "competition_url": "NOT_PROVIDED"
+  },
+  "instructions": "You are executing action 'fetch-competitor' in Jerry's parallel workflow.\nProduct: test-product\n\nBEHAVIORAL SPEC:\n1. web_fetch competitor URL. 2. If 403/503: generate synthetic analysis via LLM. 3. Output: {sections[], ctas[], prices[], guarantees[]}. 4. Gate: 5+ sections, 1+ CTA, 1+ price.\n\n1. Read the input files listed in input_paths.\n2. Execute the behavioral spec EXACTLY as written.\n3. Write your output to: /Users/nelsonchan/Desktop/jerry-template/research/competitor-analysis.json\n4. Do NOT produce additional files. Do NOT paraphrase.\n5. Report completion with evidence (file paths, content samples).\n\nReturn a JSON report: {\"action_id\": \"fetch-competitor\", \"status\": \"pass|fail\", \"output_path\": \"/Users/nelsonchan/Desktop/jerry-template/research/competitor-analysis.json\", \"evidence\": {}, \"errors\": []}"
+}

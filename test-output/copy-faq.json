@@ -1,0 +1,32 @@
+{
+  "faqs": [
+    {
+      "question": "Do these jeans run true to size?",
+      "answer": "Yes! Order your regular size. Size chart is available on the product page."
+    },
+    {
+      "question": "How long does shipping take?",
+      "answer": "5-12 business days worldwide. Express shipping available at checkout."
+    },
+    {
+      "question": "What's your return policy?",
+      "answer": "30-day hassle-free returns. Just message us and we'll send a prepaid label."
+    },
+    {
+      "question": "Are the flowers sewn on or printed?",
+      "answer": "Hand-embroidered 3D flowers that look premium and last through many washes."
+    },
+    {
+      "question": "Why are they so affordable?",
+      "answer": "We source directly from manufacturers with no middlemen—no markup, just real prices."
+    },
+    {
+      "question": "Will the colors fade after washing?",
+      "answer": "No! Color-safe fabric maintains vibrancy even after multiple cold washes."
+    },
+    {
+      "question": "Do these jeans stretch?",
+      "answer": "Yes, made with stretch denim for all-day comfort and easy movement."
+    }
+  ]
+}

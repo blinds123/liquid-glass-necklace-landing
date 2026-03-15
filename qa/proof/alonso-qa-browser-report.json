@@ -1,0 +1,45 @@
+{
+  "phase": "builder-qa-browser",
+  "owner": "builder",
+  "timestamp": "2026-03-13T02:24:09.671Z",
+  "url": "file:///Users/nelsonchan/Desktop/teddy-template/index.html",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "verdict": "fail",
+  "artifacts": {
+    "screenshots": [
+      "qa/proof/builder-qa-browser-fullpage.png",
+      "qa/proof/builder-qa-browser-top.png",
+      "qa/proof/builder-qa-browser-mid.png",
+      "qa/proof/builder-qa-browser-bottom.png",
+      "qa/proof/builder-qa-browser-cta-button.png",
+      "qa/proof/builder-qa-browser-faq-open.png"
+    ],
+    "video": "qa/proof/builder-qa-browser.webm"
+  },
+  "checks": {
+    "total": 6,
+    "passed": 5,
+    "failed": 1
+  },
+  "failures": [
+    {
+      "check": "broken-images",
+      "detail": "12 broken images",
+      "images": [
+        "file:///Users/nelsonchan/Desktop/teddy-template/images/testimonials/overlayed/testimonial-17_ttbubble.webp",
+        "file:///Users/nelsonchan/Desktop/teddy-template/images/testimonials/overlayed/testimonial-11_ttbubble.webp",
+        "file:///Users/nelsonchan/Desktop/teddy-template/images/testimonials/overlayed/testimonial-12_ttbubble.webp",
+        "file:///Users/nelsonchan/Desktop/teddy-template/images/testimonials/overlayed/testimonial-17_ttbubble.webp",
+        "file:///Users/nelsonchan/Desktop/teddy-template/images/testimonials/overlayed/testimonial-18_ttbubble.webp",
+        "file:///Users/nelsonchan/Desktop/teddy-template/images/testimonials/overlayed/testimonial-19_ttbubble.webp",
+        "file:///Users/nelsonchan/Desktop/teddy-template/images/testimonials/overlayed/testimonial-20_ttbubble.webp",
+        "file:///Users/nelsonchan/Desktop/teddy-template/images/testimonials/overlayed/testimonial-21_ttbubble.webp",
+        "file:///Users/nelsonchan/Desktop/teddy-template/images/testimonials/overlayed/testimonial-22_ttbubble.webp",
+        "file:///Users/nelsonchan/Desktop/teddy-template/images/testimonials/overlayed/testimonial-23_ttbubble.webp"
+      ]
+    }
+  ]
+}

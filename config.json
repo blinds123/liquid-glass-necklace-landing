@@ -1,0 +1,122 @@
+{
+  "hero": {
+    "headline": "The Viral Liquid Glass Necklace Everyone's Talking About",
+    "subheadline": "Eye-catching dewdrop elegance that turns heads. Durable, skin-safe, and perfect for weddings, summer events, or everyday luxury.",
+    "cta": "Get My ClearMuse Necklace",
+    "social_proof": "Over 10,000 women can't stop wearing it",
+    "bullet_points": [
+      "Liquid glass technology - unique dewdrop effect that catches light beautifully",
+      "Tarnish-resistant & water-safe - wear it anywhere, anytime",
+      "Hypoallergenic & lightweight - comfortable enough for all-day wear",
+      "Wedding-ready & gift-perfect - makes any outfit look expensive"
+    ]
+  },
+  "features": [
+    {
+      "image": "images/feature/feature-01.webp",
+      "title": "Real Liquid Glass, Not Cheap Resin",
+      "description": "Each pendant contains genuine liquid glass with suspended botanical inclusions—no imitation materials that yellow over time. The authentic formula creates that viral dewdrop effect everyone wants."
+    },
+    {
+      "image": "images/feature/feature-02.webp",
+      "title": "Water-Resistant & Built to Last",
+      "description": "Unlike competitors that fade or crack, ClearMuse features a protective hydrophobic coating that repels moisture and protects against everyday wear. Drop it, wear it in summer heat—it's designed for real life."
+    },
+    {
+      "image": "images/feature/feature-03.webp",
+      "title": "Hypoallergenic & Skin-Safe",
+      "description": "Sensitive skin? No problem. We use premium surgical-grade stainless steel chains and nickel-free components that won't cause irritation or allergic reactions—even for daily wear."
+    },
+    {
+      "image": "images/feature/feature-04.webp",
+      "title": "Adjustable Chain for Perfect Fit",
+      "description": "No guessing your size. The extendable chain adjusts from 40cm to 55cm, letting you style it as a choker, princess length, or layered—the versatility other necklaces don't offer."
+    }
+  ],
+  "testimonials": [
+    {"id": 1, "name": "Sarah Mitchell", "quote": "This is literally the prettiest thing I've ever seen. The liquid glass effect is stunning!", "image": "images/testimonial/testimonial-01.webp", "rating": 5},
+    {"id": 2, "name": "Jessica Chen", "quote": "I've been looking for something like this for months. Worth every penny!", "image": "images/testimonial/testimonial-02.webp", "rating": 5},
+    {"id": 3, "name": "Amanda Roberts", "quote": "The way the light catches it is insane. Gets so many compliments!", "image": "images/testimonial/testimonial-03.webp", "rating": 5},
+    {"id": 4, "name": "Emily Thompson", "quote": "This would go perfect with my wedding dress. It's absolutely elegant!", "image": "images/testimonial/testimonial-04.webp", "rating": 5},
+    {"id": 5, "name": "Rachel Green", "quote": "My friend has this and it's gorgeous in person. Finally got my own!", "image": "images/testimonial/testimonial-05.webp", "rating": 5},
+    {"id": 6, "name": "Olivia Martinez", "quote": "The dewdrop effect is so unique. Can't stop staring at it!", "image": "images/testimonial/testimonial-06.webp", "rating": 5},
+    {"id": 7, "name": "Sophia Williams", "quote": "This would make the perfect gift. Already bought one for my mom!", "image": "images/testimonial/testimonial-07.webp", "rating": 5},
+    {"id": 8, "name": "Isabella Brown", "quote": "Just got mine and it's even better than expected! The quality is amazing.", "image": "images/testimonial/testimonial-08.webp", "rating": 5},
+    {"id": 9, "name": "Ava Johnson", "quote": "This is trending so hard right now. So glad I got mine early!", "image": "images/testimonial/testimonial-09.webp", "rating": 5},
+    {"id": 10, "name": "Mia Davis", "quote": "The quality is insane for the price. Looks way more expensive!", "image": "images/testimonial/testimonial-10.webp", "rating": 5},
+    {"id": 11, "name": "Charlotte Wilson", "quote": "I've seen this go viral so many times. It really is that beautiful!", "image": "images/testimonial/testimonial-11.webp", "rating": 5},
+    {"id": 12, "name": "Amelia Taylor", "quote": "The sparkle is unreal. It catches every bit of light beautifully!", "image": "images/testimonial/testimonial-12.webp", "rating": 5},
+    {"id": 13, "name": "Harper Anderson", "quote": "This is giving main character energy. Absolutely obsessed!", "image": "images/testimonial/testimonial-13.webp", "rating": 5},
+    {"id": 14, "name": "Evelyn Thomas", "quote": "Perfect for summer outfits. Goes with everything I wear!", "image": "images/testimonial/testimonial-14.webp", "rating": 5},
+    {"id": 15, "name": "Abigail Jackson", "quote": "Where can I get this?? Need it NOW - finally found it and ordered instantly!", "image": "images/testimonial/testimonial-15.webp", "rating": 5},
+    {"id": 16, "name": "Elizabeth White", "quote": "How much is it?? Link please! - Worth every dollar spent!", "image": "images/testimonial/testimonial-16.webp", "rating": 5},
+    {"id": 17, "name": "Sofia Harris", "quote": "Ordered mine yesterday can't wait! Arrived even faster than expected!", "image": "images/testimonial/testimonial-17.webp", "rating": 5},
+    {"id": 18, "name": "Avery Clark", "quote": "Adding to my cart right now. Best decision I made this month!", "image": "images/testimonial/testimonial-18.webp", "rating": 5},
+    {"id": 19, "name": "Ella Lewis", "quote": "Saw this on Instagram and had to find it here. Even better in person!", "image": "images/testimonial/testimonial-19.webp", "rating": 5},
+    {"id": 20, "name": "Scarlett Walker", "quote": "My order is on the way can't wait to style it. Already planning outfits!", "image": "images/testimonial/testimonial-20.webp", "rating": 5},
+    {"id": 21, "name": "Grace Lee", "quote": "The liquid glass effect is so realistic. People think it's real trapped dew!", "image": "images/testimonial/testimonial-21.webp", "rating": 5},
+    {"id": 22, "name": "Chloe Hall", "quote": "This necklace is my new favorite piece. It completes any look!", "image": "images/testimonial/testimonial-22.webp", "rating": 5},
+    {"id": 23, "name": "Victoria Allen", "quote": "Received so many compliments at brunch. Everyone wanted the link!", "image": "images/testimonial/testimonial-23.webp", "rating": 5},
+    {"id": 24, "name": "Riley Young", "quote": "The craftsmanship is incredible. You can tell it's high quality!", "image": "images/testimonial/testimonial-24.webp", "rating": 5},
+    {"id": 25, "name": "Aria King", "quote": "This is the most unique piece in my jewelry collection. Love it!", "image": "images/testimonial/testimonial-25.webp", "rating": 5}
+  ],
+  "faq": {
+    "headline": "Questions? We've Got You Covered",
+    "faqs": [
+      {"question": "Will the liquid glass break if I drop it?", "answer": "The Liquid Glass Necklace is crafted with durable, high-quality resin that's designed to withstand everyday wear. While we recommend treating it with care, it can handle minor bumps and accidental drops without shattering."},
+      {"question": "Does it change color or tarnish over time?", "answer": "No! The premium resin and genuine botanical inclusions maintain their clarity and color for years. Avoid prolonged direct sunlight to preserve its crystal-clear appearance."},
+      {"question": "Can I wear it in the shower or swimming?", "answer": "We recommend removing your necklace before showering, swimming, or any water exposure. This helps maintain the sparkle and protects the chain material from oxidation."},
+      {"question": "How do I clean and care for my necklace?", "answer": "Simply wipe gently with a soft, dry microfiber cloth to remove fingerprints and dust. Avoid harsh chemicals, ultrasonic cleaners, or abrasive materials that could scratch the surface."},
+      {"question": "Is this safe for sensitive skin?", "answer": "Yes! The chain is made from hypoallergenic materials that are gentle on sensitive skin. The liquid glass pendant itself contains no irritants, so you can wear it comfortably all day."},
+      {"question": "What if the liquid inside dries out over time?", "answer": "Our sealed liquid glass design keeps the botanical elements suspended in a stable resin that won't dry out or change. With proper care, your necklace will stay beautiful indefinitely."},
+      {"question": "How long does shipping take and what's your return policy?", "answer": "Each necklace is handcrafted with care, so please allow 5-7 business days for production. We offer a 30-day satisfaction guarantee—if you're not completely in love with your necklace, we'll make it right."}
+    ]
+  },
+  "order_bump": {
+    "headline": "Complete Your Look: Crystal Earrings",
+    "description": "The perfect match for your Liquid Glass Necklace. These Crystal Earrings feature the same dewdrop elegance and light-catching sparkle—designed to complement your statement piece for weddings, special events, or everyday glamour.",
+    "cta": "Add Crystal Earrings - $12",
+    "price": "$12",
+    "savings": "Save $8 — Limited Bundle Price",
+    "image": "images/product/orderbump-01.webp"
+  },
+  "product": {
+    "name": "ClearMuse Liquid Glass Necklace",
+    "single_price": "$29",
+    "bundle_price": "$54",
+    "order_bump_price": "$12",
+    "currency": "USD",
+    "guarantee": "30-day satisfaction guarantee",
+    "shipping": "5-7 business days for production",
+    "free_shipping_threshold": null
+  },
+  "comparison": {
+    "headline": "Single vs Bundle - Best Value",
+    "image": "images/product/comparison-01.webp",
+    "single": {
+      "name": "Single Necklace",
+      "price": "$29",
+      "image": "images/product/single-01.webp",
+      "description": "1x ClearMuse Liquid Glass Necklace"
+    },
+    "bundle": {
+      "name": "Necklace + Earrings Set",
+      "price": "$54",
+      "description": "1x ClearMuse Liquid Glass Necklace + 1x Crystal Earrings",
+      "savings": "Save $17"
+    }
+  },
+  "bundle": {
+    "headline": "Get the Complete Set",
+    "description": "Get both the Liquid Glass Necklace and matching Crystal Earrings together",
+    "image": "images/product/bundle-01.webp",
+    "price": "$54",
+    "original_combined_price": "$41",
+    "savings": "Save $17",
+    "includes": [
+      "1x ClearMuse Liquid Glass Necklace",
+      "1x Crystal Earrings"
+    ],
+    "cta": "Get the Bundle & Save"
+  }
+}

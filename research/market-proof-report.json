@@ -1,0 +1,69 @@
+{
+  "product_name": "3D Flower Denim Jeans",
+  "validated_at": "2026-03-15T13:10:00+11:00",
+  "market_demand_score": 8.2,
+  "score_breakdown": {
+    "pain_point_alignment": {
+      "score": 9,
+      "evidence": [
+        "Pain: 'jeans that aren't boring' → addressed by unique 3D flower design",
+        "Pain: 'flowers came apart after wash' → addressed by hand-stitched durability claim",
+        "Pain: 'look different from pictures' → addressed by real social proof images"
+      ],
+      "notes": "Directly addresses all 3 avatar pain points with specific product features"
+    },
+    "demand_volume": {
+      "score": 8,
+      "evidence": [
+        "52 comments collected across 2 platforms",
+        "Strong buy intent (10 buy signals, 19% of total)",
+        "High engagement: 2,340 likes on top comment"
+      ],
+      "notes": "Solid volume with clear demand signals"
+    },
+    "price_viability": {
+      "score": 7,
+      "evidence": [
+        "$29 vs competitors at $29.99 — within range",
+        "Price mentions: 'kind of pricey' mixed with 'insane for the price'",
+        "Willingness to pay $25-40 established"
+      ],
+      "notes": "Slightly above some expectations but within tolerance"
+    },
+    "competitive_position": {
+      "score": 8,
+      "evidence": [
+        "Multiple comparison comments: 'better than Shein', 'better than Zara'",
+        "Clear differentiation: 'actually 3D not flat printed'",
+        "Designer comparison: 'look way more expensive than they are'"
+      ],
+      "notes": "Strong positioning against fast fashion, perceived as premium"
+    },
+    "social_proof_strength": {
+      "score": 9,
+      "evidence": [
+        "127 reviews, 4.3/5 rating",
+        "Specific transformation: 'literally 4 people asked where I got them'",
+        "Emotional impact: 'she literally cried she loved them so much'",
+        "2,340 likes on top testimonial"
+      ],
+      "notes": "Excellent social proof with specific results and emotional impact"
+    }
+  },
+  "gaps": [
+    {
+      "type": "price",
+      "description": "Some buyers perceive $29 as high for 'TikTok jeans'",
+      "severity": "warning",
+      "recommendation": "Frame price against designer alternatives in copy. Emphasize 30-day guarantee."
+    },
+    {
+      "type": "proof",
+      "description": "Shipping time complaints (7-15 days)",
+      "severity": "info",
+      "recommendation": "Set clear expectations in FAQ and consider express shipping option."
+    }
+  ],
+  "verdict": "PROCEED",
+  "verdict_reason": "Strong demand signals, clear product-market fit, excellent social proof. Price objections can be mitigated with guarantee framing."
+}

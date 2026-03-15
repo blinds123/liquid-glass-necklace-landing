@@ -1,0 +1,44 @@
+{
+  "phase": "research",
+  "owner": "researcher",
+  "task": "avatar extraction",
+  "status": "pass",
+  "verdict_reason": "Raw inputs were inspected directly and the research proof contract was met.",
+  "confidence": 0.88,
+  "inputs_used": [
+    "tiktok-url.txt",
+    "competitor-url.txt",
+    "raw-comments.md"
+  ],
+  "files_touched": [],
+  "artifacts": [
+    "research-pack.json",
+    "source-index.json"
+  ],
+  "findings": [
+    "example"
+  ],
+  "evidence": {
+    "source_urls": [
+      "https://example.com/source-1",
+      "https://example.com/source-2"
+    ],
+    "search_queries": [
+      "brand buyer objections",
+      "product competitor reviews"
+    ],
+    "browser_checks": [
+      "opened TikTok URL",
+      "opened competitor URL"
+    ],
+    "raw_inputs_checked": [
+      "raw-comments.md"
+    ],
+    "subagent_reports": [
+      "qa/reports/market-scan.json",
+      "qa/reports/avatar-extraction.json"
+    ]
+  },
+  "blocking": false,
+  "next_action": "handoff to jerry-orchestrator"
+}

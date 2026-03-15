@@ -1,0 +1,277 @@
+{
+  "generatedAt": "2026-03-13T04:49:49.351602+00:00",
+  "configPath": "/Users/nelsonchan/.openclaw/openclaw.json",
+  "status": "warn",
+  "runtime": {
+    "defaultAgent": "rex",
+    "defaultModel": "minimax/MiniMax-M2.5",
+    "imageModel": "minimax/MiniMax-VL-01",
+    "subagentModel": "minimax/MiniMax-M2.5"
+  },
+  "managedAgents": [
+    "builder",
+    "qa-agent",
+    "researcher",
+    "copywriter",
+    "main",
+    "deployer",
+    "rex",
+    "image-gen",
+    "council",
+    "jerry-orchestrator"
+  ],
+  "registeredAgents": [
+    "builder",
+    "qa-agent",
+    "researcher",
+    "copywriter",
+    "main",
+    "deployer",
+    "rex",
+    "image-gen",
+    "council",
+    "jerry-orchestrator"
+  ],
+  "agentDirectories": {
+    "active": [
+      "builder",
+      "apex",
+      "arc",
+      "blaze",
+      "build-chief",
+      "cipher",
+      "codex",
+      "delta",
+      "dex",
+      "echo",
+      "flux",
+      "frost",
+      "ghost",
+      "qa-agent",
+      "hex",
+      "ion",
+      "jade",
+      "kira",
+      "researcher",
+      "copywriter",
+      "lyra",
+      "main",
+      "minimax",
+      "mira",
+      "neon",
+      "nova",
+      "opus-master-audit",
+      "orion",
+      "deployer",
+      "pixel",
+      "pulse",
+      "qa-chief",
+      "raven",
+      "research-chief",
+      "rex",
+      "image-gen",
+      "sage",
+      "council",
+      "sol",
+      "storm",
+      "titan",
+      "toto",
+      "jerry-orchestrator",
+      "viper",
+      "wave",
+      "zara",
+      "zero"
+    ],
+    "archived": [
+      "_archive",
+      "_templates"
+    ],
+    "unmanagedActive": [
+      "apex",
+      "arc",
+      "blaze",
+      "build-chief",
+      "cipher",
+      "codex",
+      "delta",
+      "dex",
+      "echo",
+      "flux",
+      "frost",
+      "ghost",
+      "hex",
+      "ion",
+      "jade",
+      "kira",
+      "lyra",
+      "minimax",
+      "mira",
+      "neon",
+      "nova",
+      "opus-master-audit",
+      "orion",
+      "pixel",
+      "pulse",
+      "qa-chief",
+      "raven",
+      "research-chief",
+      "sage",
+      "sol",
+      "storm",
+      "titan",
+      "toto",
+      "viper",
+      "wave",
+      "zara",
+      "zero"
+    ]
+  },
+  "issues": {
+    "missing_managed_registrations": [],
+    "missing_agent_directories": [],
+    "missing_workspace_bootstraps": [],
+    "agent_model_mismatches": [],
+    "agent_subagent_model_mismatches": [],
+    "default_agent_mismatch": [],
+    "default_model_mismatch": [],
+    "image_model_mismatch": []
+  },
+  "warnings": {
+    "unmanaged_active_directories": [
+      "apex",
+      "arc",
+      "blaze",
+      "build-chief",
+      "cipher",
+      "codex",
+      "delta",
+      "dex",
+      "echo",
+      "flux",
+      "frost",
+      "ghost",
+      "hex",
+      "ion",
+      "jade",
+      "kira",
+      "lyra",
+      "minimax",
+      "mira",
+      "neon",
+      "nova",
+      "opus-master-audit",
+      "orion",
+      "pixel",
+      "pulse",
+      "qa-chief",
+      "raven",
+      "research-chief",
+      "sage",
+      "sol",
+      "storm",
+      "titan",
+      "toto",
+      "viper",
+      "wave",
+      "zara",
+      "zero"
+    ],
+    "historical_managed_runs_non_minimax": [
+      "council: anthropic/claude-opus-4-6 (council-static-qa-toilet-paper-bag)",
+      "copywriter: anthropic/claude-opus-4-6 (copywriter-build-toilet-paper-bag)",
+      "copywriter: anthropic/claude-opus-4-6 (copywriter-template-prep-retry1)",
+      "image-gen: anthropic/claude-opus-4-6 (image-gen-image-pipeline-toilet-paper-bag)",
+      "copywriter: anthropic/claude-opus-4-6 (copywriter-template-prep-toilet-paper-bag)",
+      "deployer: anthropic/claude-opus-4-6 (deployer-copy-retry1)",
+      "deployer: anthropic/claude-opus-4-6 (deployer-copy-toilet-paper-bag)",
+      "researcher: anthropic/claude-opus-4-6 (researcher-research-toilet-paper-bag)"
+    ]
+  },
+  "recentRuns": {
+    "sampleSize": 19,
+    "models": {
+      "anthropic/claude-opus-4-6": 8,
+      "minimax/MiniMax-M2.5": 11
+    },
+    "owners": {
+      "builder": 1,
+      "example": 4,
+      "qa-agent": 1,
+      "iana": 4,
+      "researcher": 1,
+      "copywriter": 3,
+      "deployer": 2,
+      "image-gen": 1,
+      "council": 1,
+      "jerry-orchestrator": 1
+    },
+    "managedSample": [
+      {
+        "owner": "qa-agent",
+        "model": "minimax/MiniMax-M2.5",
+        "label": "qa-agent-deploy-toilet-paper-bag",
+        "createdAt": 1773375833241
+      },
+      {
+        "owner": "builder",
+        "model": "minimax/MiniMax-M2.5",
+        "label": "builder-local-browser-qa-toilet-paper-bag",
+        "createdAt": 1773375569288
+      },
+      {
+        "owner": "council",
+        "model": "anthropic/claude-opus-4-6",
+        "label": "council-static-qa-toilet-paper-bag",
+        "createdAt": 1773375454303
+      },
+      {
+        "owner": "copywriter",
+        "model": "anthropic/claude-opus-4-6",
+        "label": "copywriter-build-toilet-paper-bag",
+        "createdAt": 1773375333633
+      },
+      {
+        "owner": "copywriter",
+        "model": "anthropic/claude-opus-4-6",
+        "label": "copywriter-template-prep-retry1",
+        "createdAt": 1773375224170
+      },
+      {
+        "owner": "image-gen",
+        "model": "anthropic/claude-opus-4-6",
+        "label": "image-gen-image-pipeline-toilet-paper-bag",
+        "createdAt": 1773375007761
+      },
+      {
+        "owner": "copywriter",
+        "model": "anthropic/claude-opus-4-6",
+        "label": "copywriter-template-prep-toilet-paper-bag",
+        "createdAt": 1773375007211
+      },
+      {
+        "owner": "deployer",
+        "model": "anthropic/claude-opus-4-6",
+        "label": "deployer-copy-retry1",
+        "createdAt": 1773374534367
+      },
+      {
+        "owner": "deployer",
+        "model": "anthropic/claude-opus-4-6",
+        "label": "deployer-copy-toilet-paper-bag",
+        "createdAt": 1773374217234
+      },
+      {
+        "owner": "researcher",
+        "model": "anthropic/claude-opus-4-6",
+        "label": "researcher-research-toilet-paper-bag",
+        "createdAt": 1773374033692
+      },
+      {
+        "owner": "jerry-orchestrator",
+        "model": "minimax/MiniMax-M2.5",
+        "label": "jerry-orchestrator-toilet-paper-bag",
+        "createdAt": 1773373957833
+      }
+    ]
+  }
+}

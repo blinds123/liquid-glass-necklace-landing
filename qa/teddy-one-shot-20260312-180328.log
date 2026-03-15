@@ -1,0 +1,173 @@
+════════════════════════════════════════════
+  TEDDY ONE-SHOT RUNNER
+════════════════════════════════════════════
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+STEP: Build pipeline
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+════════════════════════════════════════════
+  AURALO PRO BUILDER v1.1
+════════════════════════════════════════════
+
+═══════════════════════════════════════════════════════════════════════════
+PHASE 7.0 - TEMPLATE VERIFICATION
+═══════════════════════════════════════════════════════════════════════════
+═══════════════════════════════════════════════════════════════════════════
+PHASE 7.0 - TEMPLATE VERIFICATION
+═══════════════════════════════════════════════════════════════════════════
+
+[1/10] Checking IMAGE-MAP.md exists...
+✅ IMAGE-MAP.md exists
+
+[2/10] Checking product.config exists...
+✅ product.config exists
+
+[3/10] Checking CTA_BUTTON_TEXT is defined...
+✅ CTA_BUTTON_TEXT is defined
+
+[4/10] Checking pricing invariants...
+✅ SINGLE_PRICE resolves to 19
+✅ BUNDLE_PRICE resolves to 29
+✅ ORDER_BUMP_PRICE resolves to 10
+
+[5/10] Checking FAQ accordion CSS pattern...
+✅ FAQ accordion CSS pattern found
+
+[6/10] Checking hero gallery swipe CSS pattern...
+✅ Hero gallery swipe CSS pattern found
+
+[7/10] Checking FAQ text visibility CSS pattern...
+✅ FAQ text visibility CSS pattern found
+
+[8/10] Checking for hardcoded bundle price drift in JavaScript...
+✅ No stale hardcoded bundle price in JavaScript
+
+[9/10] Checking section 18 has Load More button...
+✅ Section 18 has Load More button
+
+[10/10] Checking TESTIMONIAL_SECTION contract...
+✅ TESTIMONIAL_SECTION is valid (18)
+
+═══════════════════════════════════════════════════════════════════════════
+✅ PHASE 7.0 VERIFICATION PASSED
+═══════════════════════════════════════════════════════════════════════════
+
+✅ Template verification passed. Proceeding with build...
+
+=== PRE-BUILD VALIDATION ===
+  OK  FAQ text colors OK
+  OK  Secrets image loading OK (all eager)
+  WARN: 23 lazy-loaded images in hero section — consider loading="eager" for above-fold
+  WARN: 6 empty variable(s) in product.config
+  WARN MISSING IMAGE: images/awards/awards-NN.webp
+  WARN MISSING IMAGE: images/product/bundle-01.webp
+  WARN MISSING IMAGE: images/product/comparison-01.webp
+  WARN MISSING IMAGE: images/product/orderbump-01.webp
+  WARN MISSING IMAGE: images/product/product-01.webp
+  WARN MISSING IMAGE: images/product/product-02.webp
+  WARN MISSING IMAGE: images/product/product-03.webp
+  WARN MISSING IMAGE: images/product/product-04.webp
+  WARN MISSING IMAGE: images/product/product-05.webp
+  WARN MISSING IMAGE: images/product/product-06.webp
+  WARN MISSING IMAGE: images/product/product-NN.webp
+  WARN MISSING IMAGE: images/testimonials/overlayed/testimonial-01_ttbubble.webp
+  WARN MISSING IMAGE: images/testimonials/overlayed/testimonial-02_ttbubble.webp
+  WARN MISSING IMAGE: images/testimonials/overlayed/testimonial-03_ttbubble.webp
+  WARN MISSING IMAGE: images/testimonials/overlayed/testimonial-04_ttbubble.webp
+  WARN MISSING IMAGE: images/testimonials/overlayed/testimonial-05_ttbubble.webp
+  WARN MISSING IMAGE: images/testimonials/overlayed/testimonial-06_ttbubble.webp
+  WARN MISSING IMAGE: images/testimonials/overlayed/testimonial-07_ttbubble.webp
+  WARN MISSING IMAGE: images/testimonials/overlayed/testimonial-08_ttbubble.webp
+  WARN MISSING IMAGE: images/testimonials/overlayed/testimonial-09_ttbubble.webp
+  WARN MISSING IMAGE: images/testimonials/overlayed/testimonial-10_ttbubble.webp
+  WARN MISSING IMAGE: images/testimonials/overlayed/testimonial-11_ttbubble.webp
+  WARN MISSING IMAGE: images/testimonials/overlayed/testimonial-12_ttbubble.webp
+  WARN MISSING IMAGE: images/testimonials/overlayed/testimonial-13_ttbubble.webp
+  WARN MISSING IMAGE: images/testimonials/overlayed/testimonial-14_ttbubble.webp
+  WARN MISSING IMAGE: images/testimonials/overlayed/testimonial-15_ttbubble.webp
+  WARN MISSING IMAGE: images/testimonials/overlayed/testimonial-16_ttbubble.webp
+  WARN MISSING IMAGE: images/testimonials/overlayed/testimonial-17_ttbubble.webp
+  WARN MISSING IMAGE: images/testimonials/overlayed/testimonial-18_ttbubble.webp
+  WARN MISSING IMAGE: images/testimonials/overlayed/testimonial-NN_ttbubble.webp
+  WARN MISSING IMAGE: images/testimonials/testimonial-NN.webp
+  WARN MISSING IMAGE: images/universal-assets/size-chart.webp
+  WARN: 32 image path(s) in product.config don't exist on disk
+  OK  Section deduplication: build.sh assembles sections in fixed order
+=== PRE-BUILD VALIDATION COMPLETE ===
+
+
+=== MANIFEST VALIDATION ===
+════════════════════════════════════════════
+  MANIFEST VALIDATION
+════════════════════════════════════════════
+Reading MANIFEST.json...
+✓ Manifest is valid JSON
+
+=== CHECKING REQUIRED IMAGES ===
+  ✗ MISSING: images/product/product-01.webp
+  ✗ MISSING: images/product/product-02.webp
+  ✗ MISSING: images/product/product-03.webp
+  ✗ MISSING: images/product/product-04.webp
+  ✗ MISSING: images/product/product-05.webp
+  ✗ MISSING: images/product/product-06.webp
+  ✗ MISSING: images/product/comparison-01.webp
+  ✗ MISSING: images/product/orderbump-01.webp
+  ✗ MISSING: images/product/bundle-01.webp
+  ✓ images/awards/awards-1.webp
+  ✓ images/awards/awards-2.webp
+  ✓ images/awards/awards-3.webp
+  ✓ images/awards/awards-4.webp
+  ✓ images/awards/awards-5.webp
+  ✗ MISSING: images/testimonials/testimonial-01.webp
+  ✗ MISSING: images/testimonials/testimonial-02.webp
+  ✗ MISSING: images/testimonials/testimonial-03.webp
+  ✗ MISSING: images/testimonials/testimonial-04.webp
+  ✗ MISSING: images/testimonials/testimonial-05.webp
+  ✗ MISSING: images/testimonials/testimonial-06.webp
+  ✗ MISSING: images/testimonials/testimonial-07.webp
+  ✗ MISSING: images/testimonials/testimonial-08.webp
+  ✗ MISSING: images/testimonials/testimonial-09.webp
+  ✗ MISSING: images/testimonials/testimonial-10.webp
+  ✗ MISSING: images/testimonials/testimonial-11.webp
+  ✗ MISSING: images/testimonials/testimonial-12.webp
+  ✗ MISSING: images/testimonials/testimonial-13.webp
+  ✗ MISSING: images/testimonials/testimonial-14.webp
+  ✗ MISSING: images/testimonials/testimonial-15.webp
+  ✗ MISSING: images/testimonials/testimonial-16.webp
+  ✗ MISSING: images/testimonials/testimonial-17.webp
+  ✗ MISSING: images/testimonials/testimonial-18.webp
+  ✗ MISSING: images/testimonials/testimonial-19.webp
+  ✗ MISSING: images/testimonials/testimonial-20.webp
+  ✗ MISSING: images/testimonials/testimonial-21.webp
+  ✗ MISSING: images/testimonials/testimonial-22.webp
+  ✗ MISSING: images/testimonials/testimonial-23.webp
+  ✗ MISSING: images/testimonials/testimonial-24.webp
+  ✗ MISSING: images/testimonials/testimonial-25.webp
+  ✗ MISSING: images/product/overlayed/product-01_ttbubble.webp
+  ✗ MISSING: images/product/overlayed/product-02_ttbubble.webp
+  ✗ MISSING: images/product/overlayed/product-03_ttbubble.webp
+  ✗ MISSING: images/product/overlayed/product-04_ttbubble.webp
+  ✗ MISSING: images/product/overlayed/product-05_ttbubble.webp
+  ✗ MISSING: images/product/overlayed/product-06_ttbubble.webp
+  ✗ MISSING: images/testimonials/overlayed/testimonial-01_ttbubble.webp
+  ✗ MISSING: images/testimonials/overlayed/testimonial-02_ttbubble.webp
+  ✗ MISSING: images/testimonials/overlayed/testimonial-03_ttbubble.webp
+  ✗ MISSING: images/testimonials/overlayed/testimonial-04_ttbubble.webp
+  ✗ MISSING: images/testimonials/overlayed/testimonial-05_ttbubble.webp
+  ✗ MISSING: images/testimonials/overlayed/testimonial-06_ttbubble.webp
+  ✗ MISSING: images/testimonials/overlayed/testimonial-07_ttbubble.webp
+  ✗ MISSING: images/testimonials/overlayed/testimonial-08_ttbubble.webp
+  ✗ MISSING: images/testimonials/overlayed/testimonial-09_ttbubble.webp
+  ✗ MISSING: images/testimonials/overlayed/testimonial-10_ttbubble.webp
+  ✗ MISSING: images/testimonials/overlayed/testimonial-11_ttbubble.webp
+  ✗ MISSING: images/testimonials/overlayed/testimonial-12_ttbubble.webp
+  ✓ images/founder/founder-1.webp
+
+=== CHECKING FORBIDDEN FILES ===
+
+=== CHECKING NAMING CONVENTIONS ===
+
+════════════════════════════════════════════
+  VALIDATION FAILED: 52 error(s)
+════════════════════════════════════════════
+
+FATAL: Manifest validation failed. Fix missing images before building.

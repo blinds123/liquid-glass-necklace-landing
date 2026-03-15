@@ -1,0 +1,46 @@
+{
+  "testimonials": [
+    {
+      "name": "Sarah M.",
+      "text": "These jeans are absolutely unreal. The 3D flowers pop so much more in person—i wore them to brunch with my girls and literally every single person at the table asked where i got them. I've never gotten so many compliments in my life. The fit is incredible too, way better than those $80 jeans I bought last month that sat in my closet.",
+      "verified": true,
+      "pain_point": "jeans that don't fit"
+    },
+    {
+      "name": "Jessica K.",
+      "text": "Finally found jeans that make me feel like myself again. The embroidery is stunning—every petal looks hand-stitched with so much detail. I was tired of boring dark wash jeans that make me look like everyone else. These are my new go-to for any occasion.",
+      "verified": true,
+      "pain_point": "boring clothes"
+    },
+    {
+      "name": "Amanda R.",
+      "text": "Wore these to a outdoor concert and honestly? Game changer. The flowers caught the sunset light and I had strangers taking photos of my outfit. For $29?? I would've paid triple for this quality. My old jeans from the mall cost more and look basic in comparison.",
+      "verified": true,
+      "pain_point": "overpriced"
+    },
+    {
+      "name": "Rachel T.",
+      "text": "As someone with curves, finding jeans that fit right is a nightmare. These hug in all the right places and the stretch is perfect—not too tight, not loose. The flower detailing around the pockets is such a cute touch. I've worn them three times already this week.",
+      "verified": true,
+      "pain_point": "jeans that don't fit"
+    },
+    {
+      "name": "Olivia B.",
+      "text": "My closet was full of the same black and blue jeans until these came along. The 3D flowers add so much personality—I feel like I'm wearing a piece of art. Got stopped at the grocery store by someone asking about them. Worth every penny.",
+      "verified": true,
+      "pain_point": "boring clothes"
+    },
+    {
+      "name": "Emma L.",
+      "text": "These are hands down the best jeans I've ever owned. The embroidered flowers are even prettier than the TikTok videos—it's like they added a whole new dimension to my outfit. I was skeptical about the price but now I'm telling everyone I know.",
+      "verified": true,
+      "pain_point": "overpriced"
+    },
+    {
+      "name": "Mia D.",
+      "text": "Wore these on a date and my date literally said 'those jeans are amazing' within the first 5 minutes. The fit makes my legs look so long and the flowers are such a statement piece. Finally, jeans that make me feel confident instead of frumpy.",
+      "verified": true,
+      "pain_point": "jeans that don't fit"
+    }
+  ]
+}

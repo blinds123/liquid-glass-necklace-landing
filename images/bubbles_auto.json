@@ -1,0 +1,282 @@
+{
+  "testimonial-07.webp": {
+    "question": "Does this actually work?",
+    "answer": "OMG yes! Saw results immediately!",
+    "question_username": "zoe.p",
+    "answer_username": "happycustomer",
+    "answer_verified": true,
+    "objection_type": "vehicle"
+  },
+  "testimonial-11.webp": {
+    "question": "Is this just like other products?",
+    "answer": "No way! Completely different technology",
+    "question_username": "laura.h",
+    "answer_username": "happycustomer",
+    "answer_verified": true,
+    "objection_type": "vehicle"
+  },
+  "testimonial-10.webp": {
+    "question": "I've tried everything...",
+    "answer": "Same! But this finally worked for me!",
+    "question_username": "hannah.l",
+    "answer_username": "happycustomer",
+    "answer_verified": true,
+    "objection_type": "vehicle"
+  },
+  "testimonial-06.webp": {
+    "question": "Is it hard to use?",
+    "answer": "So easy! Anyone can do it",
+    "question_username": "ruby.w",
+    "answer_username": "happycustomer",
+    "answer_verified": true,
+    "objection_type": "internal"
+  },
+  "testimonial-21.webp": {
+    "question": "Will this work for me though?",
+    "answer": "It works for all body types!",
+    "question_username": "elena.v",
+    "answer_username": "happycustomer",
+    "answer_verified": true,
+    "objection_type": "internal"
+  },
+  "testimonial-01.webp": {
+    "question": "I'm not sure I'm the right fit...",
+    "answer": "Neither was I! And it still works!",
+    "question_username": "ruby.w",
+    "answer_username": "happycustomer",
+    "answer_verified": true,
+    "objection_type": "internal"
+  },
+  "testimonial-17.webp": {
+    "question": "I don't have time for this",
+    "answer": "Takes less than 5 minutes a day!",
+    "question_username": "amber.s",
+    "answer_username": "happycustomer",
+    "answer_verified": true,
+    "objection_type": "external"
+  },
+  "testimonial-16.webp": {
+    "question": "It's too expensive",
+    "answer": "Way cheaper than alternatives!",
+    "question_username": "lea.f",
+    "answer_username": "happycustomer",
+    "answer_verified": true,
+    "objection_type": "external"
+  },
+  "testimonial-20.webp": {
+    "question": "What will people think?",
+    "answer": "Everyone asks where I got it!",
+    "question_username": "amber.s",
+    "answer_username": "happycustomer",
+    "answer_verified": true,
+    "objection_type": "external"
+  },
+  "testimonial-19.webp": {
+    "question": "Does this actually work?",
+    "answer": "OMG yes! Saw results immediately!",
+    "question_username": "lisa.m",
+    "answer_username": "happycustomer",
+    "answer_verified": true,
+    "objection_type": "vehicle"
+  },
+  "testimonial-23.webp": {
+    "question": "Is this just like other products?",
+    "answer": "No way! Completely different technology",
+    "question_username": "laura.h",
+    "answer_username": "happycustomer",
+    "answer_verified": true,
+    "objection_type": "vehicle"
+  },
+  "testimonial-15.webp": {
+    "question": "I've tried everything...",
+    "answer": "Same! But this finally worked for me!",
+    "question_username": "lea.f",
+    "answer_username": "happycustomer",
+    "answer_verified": true,
+    "objection_type": "vehicle"
+  },
+  "testimonial-03.webp": {
+    "question": "Is it hard to use?",
+    "answer": "So easy! Anyone can do it",
+    "question_username": "sarah.k",
+    "answer_username": "happycustomer",
+    "answer_verified": true,
+    "objection_type": "internal"
+  },
+  "testimonial-02.webp": {
+    "question": "Will this work for me though?",
+    "answer": "It works for all body types!",
+    "question_username": "mia.d",
+    "answer_username": "happycustomer",
+    "answer_verified": true,
+    "objection_type": "internal"
+  },
+  "testimonial-14.webp": {
+    "question": "I'm not sure I'm the right fit...",
+    "answer": "Neither was I! And it still works!",
+    "question_username": "lily.b",
+    "answer_username": "happycustomer",
+    "answer_verified": true,
+    "objection_type": "internal"
+  },
+  "testimonial-22.webp": {
+    "question": "I don't have time for this",
+    "answer": "Takes less than 5 minutes a day!",
+    "question_username": "julia.r",
+    "answer_username": "happycustomer",
+    "answer_verified": true,
+    "objection_type": "external"
+  },
+  "testimonial-18.webp": {
+    "question": "It's too expensive",
+    "answer": "Way cheaper than alternatives!",
+    "question_username": "johanna.p",
+    "answer_username": "happycustomer",
+    "answer_verified": true,
+    "objection_type": "external"
+  },
+  "testimonial-13.webp": {
+    "question": "What will people think?",
+    "answer": "Everyone asks where I got it!",
+    "question_username": "alice.d",
+    "answer_username": "happycustomer",
+    "answer_verified": true,
+    "objection_type": "external"
+  },
+  "testimonial-05.webp": {
+    "question": "Does this actually work?",
+    "answer": "OMG yes! Saw results immediately!",
+    "question_username": "hannah.l",
+    "answer_username": "happycustomer",
+    "answer_verified": true,
+    "objection_type": "vehicle"
+  },
+  "testimonial-09.webp": {
+    "question": "Is this just like other products?",
+    "answer": "No way! Completely different technology",
+    "question_username": "anna.k",
+    "answer_username": "happycustomer",
+    "answer_verified": true,
+    "objection_type": "vehicle"
+  },
+  "testimonial-25.webp": {
+    "question": "I've tried everything...",
+    "answer": "Same! But this finally worked for me!",
+    "question_username": "grace.k",
+    "answer_username": "happycustomer",
+    "answer_verified": true,
+    "objection_type": "vehicle"
+  },
+  "testimonial-24.webp": {
+    "question": "Is it hard to use?",
+    "answer": "So easy! Anyone can do it",
+    "question_username": "sophie.b",
+    "answer_username": "happycustomer",
+    "answer_verified": true,
+    "objection_type": "internal"
+  },
+  "testimonial-08.webp": {
+    "question": "Will this work for me though?",
+    "answer": "It works for all body types!",
+    "question_username": "emma.s",
+    "answer_username": "happycustomer",
+    "answer_verified": true,
+    "objection_type": "internal"
+  },
+  "testimonial-04.webp": {
+    "question": "I'm not sure I'm the right fit...",
+    "answer": "Neither was I! And it still works!",
+    "question_username": "emma.s",
+    "answer_username": "happycustomer",
+    "answer_verified": true,
+    "objection_type": "internal"
+  },
+  "testimonial-12.webp": {
+    "question": "I don't have time for this",
+    "answer": "Takes less than 5 minutes a day!",
+    "question_username": "lisa.m",
+    "answer_username": "happycustomer",
+    "answer_verified": true,
+    "objection_type": "external"
+  },
+  "single-01.webp": {
+    "question": "It's too expensive",
+    "answer": "Way cheaper than alternatives!",
+    "question_username": "sarah.k",
+    "answer_username": "happycustomer",
+    "answer_verified": true,
+    "objection_type": "external"
+  },
+  "product-01.webp": {
+    "question": "What will people think?",
+    "answer": "Everyone asks where I got it!",
+    "question_username": "lea.f",
+    "answer_username": "happycustomer",
+    "answer_verified": true,
+    "objection_type": "external"
+  },
+  "bundle-01.webp": {
+    "question": "Does this actually work?",
+    "answer": "OMG yes! Saw results immediately!",
+    "question_username": "lisa.m",
+    "answer_username": "happycustomer",
+    "answer_verified": true,
+    "objection_type": "vehicle"
+  },
+  "comparison-01.webp": {
+    "question": "Is this just like other products?",
+    "answer": "No way! Completely different technology",
+    "question_username": "zoe.p",
+    "answer_username": "happycustomer",
+    "answer_verified": true,
+    "objection_type": "vehicle"
+  },
+  "product-06.webp": {
+    "question": "I've tried everything...",
+    "answer": "Same! But this finally worked for me!",
+    "question_username": "lea.f",
+    "answer_username": "happycustomer",
+    "answer_verified": true,
+    "objection_type": "vehicle"
+  },
+  "product-05.webp": {
+    "question": "Is it hard to use?",
+    "answer": "So easy! Anyone can do it",
+    "question_username": "sophie.b",
+    "answer_username": "happycustomer",
+    "answer_verified": true,
+    "objection_type": "internal"
+  },
+  "orderbump-01.webp": {
+    "question": "Will this work for me though?",
+    "answer": "It works for all body types!",
+    "question_username": "lea.f",
+    "answer_username": "happycustomer",
+    "answer_verified": true,
+    "objection_type": "internal"
+  },
+  "product-04.webp": {
+    "question": "I'm not sure I'm the right fit...",
+    "answer": "Neither was I! And it still works!",
+    "question_username": "amber.s",
+    "answer_username": "happycustomer",
+    "answer_verified": true,
+    "objection_type": "internal"
+  },
+  "product-03.webp": {
+    "question": "I don't have time for this",
+    "answer": "Takes less than 5 minutes a day!",
+    "question_username": "lea.f",
+    "answer_username": "happycustomer",
+    "answer_verified": true,
+    "objection_type": "external"
+  },
+  "product-02.webp": {
+    "question": "It's too expensive",
+    "answer": "Way cheaper than alternatives!",
+    "question_username": "sarah.k",
+    "answer_username": "happycustomer",
+    "answer_verified": true,
+    "objection_type": "external"
+  }
+}

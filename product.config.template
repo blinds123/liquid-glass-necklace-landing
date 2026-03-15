@@ -1,0 +1,409 @@
+# =============================================================================
+# TEDDY BASE TEMPLATE — product.config
+# =============================================================================
+# For real product runs, copy this file to product.config and fill it from research.
+# The repo root product.config may contain a canonical smoke-test fixture for local QA.
+#
+# HOW TO USE:
+#   1. cp product.config.template product.config
+#   2. Fill EVERY variable in the REQUIRED section (none can be empty "")
+#   3. Fill OPTIONAL section if those sections are included in your build
+#   4. Run ./build.sh
+# =============================================================================
+# FORMAT: VARIABLE_NAME="value"    <- BASH format. NOT JSON. NOT YAML.
+# PRICING: FIXED — Single $19, Bundle $59, Order Bump $10 (prechecked = shows $29). DO NOT CHANGE.
+# =============================================================================
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# SECTION A: REQUIRED — Fill ALL of these before running build.sh
+# ═══════════════════════════════════════════════════════════════════════════════
+
+# --- Core Identity ---
+BRAND_NAME=""              # e.g. "YourBrand"
+PRODUCT_NAME=""            # e.g. "Your Product Name"
+
+# --- Core URLs & IDs (can use placeholder values during build, fill real values before deploy) ---
+NETLIFY_SITE_ID=""         # From Netlify dashboard
+CANONICAL_URL=""           # e.g. "https://yourproduct.yourbrand.com"
+SITE_URL=""                # e.g. "https://yourproduct.yourbrand.com"
+META_DESCRIPTION=""        # 155 chars max — for Google
+OG_DESCRIPTION=""          # For social sharing
+OG_IMAGE_URL=""            # Social sharing image URL
+PRODUCT_URL=""             # Product page URL
+PRODUCT_FULL_URL=""        # Full product URL with domain
+PRODUCT_ID=""              # Product ID
+VARIANT_ID=""              # Product variant ID
+SHOP_URL=""                # Shop URL
+ACCOUNT_URL=""             # Account/login URL
+LOGO_URL=""                # Logo image URL
+
+# --- Brand Logo Placeholders ---
+# Keep these as plain placeholders. The template wraps them safely at render time.
+BRAND_LOGO_HTML="{{BRAND_NAME}}"
+# NOTE: BRAND_LOGO_HTML_MINI must be the FULL brand name (not a single letter).
+BRAND_LOGO_HTML_MINI="{{BRAND_NAME}}"
+
+# --- FIXED PRICING (DO NOT CHANGE) ---
+# Preferred format: plain integers. build.sh will normalize these to display-safe HTML.
+# Legacy encoded values like "&#36;19" are still accepted, but new configs should use integers.
+SINGLE_PRICE="19"
+BUNDLE_PRICE="59"
+BUNDLE_OLD_PRICE="118"
+# NOTE: Value is amount ONLY (no "Save" prefix). Template adds "Save" automatically.
+BUNDLE_SAVINGS="59"
+ORDER_BUMP_PRICE="10"
+GUARANTEE_DAYS="30"
+PRICE="19"
+PRICE_ORIGINAL="59"
+DISCOUNT_PERCENT="68"
+BUNDLE_TITLE_2X=""         # e.g. "Best Value - 2 Pack"
+BUNDLE_DESC_2X=""          # Bundle description
+
+# --- Social Proof ---
+REVIEW_COUNT=""            # e.g. "2,847"
+GUARANTEE_NAME=""          # e.g. "30-Day Money Back Guarantee"
+GUARANTEE_CONDITION=""     # e.g. "No questions asked"
+AUDIENCE=""                # e.g. "women 25-45"
+AUDIENCE_DISPLAY=""       # Customer-facing audience description (e.g. "women") — no age ranges
+
+# --- Hero Copy ---
+HEADLINE_HOOK=""           # Main attention-grabbing headline
+HEADLINE_OPENING_COPY=""   # Hero opening copy paragraph
+TAGLINE=""                 # One-line product promise
+ANNOUNCEMENT_BAR_TEXT=""   # Top bar text e.g. "Free US Shipping Today Only"
+HERO_FEATURE_1=""          # Quick benefit e.g. "Machine Washable"
+HERO_FEATURE_2=""
+HERO_FEATURE_3=""
+HERO_FEATURE_4=""
+
+# --- Bridge / Comparison Section ---
+BRIDGE_HEADLINE=""
+BRIDGE_SUBHEADLINE=""
+COMPARISON_HEADLINE=""
+COMPARISON_PARAGRAPH=""
+
+# --- Feature Headlines ---
+FEATURE_HEADLINE_1=""
+FEATURE_HEADLINE_2=""
+FEATURE_HEADLINE_3=""
+
+# --- Founder Story (Epiphany Bridge) ---
+FOUNDER_SECTION_HEADING="" # Section heading e.g. "Our Story"
+FOUNDER_BACKSTORY=""       # Who they were before (2-3 sentences)
+FOUNDER_EPIPHANY=""        # The "aha" moment (2-3 sentences)
+FOUNDER_WALL=""            # The problem they hit (1-2 sentences)
+FOUNDER_PLAN=""            # What they decided to do (1-2 sentences)
+FOUNDER_TRANSFORMATION=""  # The result they achieved (2-3 sentences)
+FOUNDER_INVITATION=""      # CTA to the reader (1-2 sentences)
+
+# --- 3 Secrets ---
+SECRET_HEADLINE_1=""
+SECRET_HEADING_1=""
+SECRET_PARAGRAPH_1=""
+SECRET_PARAGRAPH_1_2=""    # Optional second paragraph
+SECRET_HEADLINE_2=""
+SECRET_HEADING_2=""
+SECRET_PARAGRAPH_2=""
+SECRET_PARAGRAPH_2_2=""
+SECRET_HEADLINE_3=""
+SECRET_HEADING_3=""
+SECRET_PARAGRAPH_3=""
+SECRET_PARAGRAPH_3_2=""
+SECRET_BENEFIT_TEXT=""      # Benefit text for secrets section
+
+# --- FAQ (5 questions) ---
+FAQ_HEADING=""             # e.g. "Frequently Asked Questions"
+TESTIMONIAL_SECTION="18"   # "18" default grid testimonials with Load More; use "15" only by explicit override
+FAQ_IMAGE_SECTION_ENABLED="0"  # "1" only if you intentionally want the optional FAQ image block
+FAQ_QUESTION_1=""
+FAQ_ANSWER_1=""
+FAQ_ICON_1=""              # Material icon name e.g. "check_circle"
+FAQ_QUESTION_2=""
+FAQ_ANSWER_2=""
+FAQ_ICON_2=""
+FAQ_QUESTION_3=""
+FAQ_ANSWER_3=""
+FAQ_ICON_3=""
+FAQ_QUESTION_4=""
+FAQ_ANSWER_4=""
+FAQ_ICON_4=""
+FAQ_QUESTION_5=""
+FAQ_ANSWER_5=""
+FAQ_ICON_5=""
+
+# --- Rotating Testimonials (5 short quotes for hero area) ---
+ROTATING_TESTIMONIAL_1=""
+ROTATING_TESTIMONIAL_2=""
+ROTATING_TESTIMONIAL_3=""
+ROTATING_TESTIMONIAL_4=""
+ROTATING_TESTIMONIAL_5=""
+
+# --- Interstitial Testimonial ---
+INTERSTITIAL_TESTIMONIAL_1_QUOTE=""
+INTERSTITIAL_TESTIMONIAL_1_AUTHOR=""
+
+# --- Order Bump ---
+ORDER_BUMP_HEADLINE=""     # e.g. "Add This Essential Accessory"
+ORDER_BUMP_DESC=""         # 1-2 sentences on what it is and why
+
+# --- Custom Reviews Section ---
+CUSTOM_REVIEWS_HEADING=""     # Heading above review cards (e.g. "What Women Are Saying")
+CUSTOM_REVIEWS_SUBHEADING=""  # Sub-line under heading (e.g. "Real reviews from real customers")
+
+# --- CTA Banner ---
+CTA_BANNER_HEADING=""      # Final push headline before footer
+CTA_BANNER_TEXT=""         # CTA banner supporting text
+
+# --- Promise Section ---
+PROMISE_HEADING=""         # Guarantee section headline
+PROMISE_POINT_1=""
+PROMISE_POINT_2=""
+PROMISE_POINT_3=""
+PROMISE_POINT_4=""
+
+# --- Custom Sections ---
+CUSTOM_SECTION_HEADING=""
+CUSTOM_SECTION_TEXT=""
+
+# --- Slideshow Sections ---
+SLIDESHOW_HEADING_1=""
+SLIDESHOW_TEXT_1=""
+SLIDESHOW_HEADING_2=""
+SLIDESHOW_TEXT_2=""
+
+# --- Multirow Sections ---
+MULTIROW_1_PARAGRAPH=""
+MULTIROW_2_PARAGRAPH=""
+MULTIROW_2_HEADING=""
+MULTIROW_2_PARAGRAPH_1=""
+MULTIROW_2_PARAGRAPH_2=""
+MULTIROW_3_PARAGRAPH=""
+
+# --- Size / Color UI ---
+# SIZE_OPTIONS must be HTML option elements, NOT plain text!
+# CORRECT format:
+SIZE_OPTIONS="<option value=\"XS\">XS</option><option value=\"S\">S</option><option value=\"M\">M</option><option value=\"L\">L</option><option value=\"XL\">XL</option>"
+# WRONG format (will break size selectors):
+# SIZE_OPTIONS="XS | S | M | L | XL"  # ❌ This is text, not HTML!
+COLOR_UI_HTML=""           # Color/variant selector HTML
+COLOR_IMAGE_MAP="{}"      # JSON object mapping color names to image paths. Use {} for single-color products.
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# SECTION C: IMAGE PATHS — Default paths for generated images
+# ═══════════════════════════════════════════════════════════════════════════════
+# NAMING CONVENTIONS:
+#   - Product raw:       images/product/product-NN.webp (NN=01-06)
+ overlay:   images#   - Product/product/overlayed/product-NN_ttbubble.webp
+#   - Testimonial raw:   images/testimonials/testimonial-NN.webp (NN=01-25)
+#   - Testimonial overlay: images/testimonials/overlayed/testimonial-NN_ttbubble.webp (NN=01-25)
+#   - Awards:           images/awards/awards-NN.webp (NN=01-05)
+#   - Founder:          images/founder/founder-1.webp (or reuse awards-1.webp)
+# DO NOT USE: avatar files, PNG/JPG (use WebP only), config JSONs in image dirs
+# ═══════════════════════════════════════════════════════════════════════════════
+
+# --- Product Images (raw, no bubble overlay) ---
+# PRODUCT_IMAGE_1 is the buy-box thumbnail and must be a clean product-only shot.
+PRODUCT_IMAGE_1="images/product/single-01.webp"
+PRODUCT_IMAGE_2="images/product/product-02.webp"
+PRODUCT_IMAGE_3="images/product/product-03.webp"
+PRODUCT_IMAGE_4="images/product/product-04.webp"
+PRODUCT_IMAGE_5="images/product/product-05.webp"
+PRODUCT_IMAGE_6="images/product/product-06.webp"
+# FOUNDER uses the same image as AWARD_IMAGE_1 (pre-existing template asset, NOT Runware-generated)
+FOUNDER_IMAGE="images/awards/awards-1.webp"
+COMPARISON_IMAGE="images/product/comparison-01.webp"
+ORDER_BUMP_IMAGE="images/product/orderbump-01.webp"
+BUNDLE_IMAGE="images/product/bundle-01.webp"
+# --- Secrets (Waistmafia: use testimonial-04, 05, 06 for middle section) ---
+SECRET_IMAGE_1="images/testimonials/overlayed/testimonial-04_ttbubble.webp"
+SECRET_IMAGE_2="images/testimonials/overlayed/testimonial-05_ttbubble.webp"
+SECRET_IMAGE_3="images/testimonials/overlayed/testimonial-06_ttbubble.webp"
+# FEATURE images — LEGACY/UNUSED by current section HTML templates.
+# The features section (08-features-3-fibs.html) uses MULTIROW_IMAGE_1-3 instead.
+# Kept for backward compatibility — safe to ignore.
+FEATURE_IMAGE_1="images/product/product-05.webp"
+FEATURE_IMAGE_2="images/product/product-06.webp"
+
+# --- Other Images ---
+# --- FAQ uses testimonial-03 (still in rotation) ---
+FAQ_IMAGE="images/testimonials/overlayed/testimonial-03_ttbubble.webp"
+SIZE_CHART_IMAGE="images/universal-assets/size-chart.webp"
+# CTA Banner uses testimonial overlay image
+CTA_BANNER_IMAGE="images/testimonials/overlayed/testimonial-15_ttbubble.webp"
+# SLIDESHOW uses testimonial overlay images
+SLIDESHOW_IMAGE_1="images/testimonials/overlayed/testimonial-13_ttbubble.webp"
+SLIDESHOW_IMAGE_2="images/testimonials/overlayed/testimonial-14_ttbubble.webp"
+# MULTIROW uses testimonial overlay images
+MULTIROW_IMAGE_1="images/testimonials/overlayed/testimonial-07_ttbubble.webp"
+MULTIROW_IMAGE_2="images/testimonials/overlayed/testimonial-08_ttbubble.webp"
+MULTIROW_IMAGE_3="images/testimonials/overlayed/testimonial-09_ttbubble.webp"
+MULTIROW_2_IMAGE="images/product/product-05.webp"
+# COLOR_IMAGE_MAP: JS object for color→image mapping. Single-color products use {} (empty).
+# Multi-color example: {"Olive":"images/product/product-01.webp","Black":"images/product/product-02.webp"}
+COLOR_IMAGE_MAP="{}"
+
+# --- Product Overlays (with TikTok bubble) ---
+# Generated by Phase 6B - bubble overlay application
+# These are used in hero, secrets, FAQ sections
+
+# --- Awards Images ---
+AWARDS_HEADING=""              # e.g. "As Featured In" or "Award-Winning Design"
+AWARD_IMAGE_1="images/awards/awards-1.webp"
+AWARD_IMAGE_2="images/awards/awards-2.webp"
+AWARD_IMAGE_3="images/awards/awards-3.webp"
+AWARD_IMAGE_4="images/awards/awards-4.webp"
+AWARD_IMAGE_5="images/awards/awards-5.webp"
+AWARD_TEXT_1=""                 # Award badge caption e.g. "Best New Product 2024"
+AWARD_TEXT_2=""
+AWARD_TEXT_3=""
+AWARD_TEXT_4=""
+AWARD_TEXT_5=""
+
+# --- Testimonial Grid Images (Waistmafia: 25-card default section) ---
+TESTIMONIAL_IMAGE_1="images/testimonials/overlayed/testimonial-04_ttbubble.webp"
+TESTIMONIAL_IMAGE_2="images/testimonials/overlayed/testimonial-05_ttbubble.webp"
+TESTIMONIAL_IMAGE_3="images/testimonials/overlayed/testimonial-06_ttbubble.webp"
+TESTIMONIAL_IMAGE_4="images/testimonials/overlayed/testimonial-07_ttbubble.webp"
+TESTIMONIAL_IMAGE_5="images/testimonials/overlayed/testimonial-08_ttbubble.webp"
+TESTIMONIAL_IMAGE_6="images/testimonials/overlayed/testimonial-09_ttbubble.webp"
+TESTIMONIAL_IMAGE_7="images/testimonials/overlayed/testimonial-10_ttbubble.webp"
+TESTIMONIAL_IMAGE_8="images/testimonials/overlayed/testimonial-11_ttbubble.webp"
+TESTIMONIAL_IMAGE_9="images/testimonials/overlayed/testimonial-12_ttbubble.webp"
+TESTIMONIAL_IMAGE_10="images/testimonials/overlayed/testimonial-13_ttbubble.webp"
+TESTIMONIAL_IMAGE_11="images/testimonials/overlayed/testimonial-14_ttbubble.webp"
+TESTIMONIAL_IMAGE_12="images/testimonials/overlayed/testimonial-15_ttbubble.webp"
+TESTIMONIAL_IMAGE_13="images/testimonials/overlayed/testimonial-16_ttbubble.webp"
+TESTIMONIAL_IMAGE_14="images/testimonials/overlayed/testimonial-17_ttbubble.webp"
+TESTIMONIAL_IMAGE_15="images/testimonials/overlayed/testimonial-18_ttbubble.webp"
+TESTIMONIAL_IMAGE_16="images/testimonials/overlayed/testimonial-19_ttbubble.webp"
+TESTIMONIAL_IMAGE_17="images/testimonials/overlayed/testimonial-20_ttbubble.webp"
+TESTIMONIAL_IMAGE_18="images/testimonials/overlayed/testimonial-21_ttbubble.webp"
+TESTIMONIAL_IMAGE_19="images/testimonials/overlayed/testimonial-22_ttbubble.webp"
+TESTIMONIAL_IMAGE_20="images/testimonials/overlayed/testimonial-23_ttbubble.webp"
+TESTIMONIAL_IMAGE_21="images/testimonials/overlayed/testimonial-24_ttbubble.webp"
+TESTIMONIAL_IMAGE_22="images/testimonials/overlayed/testimonial-25_ttbubble.webp"
+TESTIMONIAL_IMAGE_23="images/testimonials/overlayed/testimonial-01_ttbubble.webp"
+TESTIMONIAL_IMAGE_24="images/testimonials/overlayed/testimonial-02_ttbubble.webp"
+TESTIMONIAL_IMAGE_25="images/testimonials/overlayed/testimonial-03_ttbubble.webp"
+
+# --- Strip Images (REMOVED - Waistmafia pattern has no carousel strip) ---
+
+# --- Testimonials (25 reviews) ---
+TESTIMONIAL_1_QUOTE=""
+TESTIMONIAL_1_AUTHOR=""    # First name only e.g. "Sarah M."
+TESTIMONIAL_1_LOCATION=""  # e.g. "Austin, TX"
+TESTIMONIAL_1_TITLE=""     # Star rating display e.g. "★★★★★"
+
+TESTIMONIAL_2_QUOTE=""
+TESTIMONIAL_2_AUTHOR=""
+TESTIMONIAL_2_LOCATION=""
+TESTIMONIAL_2_TITLE=""
+
+TESTIMONIAL_3_QUOTE=""
+TESTIMONIAL_3_AUTHOR=""
+TESTIMONIAL_3_LOCATION=""
+TESTIMONIAL_3_TITLE=""
+
+TESTIMONIAL_4_QUOTE=""
+TESTIMONIAL_4_AUTHOR=""
+TESTIMONIAL_4_LOCATION=""
+TESTIMONIAL_4_TITLE=""
+
+TESTIMONIAL_5_QUOTE=""
+TESTIMONIAL_5_AUTHOR=""
+TESTIMONIAL_5_LOCATION=""
+TESTIMONIAL_5_TITLE=""
+
+TESTIMONIAL_6_QUOTE=""
+TESTIMONIAL_6_AUTHOR=""
+TESTIMONIAL_6_LOCATION=""
+TESTIMONIAL_6_TITLE=""
+
+TESTIMONIAL_7_QUOTE=""
+TESTIMONIAL_7_AUTHOR=""
+TESTIMONIAL_7_LOCATION=""
+TESTIMONIAL_7_TITLE=""
+
+TESTIMONIAL_8_QUOTE=""
+TESTIMONIAL_8_AUTHOR=""
+TESTIMONIAL_8_LOCATION=""
+TESTIMONIAL_8_TITLE=""
+
+TESTIMONIAL_9_QUOTE=""
+TESTIMONIAL_9_AUTHOR=""
+TESTIMONIAL_9_LOCATION=""
+TESTIMONIAL_9_TITLE=""
+
+TESTIMONIAL_10_QUOTE=""
+TESTIMONIAL_10_AUTHOR=""
+TESTIMONIAL_10_LOCATION=""
+TESTIMONIAL_10_TITLE=""
+
+TESTIMONIAL_11_QUOTE=""
+TESTIMONIAL_11_AUTHOR=""
+TESTIMONIAL_11_LOCATION=""
+TESTIMONIAL_11_TITLE=""
+
+TESTIMONIAL_12_QUOTE=""
+TESTIMONIAL_12_AUTHOR=""
+TESTIMONIAL_12_LOCATION=""
+TESTIMONIAL_12_TITLE=""
+TESTIMONIAL_13_QUOTE=""
+TESTIMONIAL_13_AUTHOR=""
+TESTIMONIAL_13_LOCATION=""
+TESTIMONIAL_13_TITLE=""
+TESTIMONIAL_14_QUOTE=""
+TESTIMONIAL_14_AUTHOR=""
+TESTIMONIAL_14_LOCATION=""
+TESTIMONIAL_14_TITLE=""
+TESTIMONIAL_15_QUOTE=""
+TESTIMONIAL_15_AUTHOR=""
+TESTIMONIAL_15_LOCATION=""
+TESTIMONIAL_15_TITLE=""
+TESTIMONIAL_16_QUOTE=""
+TESTIMONIAL_16_AUTHOR=""
+TESTIMONIAL_16_LOCATION=""
+TESTIMONIAL_16_TITLE=""
+TESTIMONIAL_17_QUOTE=""
+TESTIMONIAL_17_AUTHOR=""
+TESTIMONIAL_17_LOCATION=""
+TESTIMONIAL_17_TITLE=""
+TESTIMONIAL_18_QUOTE=""
+TESTIMONIAL_18_AUTHOR=""
+TESTIMONIAL_18_LOCATION=""
+TESTIMONIAL_18_TITLE=""
+TESTIMONIAL_19_QUOTE=""
+TESTIMONIAL_19_AUTHOR=""
+TESTIMONIAL_19_LOCATION=""
+TESTIMONIAL_19_TITLE=""
+TESTIMONIAL_20_QUOTE=""
+TESTIMONIAL_20_AUTHOR=""
+TESTIMONIAL_20_LOCATION=""
+TESTIMONIAL_20_TITLE=""
+TESTIMONIAL_21_QUOTE=""
+TESTIMONIAL_21_AUTHOR=""
+TESTIMONIAL_21_LOCATION=""
+TESTIMONIAL_21_TITLE=""
+TESTIMONIAL_22_QUOTE=""
+TESTIMONIAL_22_AUTHOR=""
+TESTIMONIAL_22_LOCATION=""
+TESTIMONIAL_22_TITLE=""
+TESTIMONIAL_23_QUOTE=""
+TESTIMONIAL_23_AUTHOR=""
+TESTIMONIAL_23_LOCATION=""
+TESTIMONIAL_23_TITLE=""
+TESTIMONIAL_24_QUOTE=""
+TESTIMONIAL_24_AUTHOR=""
+TESTIMONIAL_24_LOCATION=""
+TESTIMONIAL_24_TITLE=""
+TESTIMONIAL_25_QUOTE=""
+TESTIMONIAL_25_AUTHOR=""
+TESTIMONIAL_25_LOCATION=""
+TESTIMONIAL_25_TITLE=""
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# SECTION B: OPTIONAL — Only needed for certain sections
+# ═══════════════════════════════════════════════════════════════════════════════
+# Leave these empty ("") if you're not using these sections
+
+PRODUCT_HANDLE=""          # URL slug e.g. "elegant-skirt"

@@ -1,0 +1,123 @@
+<!-- OPTIMIZED SCRIPTS SECTION - All Shopify app bloat removed -->
+
+<ul hidden>
+  <li id="a11y-refresh-page-message">Choosing a selection results in a full page refresh.</li>
+  <li id="a11y-new-window-message">Opens in a new window.</li>
+</ul>
+
+<script>
+  // Cart discount form stubs (standalone Netlify deploy — no Shopify cart)
+  function handleDiscountForm(e) {
+    e.preventDefault();
+    var err = document.querySelector('.cart-discount-form__error');
+    if (err) err.style.display = 'block';
+  }
+  function handleDiscountFormChange(e) {
+    var err = document.querySelector('.cart-discount-form__error');
+    if (err) err.style.display = 'none';
+  }
+
+  // Minimal theme strings
+  window.shopUrl = '{{SHOP_URL}}';
+  window.routes = {
+    cart_add_url: '/cart/add',
+    cart_url: '/cart'
+  };
+
+  window.variantStrings = {
+    addToCart: 'Add to cart',
+    soldOut: 'Sold out',
+    unavailable: 'Unavailable'
+  };
+
+  // Force visibility immediately
+  function initAnimations(rootElement = document) {
+    const elementsToAnimate = rootElement.querySelectorAll('.animate-section');
+    elementsToAnimate.forEach(element => {
+      element.classList.add('animate--shown');
+      element.style.opacity = '1';
+      element.style.visibility = 'visible';
+      const items = element.querySelectorAll('.animate-item');
+      items.forEach(item => {
+        item.style.opacity = '1';
+        item.style.visibility = 'visible';
+        item.style.transform = 'none';
+      });
+    });
+  }
+
+  initAnimations(document);
+  document.addEventListener('DOMContentLoaded', () => initAnimations(document));
+</script>
+
+<script>
+  // Force visibility on load
+  (function () {
+    document.documentElement.classList.add('loaded');
+    if (document.body) document.body.classList.add('theme-loaded');
+
+    const forceVisible = () => {
+      document.documentElement.style.visibility = 'visible';
+      if (document.body) document.body.style.visibility = 'visible';
+      const main = document.querySelector('main');
+      if (main) main.style.visibility = 'visible';
+      const content = document.querySelector('.content-for-layout');
+      if (content) content.style.visibility = 'visible';
+    };
+
+    forceVisible();
+    window.addEventListener('load', forceVisible);
+    document.addEventListener('DOMContentLoaded', forceVisible);
+  })();
+</script>
+
+<!-- Splide.js CDN — required by 18-testimonials.html and 17-logos.html carousels on mobile -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide-core.min.css">
+<script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
+
+<!-- Phase 8.5 Fix #5: Hero Carousel Standalone JS — slider-component dead without Shopify JS -->
+<script>
+(function() {
+  var slider = document.querySelector('.product__media-list.slider');
+  var slides = slider ? slider.querySelectorAll('.slider__slide') : [];
+  var thumbs = document.querySelectorAll('[data-media-id]');
+  var prevBtn = document.querySelector('.slider-button--prev');
+  var nextBtn = document.querySelector('.slider-button--next');
+  if (!slider || !slides.length) return;
+  var current = 0;
+  function goTo(idx) {
+    if (idx < 0) idx = slides.length - 1;
+    if (idx >= slides.length) idx = 0;
+    slides.forEach(function(s, i) { s.style.display = i === idx ? 'block' : 'none'; });
+    thumbs.forEach(function(t, i) { t.parentElement.classList.toggle('is-active', i === idx); });
+    current = idx;
+  }
+  slides.forEach(function(s, i) { s.style.display = i === 0 ? 'block' : 'none'; });
+  if (prevBtn) prevBtn.addEventListener('click', function() { goTo(current - 1); });
+  if (nextBtn) nextBtn.addEventListener('click', function() { goTo(current + 1); });
+  thumbs.forEach(function(t, i) { t.addEventListener('click', function(e) { e.preventDefault(); goTo(i); }); });
+  var tx = 0;
+  slider.addEventListener('touchstart', function(e) { tx = e.touches[0].clientX; }, { passive: true });
+  slider.addEventListener('touchend', function(e) {
+    var dx = e.changedTouches[0].clientX - tx;
+    if (Math.abs(dx) > 40) goTo(dx < 0 ? current + 1 : current - 1);
+  }, { passive: true });
+})();
+</script>
+
+<!-- Phase 8.5 Fix #6: Mobile Hamburger Menu Standalone JS — header-drawer dead without Shopify JS -->
+<script>
+(function() {
+  var menuToggle = document.querySelector('.header__icon--menu');
+  var menuContainer = document.querySelector('.menu-drawer-container');
+  if (menuToggle && menuContainer) {
+    menuToggle.addEventListener('click', function(e) {
+      e.preventDefault();
+      menuContainer.toggleAttribute('open');
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,37 @@
+{
+  "timestamp": "2026-03-15T13:18:00+11:00",
+  "pass": false,
+  "issues": [
+    {
+      "severity": "critical",
+      "type": "hardcoded-values",
+      "description": "Hero section (05-main-product.html) has hardcoded prices ($19, $59) instead of using {{SINGLE_PRICE}} and {{BUNDLE_PRICE}}",
+      "impact": "Config value $29 is ignored in hero price display",
+      "location": "sections/05-main-product.html",
+      "evidence": "Found hardcoded '59' and '19' in sections/05-main-product.html"
+    },
+    {
+      "severity": "warning",
+      "type": "placeholder-images",
+      "description": "3 placeholder references remain in rendered HTML",
+      "impact": "Image generation was simulated (not real Runware output)",
+      "location": "images/product/*.webp"
+    }
+  ],
+  "checks": {
+    "html_structure": "pass",
+    "hero_headline": "pass",
+    "features_section": "pass",
+    "faq_section": "pass",
+    "testimonials_section": "pass",
+    "order_bump": "pass",
+    "cta_buttons": "pass (153 found)",
+    "google_fonts": "pass",
+    "no_unreplaced_variables": "pass",
+    "price_display": "FAIL - hardcoded in template"
+  },
+  "notes": [
+    "Template sections need to use {{SINGLE_PRICE}} variable instead of hardcoded $19",
+    "This is a contract-template mismatch: the apply-config action assumes all values are variables, but some template sections have hardcoded text"
+  ]
+}

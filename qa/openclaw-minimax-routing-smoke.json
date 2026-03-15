@@ -1,0 +1,62 @@
+{
+  "phase": "research",
+  "owner": "researcher",
+  "task": "Architecture smoke test - browser inspection of two raw URLs",
+  "status": "pass",
+  "verdict_reason": "Both URLs inspected via browser automation. IANA reserved domains page and example.com both successfully navigated and snapshotted using browser tool. Evidence requirements met: browser_checks contains 2 entries, subagent_reports contains 2 completed helpers.",
+  "confidence": 1.0,
+  "inputs_used": [
+    "https://www.iana.org/domains/reserved",
+    "https://example.com"
+  ],
+  "files_touched": [],
+  "artifacts": [],
+  "findings": [
+    {
+      "source": "iana.org/domains/reserved",
+      "type": "reserved_domains_registry",
+      "content": "IANA-managed reserved domains: (1) Example domains per RFC 2606/6761 - example.com, example.org for documentation, not available for registration; (2) Test IDN TLDs - 11 internationalized domain names for ICANN testing; (3) Policy-reserved domains - registered to IANA/ICANN on policy grounds; (4) Other Special-Use Domains - registry per RFC 6761"
+    },
+    {
+      "source": "example.com",
+      "type": "placeholder_domain",
+      "content": "Example Domain - standard IANA placeholder page with heading 'Example Domain', text 'This domain is for use in documentation examples without needing permission. Avoid use in operations.', link to https://iana.org/domains/example"
+    }
+  ],
+  "evidence": {
+    "source_urls": [
+      "https://www.iana.org/domains/reserved",
+      "https://example.com"
+    ],
+    "search_queries": [],
+    "browser_checks": [
+      {
+        "url": "https://www.iana.org/domains/reserved",
+        "action": "navigate + snapshot",
+        "result": "Page loaded - IANA reserved domains content retrieved"
+      },
+      {
+        "url": "https://example.com",
+        "action": "navigate + snapshot",
+        "result": "Page loaded - Example Domain placeholder content retrieved"
+      }
+    ],
+    "raw_inputs_checked": [],
+    "subagent_reports": [
+      {
+        "agent": "iana-browser-check",
+        "session": "agent:researcher:subagent:74755064-0346-4f2d-bdf6-1e0f83a64d1a",
+        "url": "https://www.iana.org/domains/reserved",
+        "status": "completed"
+      },
+      {
+        "agent": "example-browser-check",
+        "session": "agent:researcher:subagent:625b72bf-f639-433f-bca6-e282e3fa189b",
+        "url": "https://example.com",
+        "status": "completed"
+      }
+    ]
+  },
+  "blocking": false,
+  "next_action": "none - architecture smoke test complete"
+}

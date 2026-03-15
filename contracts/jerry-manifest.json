@@ -1,0 +1,268 @@
+{
+  "name": "jerry",
+  "status": "DEPRECATED - Use jerry-manifest-parallel.json instead",
+  "description": "LEGACY: Hormozi-native landing page workflow. This file is deprecated. Use jerry-manifest-parallel.json for current execution.",
+  "version": "1.0.0-hormozi",
+  "deprecated_at": "2026-03-15",
+  "replacement": "jerry-manifest-parallel.json",
+  "deprecation_reason": "This phase-based manifest was superseded by dependency-based parallel execution. jerry-run.sh now reads jerry-manifest-parallel.json.",
+  "principles": {
+    "source": "Alex Hormozi - How to Win with AI in 2026",
+    "roles_to_workflows": "Map atomic actions, not role names",
+    "granularity": "Decompose until you can't reduce further",
+    "one_output_per_brief": "Each atomic action produces exactly ONE artifact",
+    "explicit_behavioral_specs": "Tell agents exactly what to do, not vague traits",
+    "process_map_first": "Draw the full workflow before executing"
+  },
+  "communication_protocol": {
+    "source": "minimax-agent-comm SKILL.md + Hormozi 'train like a human' principle",
+    "parent_to_child_brief": {
+      "required": [
+        "task description (exactly what to do)",
+        "input files (where to read from)",
+        "output format (what to produce, exact path)",
+        "pass criteria (how to verify success)",
+        "error handling (retry strategy, skip/abort logic)"
+      ],
+      "intent_explanation": "Tell agent WHY — improves MiniMax performance",
+      "examples": "Show what good looks like AND what to avoid"
+    },
+    "child_to_parent_report": {
+      "required": [
+        "what was attempted",
+        "outcome (success/failed counts)",
+        "evidence (file paths, URLs, screenshots)",
+        "next lane status"
+      ]
+    },
+    "escalation": "After 3 failed attempts: BLOCKED: [issue] + attempts made + concrete next option",
+    "anti_patterns": [
+      "vague instructions",
+      "missing output format",
+      "no evidence in reports",
+      "no error recovery plan",
+      "no intent explanation"
+    ]
+  },
+  "phases": [
+    {
+      "id": "research",
+      "name": "Research & Discovery",
+      "owner": "researcher",
+      "atomic_actions": [
+        {
+          "id": "fetch-competitor",
+          "name": "Fetch competitor structure",
+          "input": "competition_url",
+          "output": "competitor-analysis.json",
+          "behavioral_spec": "Open the URL. Extract every section heading, CTA text, price point, testimonial count. Output JSON with keys: sections[], ctas[], prices[], testimonial_count."
+        },
+        {
+          "id": "scrape-social",
+          "name": "Scrape social proof",
+          "input": "product_keywords",
+          "output": "social-proof-raw.json",
+          "behavioral_spec": "Search TikTok/Reddit for the product. Extract top 50 comments with buyer intent. Each comment: {text, platform, intent: buy|question|complaint}."
+        },
+        {
+          "id": "build-avatar",
+          "name": "Build buyer avatar",
+          "input": "social-proof-raw.json",
+          "output": "buyer-avatar.md",
+          "behavioral_spec": "From comments, extract: top 3 pain points (exact words), top 3 desires (exact words), demographic signals, price sensitivity. Write as: 'This person is... They struggle with... They want...'"
+        },
+        {
+          "id": "validate-market",
+          "name": "Validate market proof",
+          "input": "all_research_outputs",
+          "output": "market-proof-report.json",
+          "behavioral_spec": "Cross-reference: does the product solve the avatar's stated pain points? Score 1-10. List gaps. Must pass threshold ≥7 to proceed."
+        }
+      ]
+    },
+    {
+      "id": "copy",
+      "name": "Sales Copy Generation",
+      "owner": "deployer",
+      "atomic_actions": [
+        {
+          "id": "write-hero",
+          "name": "Write hero copy",
+          "input": "buyer-avatar.md",
+          "output": "copy-hero.json",
+          "behavioral_spec": "Write exactly: 1 headline (max 12 words, formula: [pain] + [solution]), 1 subheadline (max 20 words), 1 CTA button text (max 4 words). Match the avatar's exact language from their comments."
+        },
+        {
+          "id": "write-features",
+          "name": "Write features copy",
+          "input": "buyer-avatar.md, competitor-analysis.json",
+          "output": "copy-features.json",
+          "behavioral_spec": "Write exactly 3 features. Each: title (max 6 words), benefit statement (max 15 words), proof point. Use FIBS framework: Feature → Impact → Benefit → Social proof."
+        },
+        {
+          "id": "write-faq",
+          "name": "Write FAQ copy",
+          "input": "social-proof-raw.json",
+          "output": "copy-faq.json",
+          "behavioral_spec": "From the top questions in social proof, write exactly 5 Q&A pairs. Question max 10 words. Answer max 30 words. First FAQ addresses price objection."
+        },
+        {
+          "id": "select-testimonials",
+          "name": "Select testimonials",
+          "input": "social-proof-raw.json",
+          "output": "copy-testimonials.json",
+          "behavioral_spec": "Select exactly 5 comments as testimonials. Must include: 1 with specific result, 1 with emotional transformation, 1 addressing common objection, 2 general praise. Preserve exact wording."
+        },
+        {
+          "id": "write-order-bump",
+          "name": "Write order bump",
+          "input": "buyer-avatar.md",
+          "output": "copy-order-bump.json",
+          "behavioral_spec": "Write: bump title (max 8 words), price (must be ≤40% of main product), 1-line pitch (max 15 words). Choose complementary product that addresses secondary pain point."
+        }
+      ]
+    },
+    {
+      "id": "template-prep",
+      "name": "Template & Config",
+      "owner": "copywriter",
+      "atomic_actions": [
+        {
+          "id": "apply-config",
+          "name": "Apply config",
+          "input": "copy_json_files",
+          "output": "product.config",
+          "behavioral_spec": "Map each copy artifact to config fields: HERO_HEADLINE, HERO_SUB, FEATURES array, FAQ array, TESTIMONIALS array, ORDER_BUMP_* fields. Preserve exact text — zero paraphrasing."
+        }
+      ]
+    },
+    {
+      "id": "build",
+      "name": "HTML Render",
+      "owner": "copywriter",
+      "atomic_actions": [
+        {
+          "id": "validate-config",
+          "name": "Validate config",
+          "input": "product.config, sections_html",
+          "output": "config-validation.json",
+          "behavioral_spec": "Check: every {{variable}} in sections/ has a matching config field. Every config field has a non-empty value. Price fields are valid numbers. Report missing/extra/mismatched. Must pass 100%."
+        },
+        {
+          "id": "render-html",
+          "name": "Render HTML",
+          "input": "product.config, sections_html",
+          "output": "index.html",
+          "behavioral_spec": "Concatenate sections in order. Replace all {{variables}} with config values. Verify: zero remaining {{ }} in output. File size >50KB. Output single self-contained HTML file."
+        },
+        {
+          "id": "validate-output",
+          "name": "Validate output",
+          "input": "index.html",
+          "output": "build-validation.json",
+          "behavioral_spec": "Check: no {{ }} remain, all images referenced exist, all sections present (count ≥15), page title set, meta tags present. Report any issues. Must pass to proceed."
+        }
+      ]
+    },
+    {
+      "id": "images",
+      "name": "Image Generation",
+      "owner": "image-gen",
+      "atomic_actions": [
+        {
+          "id": "gen-product",
+          "name": "Generate product images",
+          "input": "product_info",
+          "output": "images/product-*.webp",
+          "behavioral_spec": "Generate exactly 6 product images. Spec: photorealistic, clean background, product-focused. Use Runware FLUX. Save as WebP, min 800x800px."
+        },
+        {
+          "id": "gen-testimonials",
+          "name": "Generate testimonial portraits",
+          "input": "buyer_avatar.md",
+          "output": "images/testimonial-*.webp",
+          "behavioral_spec": "Generate exactly 25 testimonial portraits. Each must be: different person, diverse demographics matching buyer avatar, natural expression. Use celebrity reference UUIDs. Save as WebP."
+        },
+        {
+          "id": "gen-context",
+          "name": "Generate context images",
+          "input": "product_info",
+          "output": "images/feature-*.webp",
+          "behavioral_spec": "Generate exactly 4 context/lifestyle images showing product in use. Must match target demographic from buyer avatar. Save as WebP."
+        }
+      ]
+    },
+    {
+      "id": "qa",
+      "name": "Quality Assurance",
+      "owner": "builder",
+      "atomic_actions": [
+        {
+          "id": "lint",
+          "name": "Prebuild lint",
+          "input": "product.config, images/",
+          "output": "qa/lint-report.json",
+          "behavioral_spec": "Run prebuild linter. Check: all config fields present, ≥6 product images, ≥25 testimonial images, prices are numbers, sections ≥20. Exit code 0 = pass."
+        },
+        {
+          "id": "static-qa",
+          "name": "Static QA",
+          "input": "index.html",
+          "output": "qa/static-qa-report.json",
+          "behavioral_spec": "Validate HTML structure: all sections render, no broken image refs, no {{ }}, pricing visible, CTA buttons present, FAQ interactive elements exist."
+        },
+        {
+          "id": "browser-qa",
+          "name": "Browser QA",
+          "input": "local_server_url",
+          "output": "qa/browser-qa-report.json",
+          "behavioral_spec": "Launch Playwright. Take screenshots at 390px and 1440px. Scroll full page. Click FAQ items. Verify: no console errors, all sections visible, images load, CTA clickable."
+        }
+      ]
+    },
+    {
+      "id": "deploy",
+      "name": "Deployment",
+      "owner": "qa-agent",
+      "atomic_actions": [
+        {
+          "id": "netlify-deploy",
+          "name": "Deploy to Netlify",
+          "input": "index.html, netlify.toml",
+          "output": "deployed_url",
+          "behavioral_spec": "Run netlify deploy --prod. Capture deploy URL. Verify HTTP 200 on deployed URL within 60s. Report URL."
+        }
+      ]
+    },
+    {
+      "id": "verify",
+      "name": "Live Verification",
+      "owner": "builder",
+      "atomic_actions": [
+        {
+          "id": "live-audit",
+          "name": "Live audit",
+          "input": "deployed_url",
+          "output": "qa/live-audit-report.json",
+          "behavioral_spec": "Curl the live site. Verify: HTTP 200, all sections present, pricing visible, no broken assets. Compare section count against static QA."
+        },
+        {
+          "id": "video-verify",
+          "name": "Video verify",
+          "input": "deployed_url",
+          "output": "qa/video-verify-report.json",
+          "behavioral_spec": "Record full walkthrough. Check: page load <3s, all prices visible, FAQ interactive, scroll completes, no console errors. Produce .webm video + section screenshots."
+        }
+      ]
+    }
+  ],
+  "gate_rules": [
+    "Each atomic action has exactly ONE gate: its output artifact exists and validates.",
+    "No action proceeds until its dependencies' artifacts exist.",
+    "Failed gates halt the pipeline. Fix the artifact, re-validate, then proceed.",
+    "No 'partial pass' — each gate is binary."
+  ],
+  "script": "scripts/jerry-run.sh",
+  "brief_template": "scripts/jerry-brief-template.md",
+  "validator": "scripts/validate-jerry-brief.sh"
+}

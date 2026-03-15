@@ -1,0 +1,39 @@
+{
+  "testimonials": [
+    {
+      "type": "specific_result",
+      "text": "got mine yesterday and wore them out, literally 4 people asked where I got them",
+      "author": "TikTok user",
+      "platform": "tiktok",
+      "engagement": 2100
+    },
+    {
+      "type": "emotional_transformation",
+      "text": "I've been wearing boring jeans my whole life and these changed everything",
+      "author": "TikTok user",
+      "platform": "tiktok",
+      "engagement": 1567
+    },
+    {
+      "type": "objection_addressed",
+      "text": "the embroidery is actually 3D and raised off the fabric, not flat printed like the cheap ones",
+      "author": "TikTok user",
+      "platform": "tiktok",
+      "engagement": 1205
+    },
+    {
+      "type": "general_praise",
+      "text": "these look way more expensive than they are",
+      "author": "TikTok user",
+      "platform": "tiktok",
+      "engagement": 1890
+    },
+    {
+      "type": "general_praise",
+      "text": "got these as a gift for my bestie and she literally cried she loved them so much",
+      "author": "TikTok user",
+      "platform": "tiktok",
+      "engagement": 2340
+    }
+  ]
+}

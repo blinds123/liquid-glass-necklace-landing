@@ -1,0 +1,53 @@
+{
+  "passed": true,
+  "url": "http://127.0.0.1:51770/index.html",
+  "results": [
+    {
+      "name": "Offer selectors",
+      "pass": true,
+      "details": "bundle options=1, single options=1"
+    },
+    {
+      "name": "Checkout order",
+      "pass": true,
+      "details": "expected order bump -> CTA -> shipping"
+    },
+    {
+      "name": "Default order bump state",
+      "pass": true,
+      "details": "checked=true, total=$29, expected=$29"
+    },
+    {
+      "name": "Order bump price toggle",
+      "pass": true,
+      "details": "unchecked=$19, rechecked=$29"
+    },
+    {
+      "name": "FAQ interaction",
+      "pass": true,
+      "details": "opened=true, closed=true"
+    },
+    {
+      "name": "Testimonials load more",
+      "pass": true,
+      "details": "hidden before=15, hidden after=0"
+    },
+    {
+      "name": "Critical images loaded",
+      "pass": true,
+      "details": "[{\"src\":\"images/product/product-01.webp\",\"complete\":true,\"naturalWidth\":1024},{\"src\":\"images/product/orderbump-01.webp\",\"complete\":true,\"naturalWidth\":1024},{\"src\":\"images/product/product-01.webp\",\"complete\":true,\"naturalWidth\":171}]"
+    },
+    {
+      "name": "Browser console clean",
+      "pass": true,
+      "details": "console errors=0, page errors=0"
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "screenshots": [
+    "/Users/nelsonchan/Desktop/teddy-template/qa/local-browser-qa-full.png",
+    "/Users/nelsonchan/Desktop/teddy-template/qa/local-browser-qa-hero.png",
+    "/Users/nelsonchan/Desktop/teddy-template/qa/local-browser-qa-testimonials.png"
+  ]
+}

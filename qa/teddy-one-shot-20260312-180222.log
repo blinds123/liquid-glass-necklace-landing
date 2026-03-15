@@ -1,0 +1,49 @@
+════════════════════════════════════════════
+  TEDDY ONE-SHOT RUNNER
+════════════════════════════════════════════
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+STEP: Build pipeline
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+════════════════════════════════════════════
+  AURALO PRO BUILDER v1.1
+════════════════════════════════════════════
+
+═══════════════════════════════════════════════════════════════════════════
+PHASE 7.0 - TEMPLATE VERIFICATION
+═══════════════════════════════════════════════════════════════════════════
+═══════════════════════════════════════════════════════════════════════════
+PHASE 7.0 - TEMPLATE VERIFICATION
+═══════════════════════════════════════════════════════════════════════════
+
+[1/10] Checking IMAGE-MAP.md exists...
+✅ IMAGE-MAP.md exists
+
+[2/10] Checking product.config exists...
+✅ product.config exists
+
+[3/10] Checking CTA_BUTTON_TEXT is defined...
+✅ CTA_BUTTON_TEXT is defined
+
+[4/10] Checking pricing invariants...
+✅ SINGLE_PRICE resolves to 19
+❌ ERROR: BUNDLE_PRICE must resolve to 29 (found: &#36;59)
+✅ ORDER_BUMP_PRICE resolves to 10
+
+[5/10] Checking FAQ accordion CSS pattern...
+✅ FAQ accordion CSS pattern found
+
+[6/10] Checking hero gallery swipe CSS pattern...
+✅ Hero gallery swipe CSS pattern found
+
+[7/10] Checking FAQ text visibility CSS pattern...
+✅ FAQ text visibility CSS pattern found
+
+[8/10] Checking for hardcoded bundle price drift in JavaScript...
+❌ ERROR: Found stale hardcoded bundle2: 59
+
+[9/10] Checking section 18 has Load More button...
+✅ Section 18 has Load More button
+
+[10/10] Checking TESTIMONIAL_SECTION contract...
+
+❌ Template verification failed. Fix errors before building.

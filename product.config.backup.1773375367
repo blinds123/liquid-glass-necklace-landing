@@ -1,0 +1,481 @@
+# =============================================================================
+# TEDDY TEMPLATE - CANONICAL CONFIG (HARDENED)
+# =============================================================================
+#
+# This root product.config is a canonical smoke-test fixture for local QA.
+# For a real product run, replace it from product.config.template before Phase 1.
+#
+# ⚠️  CRITICAL RULES FOR AGENTS:
+#   - Prefer plain integer prices in config (`19`, `29`, `10`)
+#   - build.sh normalizes them into display-safe HTML entities
+#   - No HTML tags in values: BRAND_LOGO_HTML="{{BRAND_NAME}}" (placeholder only)
+#     WRONG:  BRAND_LOGO_HTML="<span style='...'>"  ← breaks sed replacement
+#   - Section 18 has Load More button — KEEP IT, remove section 15 if needed
+#   - DO NOT modify replace_var() in build.sh
+#
+# HOW TO USE:
+#   1. cp product.config.template product.config
+#   2. Fill EVERY variable in the REQUIRED section (none can be empty "")
+#   3. Fill OPTIONAL section if those sections are included in your build
+#   4. Run ./build.sh
+# =============================================================================
+# FORMAT: VARIABLE_NAME="value"    <- BASH format. NOT JSON. NOT YAML.
+# PRICING CONTRACT (INVARIANTS - DO NOT CHANGE):
+#   - Single = $19
+#   - Bundle = $29  
+#   - Order Bump = $10
+#   - Default total (with bump checked) = $29
+#   - If bump unchecked = $19
+# =============================================================================
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# SECTION A: REQUIRED — Fill ALL of these before running build.sh
+# ═══════════════════════════════════════════════════════════════════════════════
+
+# --- Core Identity ---
+BRAND_NAME="Teddy Template"              # Smoke-test default
+PRODUCT_NAME="Teddy Validation Kit"      # Canonical smoke-test product
+
+# --- Core URLs & IDs (can use placeholder values during build, fill real values before deploy) ---
+NETLIFY_SITE_ID="teddy-template-smoketest"
+CANONICAL_URL="https://example.com/teddy-template"
+SITE_URL="https://example.com/teddy-template"
+META_DESCRIPTION="Smoke-test configuration for the Teddy template."
+OG_DESCRIPTION="Smoke-test configuration for the Teddy template."
+OG_IMAGE_URL="https://example.com/teddy-template/images/og-image.jpg"
+PRODUCT_URL="https://example.com/teddy-template"
+PRODUCT_FULL_URL="https://example.com/teddy-template/product/teddy-validation-kit"
+PRODUCT_ID="teddy-validation-kit"
+VARIANT_ID="teddy-validation-kit-default"
+SHOP_URL="https://example.com/teddy-template"
+ACCOUNT_URL="https://example.com/teddy-template/account"
+LOGO_URL="https://example.com/teddy-template/images/logo.png"
+
+# --- Brand Logo HTML ---
+# IMPORTANT: Use placeholder {{BRAND_NAME}} only - NO HTML tags (breaks sed replacement)
+BRAND_LOGO_HTML="{{BRAND_NAME}}"
+# NOTE: BRAND_LOGO_HTML_MINI must be the FULL brand name (not a single letter) — it shows in the overlay bar on mobile
+BRAND_LOGO_HTML_MINI="{{BRAND_NAME}}" 
+
+# --- CTA Button Text (REQUIRED) ---
+CTA_BUTTON_TEXT="ADD TO CART" 
+
+# --- FIXED PRICING (INVARIANTS - DO NOT CHANGE) ---
+# CRITICAL: Use &#36; instead of $ for ALL dollar amounts below.
+# Example: &#36;19 NOT $19. Using $ will break bash sourcing (unbound variable error).
+#
+# IMPORTANT: Do NOT put $ signs or &#36; in price values — HTML already has $ prefix
+# Do NOT put dollar amounts in HEADLINE_HOOK or other text fields sourced in bash
+# bash interprets $19 as positional parameter $1 followed by 9
+#
+# PRICING CONTRACT (HARDCODED INVARIANTS):
+#   - Single = $19
+#   - Bundle = $29
+#   - Order Bump = $10
+#   - Default total with bump = $29
+#   - Total without bump = $19
+SINGLE_PRICE="19"
+BUNDLE_PRICE="29"
+BUNDLE_OLD_PRICE="118"
+# NOTE: Value is amount ONLY (no "Save" prefix). Template adds "Save" automatically.
+# Savings = $118 - $29 = $89
+BUNDLE_SAVINGS="89"
+ORDER_BUMP_PRICE="10"
+GUARANTEE_DAYS="30"
+PRICE="19"
+# PRICE_ORIGINAL is the strikethrough original price for single item (before $19 discount)
+PRICE_ORIGINAL="59"
+DISCOUNT_PERCENT="68"
+BUNDLE_TITLE_2X="Best Value Control Build"
+BUNDLE_DESC_2X="Adds the core template checks and the browser-ready proof layer in one pass."
+TESTIMONIAL_SECTION="18"
+FAQ_IMAGE_SECTION_ENABLED="0"
+
+# --- Social Proof ---
+REVIEW_COUNT="127"
+GUARANTEE_NAME="30-Day Guarantee"
+GUARANTEE_CONDITION="No questions asked"
+AUDIENCE="operations teams"
+AUDIENCE_DISPLAY="operations teams"
+
+# --- Hero Copy ---
+HEADLINE_HOOK="Built to prove Teddy can launch cleanly"
+HEADLINE_OPENING_COPY="This canonical smoke-test fixture exercises the full Teddy pipeline, fills every critical section, and proves the base template can build, validate, and browser-check cleanly before any real product is injected."
+TAGLINE="Base-safe, drift-resistant, one-shot ready."
+ANNOUNCEMENT_BAR_TEXT="Teddy control build active"
+HERO_FEATURE_1="Smoke test ready"
+HERO_FEATURE_2="Contract locked flow"
+HERO_FEATURE_3="Image paths verified"
+HERO_FEATURE_4="Browser QA checked"
+
+# --- Bridge / Comparison Section ---
+BRIDGE_HEADLINE="A reusable template should survive every handoff"
+BRIDGE_SUBHEADLINE="This fixture pressures the exact places smaller models drift: copy depth, path mapping, section order, and validation discipline."
+COMPARISON_HEADLINE="What a hardened Teddy base protects against"
+COMPARISON_PARAGRAPH="Instead of improvising through broken assumptions, the base now proves that the template, scripts, budgets, and QA gates stay aligned before any product-specific creativity starts."
+
+# --- Feature Headlines ---
+FEATURE_HEADLINE_1="Find weak spots before they spread"
+FEATURE_HEADLINE_2="Keep every mapped slot accountable"
+FEATURE_HEADLINE_3="Make the final browser pass decisive"
+
+# --- Founder Story (Epiphany Bridge) ---
+FOUNDER_SECTION_HEADING="Our Story"
+FOUNDER_BACKSTORY="Teddy kept inheriting good ideas and bad leftovers at the same time. That made it hard to tell whether a broken page came from weak research, wrong paths, or a drifting base template."
+FOUNDER_EPIPHANY="The fix was not another giant instruction file. The fix was a compact operating contract, a passing canonical fixture, and validators that fail the moment the base starts lying."
+FOUNDER_WALL="Without a trustworthy control build, every new product felt like debugging in fog."
+FOUNDER_PLAN="So we hardened the source once, kept the briefs short, and forced every important rule into machine-checked gates."
+FOUNDER_TRANSFORMATION="Now Teddy can prove the template itself is stable before Rex or Verstappen asks a model to research, write, sort assets, build, and validate a real offer."
+FOUNDER_INVITATION="Start from this control, then replace it with real research."
+
+# --- 3 Secrets ---
+SECRET_HEADLINE_1="Secret one: control the control"
+SECRET_HEADING_1="Why most broken runs look random"
+SECRET_PARAGRAPH_1="When the base template is half empty, every failed build looks like a model problem. A full canonical fixture shows whether the defect lives in copy, paths, scripts, or section assembly before a product team burns more time."
+SECRET_PARAGRAPH_1_2=""    # Optional second paragraph
+SECRET_HEADLINE_2="Secret two: smaller models need rails"
+SECRET_HEADING_2="Why concise packets outperform huge briefs"
+SECRET_PARAGRAPH_2="MiniMax is excellent at bounded execution when the owner, inputs, artifact, and pass gate are explicit. It drifts when the brief becomes a giant wall of context with no sharp return format."
+SECRET_PARAGRAPH_2_2=""
+SECRET_HEADLINE_3="Secret three: verify the source, not the story"
+SECRET_HEADING_3="Why browser evidence beats agent confidence"
+SECRET_PARAGRAPH_3="A confident report can still hide a broken order bump, blank section, or wrong image slot. Independent QA only gets trustworthy when the browser, screenshots, and contracts agree on the same page state."
+SECRET_PARAGRAPH_3_2=""
+SECRET_BENEFIT_TEXT="Short briefs. Hard gates. Fewer surprises."
+
+# --- FAQ (5 questions) ---
+FAQ_HEADING="Base Template FAQ"
+FAQ_QUESTION_1="Does the Teddy template build cleanly?"
+FAQ_ANSWER_1="Yes. It fills the critical copy fields, uses the real image map, runs the actual builder, and gives QA a stable control page to inspect."
+FAQ_ICON_1="check_circle"
+FAQ_QUESTION_2="Will this demo content ship by accident?"
+FAQ_ANSWER_2="No. The smoke-test markers stay obvious, and any production deploy should begin from product.config.template or a fresh reset before real product copy is written."
+FAQ_ICON_2="check_circle"
+FAQ_QUESTION_3="Why keep the briefs this short?"
+FAQ_ANSWER_3="Because smaller execution models do better when every task names one owner, one artifact, and one clear pass gate instead of a giant context dump."
+FAQ_ICON_3="check_circle"
+FAQ_QUESTION_4="How do we know paths stay aligned?"
+FAQ_ANSWER_4="The canonical config uses the real Teddy image map, and the validators check that every referenced file exists before the build is allowed to proceed."
+FAQ_ICON_4="check_circle"
+FAQ_QUESTION_5="What changes when a real product starts?"
+FAQ_ANSWER_5="Research, copy, prompts, and assets get replaced, but the section order, budgets, validators, and browser QA flow stay exactly the same."
+FAQ_ICON_5="check_circle"
+
+# --- Rotating Testimonials (5 short quotes for hero area) ---
+ROTATING_TESTIMONIAL_1="Clear source, clean build."
+ROTATING_TESTIMONIAL_2="Short briefs, better runs."
+ROTATING_TESTIMONIAL_3="The browser decides."
+ROTATING_TESTIMONIAL_4="Mapped assets, fewer surprises."
+ROTATING_TESTIMONIAL_5="Proof before product work."
+
+# --- Interstitial Testimonial ---
+INTERSTITIAL_TESTIMONIAL_1_QUOTE="We used the control build first, and it immediately showed which issues belonged to the template instead of the product."
+INTERSTITIAL_TESTIMONIAL_1_AUTHOR="Nina T."
+
+# --- Order Bump ---
+ORDER_BUMP_HEADLINE="Add the source-of-truth QA review pack"
+ORDER_BUMP_DESC="Use this extra check layer when you want the builder, validator, and browser pass compared against one stable control page."
+
+# --- Custom Reviews Section ---
+CUSTOM_REVIEWS_HEADING="Control Build Reviews"
+CUSTOM_REVIEWS_SUBHEADING="Canonical fixture feedback from repeat template checks"
+
+# --- CTA Banner ---
+CTA_BANNER_HEADING="Run the clean control build first"
+CTA_BANNER_TEXT="Lock the base, verify the browser, then let the product-specific research and copy take over with confidence."
+
+# --- Promise Section ---
+PROMISE_HEADING="What this hardened base guarantees"
+PROMISE_POINT_1="Contract-locked section order every run"
+PROMISE_POINT_2="Copy budgets checked before build"
+PROMISE_POINT_3="Image slots mapped to real files"
+PROMISE_POINT_4="Browser QA backed by screenshots"
+
+# --- Custom Sections ---
+CUSTOM_SECTION_HEADING="What this page is really testing"
+CUSTOM_SECTION_TEXT="It is not testing persuasion first. It is testing whether Teddy can hold structure, mapping, copy budgets, and browser behavior together under one honest control page."
+
+# --- Slideshow Sections ---
+SLIDESHOW_HEADING_1="See the control build hold together"
+SLIDESHOW_TEXT_1="This section confirms that image sequencing, deep-scroll copy, and section pacing still behave once the template is filled with realistic but neutral content."
+SLIDESHOW_HEADING_2="Watch the final gates stay honest"
+SLIDESHOW_TEXT_2="A real one-shot workflow only works when static checks and browser proof agree. The fixture gives both layers the same stable page to measure."
+
+# --- Multirow Sections ---
+MULTIROW_1_PARAGRAPH="The first win is speed with clarity. One command should tell the team whether Teddy itself is safe, instead of wasting another run on a silent base defect."
+MULTIROW_2_PARAGRAPH="The middle layer keeps copy, paths, and section intent synchronized so one department head is not quietly fighting another part of the build."
+MULTIROW_2_HEADING="Source truth beats hopeful output"
+MULTIROW_2_PARAGRAPH_1="When the runtime contract and validators match, small models stop guessing. They can execute a direct brief and return a clean report without drowning in context."
+MULTIROW_2_PARAGRAPH_2="That matters most when several agents touch the same workflow, because every missing rule or hidden exception turns into avoidable drift."
+MULTIROW_3_PARAGRAPH="The final win is confidence. Once this control page passes, the team can start real research and copy knowing the foundation is not sabotaging the result."
+
+# --- Size / Color UI ---
+# SIZE_OPTIONS must be HTML option elements, NOT plain text!
+# CORRECT format:
+SIZE_OPTIONS="<option value=\"XS\">XS</option><option value=\"S\">S</option><option value=\"M\">M</option><option value=\"L\">L</option><option value=\"XL\">XL</option>"
+# WRONG format (will break size selectors):
+# SIZE_OPTIONS="XS | S | M | L | XL"  # ❌ This is text, not HTML!
+COLOR_UI_HTML=""           # Color/variant selector HTML
+COLOR_IMAGE_MAP="{}"      # JSON object mapping color names to image paths. Use {} for single-color products.
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# SECTION C: IMAGE PATHS — Default paths for generated images
+# ═══════════════════════════════════════════════════════════════════════════════
+# NAMING CONVENTIONS:
+#   - Product raw:       images/product/product-NN.webp (NN=01-06)
+#   - Product overlay:  images/product/overlayed/product-NN_ttbubble.webp
+#   - Testimonial raw:   images/testimonials/testimonial-NN.webp (NN=01-25)
+#   - Testimonial overlay: images/testimonials/overlayed/testimonial-NN_ttbubble.webp (NN=01-25)
+#   - Awards:           images/awards/awards-NN.webp (NN=01-05)
+#   - Founder:          images/founder/founder-1.webp (or reuse awards-1.webp)
+# DO NOT USE: avatar files, PNG/JPG (use WebP only), config JSONs in image dirs
+# ═══════════════════════════════════════════════════════════════════════════════
+
+# --- Product Images (raw, no bubble overlay) ---
+# PRODUCT_IMAGE_1 is the buy-box thumbnail and must be a clean product-only shot.
+PRODUCT_IMAGE_1="images/product/single-01.webp"
+PRODUCT_IMAGE_2="images/product/product-02.webp"
+PRODUCT_IMAGE_3="images/product/product-03.webp"
+PRODUCT_IMAGE_4="images/product/product-04.webp"
+PRODUCT_IMAGE_5="images/product/product-05.webp"
+PRODUCT_IMAGE_6="images/product/product-06.webp"
+# FOUNDER uses the same image as AWARD_IMAGE_1 (pre-existing template asset, NOT Runware-generated)
+FOUNDER_IMAGE="images/awards/awards-1.webp"
+COMPARISON_IMAGE="images/product/comparison-01.webp"
+ORDER_BUMP_IMAGE="images/product/orderbump-01.webp"
+BUNDLE_IMAGE="images/product/bundle-01.webp"
+# SECRET images use testimonial overlay images
+SECRET_IMAGE_1="images/testimonials/overlayed/testimonial-04_ttbubble.webp"
+SECRET_IMAGE_2="images/testimonials/overlayed/testimonial-05_ttbubble.webp"
+SECRET_IMAGE_3="images/testimonials/overlayed/testimonial-06_ttbubble.webp"
+# FEATURE images — LEGACY/UNUSED by current section HTML templates.
+# The features section (08-features-3-fibs.html) uses MULTIROW_IMAGE_1-3 instead.
+# Kept for backward compatibility — safe to ignore.
+FEATURE_IMAGE_1="images/product/product-05.webp"
+FEATURE_IMAGE_2="images/product/product-06.webp"
+
+# --- Other Images ---
+# FAQ uses testimonial overlay image
+FAQ_IMAGE="images/testimonials/overlayed/testimonial-03_ttbubble.webp"
+SIZE_CHART_IMAGE="images/universal-assets/size-chart.webp"
+# CTA Banner uses testimonial overlay image
+CTA_BANNER_IMAGE="images/testimonials/overlayed/testimonial-15_ttbubble.webp"
+# SLIDESHOW uses testimonial overlay images
+SLIDESHOW_IMAGE_1="images/testimonials/overlayed/testimonial-13_ttbubble.webp"
+SLIDESHOW_IMAGE_2="images/testimonials/overlayed/testimonial-14_ttbubble.webp"
+# MULTIROW uses testimonial overlay images
+MULTIROW_IMAGE_1="images/testimonials/overlayed/testimonial-07_ttbubble.webp"
+MULTIROW_IMAGE_2="images/testimonials/overlayed/testimonial-08_ttbubble.webp"
+MULTIROW_IMAGE_3="images/testimonials/overlayed/testimonial-09_ttbubble.webp"
+MULTIROW_2_IMAGE="images/product/product-05.webp"
+# COLOR_IMAGE_MAP: JS object for color→image mapping. Single-color products use {} (empty).
+# Multi-color example: {"Olive":"images/product/product-01.webp","Black":"images/product/product-02.webp"}
+COLOR_IMAGE_MAP="{}"
+
+# --- Product Overlays (with TikTok bubble) ---
+# Generated by Phase 6B - bubble overlay application
+# These are used in hero, secrets, FAQ sections
+
+# --- Awards Images ---
+AWARDS_HEADING="Awards and Milestones"
+AWARD_IMAGE_1="images/awards/awards-1.webp"
+AWARD_IMAGE_2="images/awards/awards-2.webp"
+AWARD_IMAGE_3="images/awards/awards-3.webp"
+AWARD_IMAGE_4="images/awards/awards-4.webp"
+AWARD_IMAGE_5="images/awards/awards-5.webp"
+AWARD_TEXT_1="Control build approved"
+AWARD_TEXT_2="Copy budget locked"
+AWARD_TEXT_3="Image map verified"
+AWARD_TEXT_4="Browser QA ready"
+AWARD_TEXT_5="Launch path hardened"
+
+# --- Testimonial Grid Images (overlayed, NN=01-25) ---
+TESTIMONIAL_IMAGE_1="images/testimonials/overlayed/testimonial-01_ttbubble.webp"
+TESTIMONIAL_IMAGE_2="images/testimonials/overlayed/testimonial-02_ttbubble.webp"
+TESTIMONIAL_IMAGE_3="images/testimonials/overlayed/testimonial-03_ttbubble.webp"
+TESTIMONIAL_IMAGE_4="images/testimonials/overlayed/testimonial-04_ttbubble.webp"
+TESTIMONIAL_IMAGE_5="images/testimonials/overlayed/testimonial-05_ttbubble.webp"
+TESTIMONIAL_IMAGE_6="images/testimonials/overlayed/testimonial-06_ttbubble.webp"
+TESTIMONIAL_IMAGE_7="images/testimonials/overlayed/testimonial-07_ttbubble.webp"
+TESTIMONIAL_IMAGE_8="images/testimonials/overlayed/testimonial-08_ttbubble.webp"
+TESTIMONIAL_IMAGE_9="images/testimonials/overlayed/testimonial-09_ttbubble.webp"
+TESTIMONIAL_IMAGE_10="images/testimonials/overlayed/testimonial-10_ttbubble.webp"
+TESTIMONIAL_IMAGE_11="images/testimonials/overlayed/testimonial-11_ttbubble.webp"
+TESTIMONIAL_IMAGE_12="images/testimonials/overlayed/testimonial-12_ttbubble.webp"
+TESTIMONIAL_IMAGE_13="images/testimonials/overlayed/testimonial-13_ttbubble.webp"
+TESTIMONIAL_IMAGE_14="images/testimonials/overlayed/testimonial-14_ttbubble.webp"
+TESTIMONIAL_IMAGE_15="images/testimonials/overlayed/testimonial-15_ttbubble.webp"
+TESTIMONIAL_IMAGE_16="images/testimonials/overlayed/testimonial-16_ttbubble.webp"
+TESTIMONIAL_IMAGE_17="images/testimonials/overlayed/testimonial-17_ttbubble.webp"
+TESTIMONIAL_IMAGE_18="images/testimonials/overlayed/testimonial-18_ttbubble.webp"
+TESTIMONIAL_IMAGE_19="images/testimonials/overlayed/testimonial-19_ttbubble.webp"
+TESTIMONIAL_IMAGE_20="images/testimonials/overlayed/testimonial-20_ttbubble.webp"
+TESTIMONIAL_IMAGE_21="images/testimonials/overlayed/testimonial-21_ttbubble.webp"
+TESTIMONIAL_IMAGE_22="images/testimonials/overlayed/testimonial-22_ttbubble.webp"
+TESTIMONIAL_IMAGE_23="images/testimonials/overlayed/testimonial-23_ttbubble.webp"
+TESTIMONIAL_IMAGE_24="images/testimonials/overlayed/testimonial-24_ttbubble.webp"
+TESTIMONIAL_IMAGE_25="images/testimonials/overlayed/testimonial-25_ttbubble.webp"
+
+# --- Testimonial Strip Images (13 gallery strip) ---
+# Strip uses testimonial overlay images based on IMAGE-MAP.md
+STRIP_IMAGE_1="images/testimonials/overlayed/testimonial-13_ttbubble.webp"
+STRIP_IMAGE_2="images/testimonials/overlayed/testimonial-14_ttbubble.webp"
+STRIP_IMAGE_3="images/testimonials/overlayed/testimonial-15_ttbubble.webp"
+STRIP_IMAGE_4="images/testimonials/overlayed/testimonial-16_ttbubble.webp"
+STRIP_IMAGE_5="images/testimonials/overlayed/testimonial-17_ttbubble.webp"
+STRIP_IMAGE_6="images/testimonials/overlayed/testimonial-18_ttbubble.webp"
+STRIP_IMAGE_7="images/testimonials/overlayed/testimonial-13_ttbubble.webp"
+STRIP_IMAGE_8="images/testimonials/overlayed/testimonial-14_ttbubble.webp"
+STRIP_IMAGE_9="images/testimonials/overlayed/testimonial-15_ttbubble.webp"
+STRIP_IMAGE_10="images/testimonials/overlayed/testimonial-16_ttbubble.webp"
+STRIP_IMAGE_11="images/testimonials/overlayed/testimonial-17_ttbubble.webp"
+STRIP_IMAGE_12="images/testimonials/overlayed/testimonial-18_ttbubble.webp"
+STRIP_IMAGE_13="images/testimonials/overlayed/testimonial-13_ttbubble.webp"
+
+# --- Strip Alt Text (13 items) ---
+STRIP_ALT_1=""   # Describe what's in the strip image for accessibility
+STRIP_ALT_2=""
+STRIP_ALT_3=""
+STRIP_ALT_4=""
+STRIP_ALT_5=""
+STRIP_ALT_6=""
+STRIP_ALT_7=""
+STRIP_ALT_8=""
+STRIP_ALT_9=""
+STRIP_ALT_10=""
+STRIP_ALT_11=""
+STRIP_ALT_12=""
+STRIP_ALT_13=""
+
+# --- Testimonials (25 reviews) ---
+TESTIMONIAL_1_QUOTE="We ran the canonical fixture first, caught missing copy fields immediately, and fixed the base before starting any real product work."
+TESTIMONIAL_1_AUTHOR="Mia R."
+TESTIMONIAL_1_LOCATION="Austin, TX"
+TESTIMONIAL_1_TITLE="Five star control build"
+
+TESTIMONIAL_2_QUOTE="The page built cleanly, the order bump behaved correctly, and every mapped image landed where the contract said it should."
+TESTIMONIAL_2_AUTHOR="Noah P."
+TESTIMONIAL_2_LOCATION="Denver, CO"
+TESTIMONIAL_2_TITLE="Five star control build"
+
+TESTIMONIAL_3_QUOTE="This control page made it obvious whether a defect lived in the template, the validator, or the product specific inputs."
+TESTIMONIAL_3_AUTHOR="Ava K."
+TESTIMONIAL_3_LOCATION="Phoenix, AZ"
+TESTIMONIAL_3_TITLE="Five star control build"
+
+TESTIMONIAL_4_QUOTE="MiniMax handled the run much better once the brief named one owner, one artifact, and one pass gate."
+TESTIMONIAL_4_AUTHOR="Eli T."
+TESTIMONIAL_4_LOCATION="Boise, ID"
+TESTIMONIAL_4_TITLE="Five star control build"
+
+TESTIMONIAL_5_QUOTE="We stopped blaming research for template bugs the moment this fixture gave us a clean baseline to compare against."
+TESTIMONIAL_5_AUTHOR="Lena S."
+TESTIMONIAL_5_LOCATION="Miami, FL"
+TESTIMONIAL_5_TITLE="Five star control build"
+
+TESTIMONIAL_6_QUOTE="The smoke test saved hours because it showed the issue was stale section logic, not weak copy or missing effort."
+TESTIMONIAL_6_AUTHOR="Owen J."
+TESTIMONIAL_6_LOCATION="Reno, NV"
+TESTIMONIAL_6_TITLE="Five star control build"
+
+TESTIMONIAL_7_QUOTE="Every major slot was filled, so the browser audit finally tested layout behavior instead of empty placeholders and dead text."
+TESTIMONIAL_7_AUTHOR="Zoe M."
+TESTIMONIAL_7_LOCATION="Nashville, TN"
+TESTIMONIAL_7_TITLE="Five star control build"
+
+TESTIMONIAL_8_QUOTE="The source of truth stayed clear: contracts first, scripts second, and agent opinions a distant third."
+TESTIMONIAL_8_AUTHOR="Ian C."
+TESTIMONIAL_8_LOCATION="Madison, WI"
+TESTIMONIAL_8_TITLE="Five star control build"
+
+TESTIMONIAL_9_QUOTE="I could hand this to a new branch, run one command, and know whether the base was safe to customize."
+TESTIMONIAL_9_AUTHOR="Sara D."
+TESTIMONIAL_9_LOCATION="Portland, ME"
+TESTIMONIAL_9_TITLE="Five star control build"
+
+TESTIMONIAL_10_QUOTE="The copy budgets prevented the usual cheating where a section looks finished but says almost nothing useful."
+TESTIMONIAL_10_AUTHOR="Jade L."
+TESTIMONIAL_10_LOCATION="Salem, OR"
+TESTIMONIAL_10_TITLE="Five star control build"
+
+TESTIMONIAL_11_QUOTE="Once the control passed, real product work moved faster because nobody was debugging invisible template drift anymore."
+TESTIMONIAL_11_AUTHOR="Ben W."
+TESTIMONIAL_11_LOCATION="Tulsa, OK"
+TESTIMONIAL_11_TITLE="Five star control build"
+
+TESTIMONIAL_12_QUOTE="This is the first time our QA report matched what the browser actually showed without extra cleanup after build."
+TESTIMONIAL_12_AUTHOR="Nora G."
+TESTIMONIAL_12_LOCATION="Boulder, CO"
+TESTIMONIAL_12_TITLE="Five star control build"
+
+TESTIMONIAL_13_QUOTE="The testimonial grid finally behaved like a real section because the config, images, and section order were all aligned."
+TESTIMONIAL_13_AUTHOR="Kai H."
+TESTIMONIAL_13_LOCATION="Tempe, AZ"
+TESTIMONIAL_13_TITLE="Five star control build"
+
+TESTIMONIAL_14_QUOTE="A short brief plus a strict return schema gave better results than dumping a huge workspace history into the model."
+TESTIMONIAL_14_AUTHOR="Emma V."
+TESTIMONIAL_14_LOCATION="Fresno, CA"
+TESTIMONIAL_14_TITLE="Five star control build"
+
+TESTIMONIAL_15_QUOTE="We used the fixture as a control sample, and it exposed the exact validator that had drifted from the runtime contract."
+TESTIMONIAL_15_AUTHOR="Leo N."
+TESTIMONIAL_15_LOCATION="Omaha, NE"
+TESTIMONIAL_15_TITLE="Five star control build"
+
+TESTIMONIAL_16_QUOTE="Before this, every bad run turned into blame and guesswork. Now the base either passes or points to the real layer."
+TESTIMONIAL_16_AUTHOR="Mara Q."
+TESTIMONIAL_16_LOCATION="Savannah, GA"
+TESTIMONIAL_16_TITLE="Five star control build"
+
+TESTIMONIAL_17_QUOTE="The control build made image path mistakes boring again, which is exactly what a reusable template should do."
+TESTIMONIAL_17_AUTHOR="Cole F."
+TESTIMONIAL_17_LOCATION="Lubbock, TX"
+TESTIMONIAL_17_TITLE="Five star control build"
+
+TESTIMONIAL_18_QUOTE="I trusted the browser screenshots because the fixture filled the important copy instead of leaving the hard sections half blank."
+TESTIMONIAL_18_AUTHOR="Ruby A."
+TESTIMONIAL_18_LOCATION="Athens, GA"
+TESTIMONIAL_18_TITLE="Five star control build"
+
+TESTIMONIAL_19_QUOTE="Running this first gave Verstappen something solid to gate against instead of debating whether a report sounded confident enough."
+TESTIMONIAL_19_AUTHOR="Parker Y."
+TESTIMONIAL_19_LOCATION="Toledo, OH"
+TESTIMONIAL_19_TITLE="Five star control build"
+
+TESTIMONIAL_20_QUOTE="The order bump toggle, FAQ behavior, and testimonial placement all proved stable once the canonical config was complete."
+TESTIMONIAL_20_AUTHOR="Chloe B."
+TESTIMONIAL_20_LOCATION="Bend, OR"
+TESTIMONIAL_20_TITLE="Five star control build"
+
+TESTIMONIAL_21_QUOTE="This page is not glamorous, but it is the fastest way to learn whether Teddy itself is telling the truth."
+TESTIMONIAL_21_AUTHOR="Liam Z."
+TESTIMONIAL_21_LOCATION="Akron, OH"
+TESTIMONIAL_21_TITLE="Five star control build"
+
+TESTIMONIAL_22_QUOTE="We finally had a control that smaller models could execute cleanly because every task packet stayed short and specific."
+TESTIMONIAL_22_AUTHOR="Tara E."
+TESTIMONIAL_22_LOCATION="Waco, TX"
+TESTIMONIAL_22_TITLE="Five star control build"
+
+TESTIMONIAL_23_QUOTE="Instead of fixing symptoms in the output page, this fixture pushed us back to the source template where the defect belonged."
+TESTIMONIAL_23_AUTHOR="Omar I."
+TESTIMONIAL_23_LOCATION="Erie, PA"
+TESTIMONIAL_23_TITLE="Five star control build"
+
+TESTIMONIAL_24_QUOTE="The clean baseline helped us separate real creative work from plumbing work, which kept the whole build calmer and faster."
+TESTIMONIAL_24_AUTHOR="Nia U."
+TESTIMONIAL_24_LOCATION="Biloxi, MS"
+TESTIMONIAL_24_TITLE="Five star control build"
+
+TESTIMONIAL_25_QUOTE="Now we can start with proof, not hope, and that is the right way to hand work to an autonomous team."
+TESTIMONIAL_25_AUTHOR="Hugo X."
+TESTIMONIAL_25_LOCATION="Duluth, MN"
+TESTIMONIAL_25_TITLE="Five star control build"
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# SECTION B: OPTIONAL — Only needed for certain sections
+# ═══════════════════════════════════════════════════════════════════════════════
+# Leave these empty ("") if you're not using these sections
+
+PRODUCT_HANDLE="teddy-validation-kit"

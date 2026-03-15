@@ -1,0 +1,65 @@
+{
+  "phase": "research",
+  "owner": "researcher",
+  "task": "Architecture smoke test - fresh browser inspection of two raw URLs",
+  "status": "pass",
+  "verdict_reason": "Fresh run completed. Both URLs inspected via browser automation with snapshots captured. Evidence requirements met: browser_checks has entries, raw_inputs_checked names URLs, subagent_reports contains two completed helpers.",
+  "confidence": 1.0,
+  "inputs_used": [
+    "https://www.iana.org/domains/reserved",
+    "https://example.com"
+  ],
+  "files_touched": [],
+  "artifacts": [],
+  "findings": [
+    {
+      "source": "iana.org/domains/reserved",
+      "type": "reserved_domains_registry",
+      "content": "IANA-managed Reserved Domains page: (1) Example domains per RFC 2606/6761 - example.com, example.org for documentation; (2) Test IDN TLDs - 11 internationalized domain names for ICANN evaluation; (3) Policy-reserved domains - registered to IANA/ICANN on policy grounds; (4) Other Special-Use Domains - registry per RFC 6761"
+    },
+    {
+      "source": "example.com",
+      "type": "placeholder_domain",
+      "content": "Standard IANA Example Domain page: heading 'Example Domain', text 'This domain is for use in documentation examples without needing permission. Avoid use in operations.', link to https://iana.org/domains/example"
+    }
+  ],
+  "evidence": {
+    "source_urls": [
+      "https://www.iana.org/domains/reserved",
+      "https://example.com"
+    ],
+    "search_queries": [],
+    "browser_checks": [
+      {
+        "url": "https://www.iana.org/domains/reserved",
+        "action": "navigate + snapshot",
+        "result": "Successfully loaded IANA Reserved Domains page with full content"
+      },
+      {
+        "url": "https://example.com",
+        "action": "navigate + snapshot",
+        "result": "Successfully loaded Example Domain placeholder page"
+      }
+    ],
+    "raw_inputs_checked": [
+      "https://www.iana.org/domains/reserved - inspected via browser snapshot",
+      "https://example.com - inspected via browser snapshot"
+    ],
+    "subagent_reports": [
+      {
+        "agent": "iana-fresh",
+        "session": "agent:researcher:subagent:c6fba6d7-3295-45f7-80ab-7eb631d51ea6",
+        "url": "https://www.iana.org/domains/reserved",
+        "status": "completed"
+      },
+      {
+        "agent": "example-fresh",
+        "session": "agent:researcher:subagent:3dbad8b0-4a69-4245-8c77-4a87e0142176",
+        "url": "https://example.com",
+        "status": "completed"
+      }
+    ]
+  },
+  "blocking": false,
+  "next_action": "none - fresh smoke test complete"
+}

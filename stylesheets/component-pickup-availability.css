@@ -1,0 +1,20 @@
+/* Pickup Availability Component Styles */
+pickup-availability {
+  display: block;
+}
+
+.pickup-availability-preview {
+  padding: 1rem;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+}
+
+.pickup-availability-preview__title {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.pickup-availability-preview__link {
+  color: #0066cc;
+  text-decoration: underline;
+}

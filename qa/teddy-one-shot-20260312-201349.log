@@ -1,0 +1,342 @@
+════════════════════════════════════════════
+  TEDDY ONE-SHOT RUNNER
+════════════════════════════════════════════
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+STEP: Placeholder asset bootstrap
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Placeholder asset bootstrap complete
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+STEP: Build pipeline
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+════════════════════════════════════════════
+  AURALO PRO BUILDER v1.1
+════════════════════════════════════════════
+
+═══════════════════════════════════════════════════════════════════════════
+PHASE 7.0 - TEMPLATE VERIFICATION
+═══════════════════════════════════════════════════════════════════════════
+═══════════════════════════════════════════════════════════════════════════
+PHASE 7.0 - TEMPLATE VERIFICATION
+═══════════════════════════════════════════════════════════════════════════
+
+[1/10] Checking IMAGE-MAP.md exists...
+✅ IMAGE-MAP.md exists
+
+[2/10] Checking product.config exists...
+✅ product.config exists
+
+[3/10] Checking CTA_BUTTON_TEXT is defined...
+✅ CTA_BUTTON_TEXT is defined
+
+[4/10] Checking pricing invariants...
+✅ SINGLE_PRICE resolves to 19
+✅ BUNDLE_PRICE resolves to 29
+✅ ORDER_BUMP_PRICE resolves to 10
+
+[5/10] Checking FAQ accordion CSS pattern...
+✅ FAQ accordion CSS pattern found
+
+[6/10] Checking hero gallery swipe CSS pattern...
+✅ Hero gallery swipe CSS pattern found
+
+[7/10] Checking FAQ text visibility CSS pattern...
+✅ FAQ text visibility CSS pattern found
+
+[8/10] Checking for hardcoded bundle price drift in JavaScript...
+✅ No stale hardcoded bundle price in JavaScript
+
+[9/10] Checking section 18 has Load More button...
+✅ Section 18 has Load More button
+
+[10/10] Checking TESTIMONIAL_SECTION contract...
+✅ TESTIMONIAL_SECTION is valid (18)
+
+═══════════════════════════════════════════════════════════════════════════
+✅ PHASE 7.0 VERIFICATION PASSED
+═══════════════════════════════════════════════════════════════════════════
+
+✅ Template verification passed. Proceeding with build...
+
+=== PRE-BUILD VALIDATION ===
+  OK  FAQ text colors OK
+  OK  Secrets image loading OK (all eager)
+  WARN: 23 lazy-loaded images in hero section — consider loading="eager" for above-fold
+  WARN: 6 empty variable(s) in product.config
+  OK  All image paths in config exist
+  OK  Section deduplication: build.sh assembles sections in fixed order
+=== PRE-BUILD VALIDATION COMPLETE ===
+
+
+=== MANIFEST VALIDATION ===
+════════════════════════════════════════════
+  MANIFEST VALIDATION
+════════════════════════════════════════════
+Reading MANIFEST.json...
+✓ Manifest is valid JSON
+
+=== CHECKING REQUIRED IMAGES ===
+  ✓ images/product/product-01.webp
+  ✓ images/product/product-02.webp
+  ✓ images/product/product-03.webp
+  ✓ images/product/product-04.webp
+  ✓ images/product/product-05.webp
+  ✓ images/product/product-06.webp
+  ✓ images/product/comparison-01.webp
+  ✓ images/product/orderbump-01.webp
+  ✓ images/product/bundle-01.webp
+  ✓ images/awards/awards-1.webp
+  ✓ images/awards/awards-2.webp
+  ✓ images/awards/awards-3.webp
+  ✓ images/awards/awards-4.webp
+  ✓ images/awards/awards-5.webp
+  ✓ images/testimonials/testimonial-01.webp
+  ✓ images/testimonials/testimonial-02.webp
+  ✓ images/testimonials/testimonial-03.webp
+  ✓ images/testimonials/testimonial-04.webp
+  ✓ images/testimonials/testimonial-05.webp
+  ✓ images/testimonials/testimonial-06.webp
+  ✓ images/testimonials/testimonial-07.webp
+  ✓ images/testimonials/testimonial-08.webp
+  ✓ images/testimonials/testimonial-09.webp
+  ✓ images/testimonials/testimonial-10.webp
+  ✓ images/testimonials/testimonial-11.webp
+  ✓ images/testimonials/testimonial-12.webp
+  ✓ images/testimonials/testimonial-13.webp
+  ✓ images/testimonials/testimonial-14.webp
+  ✓ images/testimonials/testimonial-15.webp
+  ✓ images/testimonials/testimonial-16.webp
+  ✓ images/testimonials/testimonial-17.webp
+  ✓ images/testimonials/testimonial-18.webp
+  ✓ images/testimonials/testimonial-19.webp
+  ✓ images/testimonials/testimonial-20.webp
+  ✓ images/testimonials/testimonial-21.webp
+  ✓ images/testimonials/testimonial-22.webp
+  ✓ images/testimonials/testimonial-23.webp
+  ✓ images/testimonials/testimonial-24.webp
+  ✓ images/testimonials/testimonial-25.webp
+  ✓ images/product/overlayed/product-01_ttbubble.webp
+  ✓ images/product/overlayed/product-02_ttbubble.webp
+  ✓ images/product/overlayed/product-03_ttbubble.webp
+  ✓ images/product/overlayed/product-04_ttbubble.webp
+  ✓ images/product/overlayed/product-05_ttbubble.webp
+  ✓ images/product/overlayed/product-06_ttbubble.webp
+  ✓ images/testimonials/overlayed/testimonial-01_ttbubble.webp
+  ✓ images/testimonials/overlayed/testimonial-02_ttbubble.webp
+  ✓ images/testimonials/overlayed/testimonial-03_ttbubble.webp
+  ✓ images/testimonials/overlayed/testimonial-04_ttbubble.webp
+  ✓ images/testimonials/overlayed/testimonial-05_ttbubble.webp
+  ✓ images/testimonials/overlayed/testimonial-06_ttbubble.webp
+  ✓ images/testimonials/overlayed/testimonial-07_ttbubble.webp
+  ✓ images/testimonials/overlayed/testimonial-08_ttbubble.webp
+  ✓ images/testimonials/overlayed/testimonial-09_ttbubble.webp
+  ✓ images/testimonials/overlayed/testimonial-10_ttbubble.webp
+  ✓ images/testimonials/overlayed/testimonial-11_ttbubble.webp
+  ✓ images/testimonials/overlayed/testimonial-12_ttbubble.webp
+  ✓ images/founder/founder-1.webp
+
+=== CHECKING FORBIDDEN FILES ===
+
+=== CHECKING NAMING CONVENTIONS ===
+  ✓ Found 31 overlay files with _ttbubble.webp suffix
+  ✓ Product images follow naming convention (product-01.webp, bundle-01.webp, orderbump-01.webp, comparison-01.webp)
+
+════════════════════════════════════════════
+  VALIDATION PASSED
+════════════════════════════════════════════
+=== MANIFEST VALIDATION COMPLETE ===
+
+Config validated — Template Product by Teddy Template
+
+Checking images...
+All required images present
+
+Assembling sections...
+Sections assembled -> index.html (  275543 bytes)
+
+Replacing placeholders...
+Variable replacement complete
+
+Validating output...
+Zero unreplaced placeholders
+File size:   279491 bytes
+
+════════════════════════════════════════════
+  BUILD SUCCESSFUL
+  Output: index.html (  279491 bytes)
+  Next: Run ./validate-postbuild.sh then deploy
+════════════════════════════════════════════
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+STEP: Post-build validation
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+=== POST-BUILD VALIDATION ===
+Validating: index.html
+
+✅ Placeholders: 0
+✅ CTA button text: found
+✅ Single price (19): found
+✅ Bundle price (29): found
+✅ Product name: found (Template Product)
+✅ Viewport meta: present
+✅ Empty src attributes: 0
+✅ Select elements: valid
+⚠️  WARNING: Could not verify awards heading
+⚠️  WARNING: 6 awards captions found (should be removed)
+⚠️  WARNING: Could not verify Our Story section order
+✅ Image paths: all verified
+✅ Testimonial section exclusivity: valid
+
+✅ PASS: Post-build validation complete
+Ready for QA
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+STEP: Interactive validation
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+=== INTERACTIVE QA TESTS ===
+Running interactive tests on: index.html
+
+Test 1: Offer Selector Options
+✅ Bundle selector: 1 option(s)
+✅ Single selector: 1 option(s)
+
+Test 2: FAQ Accordion JavaScript
+✅ FAQ init function exists
+⚠️  WARNING: FAQ click handlers not found
+✅ FAQ toggle logic present
+
+Test 3: CTA Buttons
+✅ CTA buttons: 2 found
+
+Test 4: Core Sections
+✅ Section: FAQ
+✅ Section: Guarantee
+✅ Section: Real People
+
+Test 5: Product Images
+✅ Product images: 10
+
+Test 6: Testimonial Images
+✅ Testimonial images: 25
+
+Test 7: Mobile Support
+✅ Mobile viewport meta: present
+
+Test 8: JavaScript Syntax
+✅ JavaScript: no obvious syntax errors
+
+===================================
+✅ PASS: All interactive tests passed
+Ready for browser-based visual QA
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+STEP: 26-point audit
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+================================================================
+  KITTEN — 26-POINT QUALITY AUDIT
+================================================================
+
+
+--- #1: White/Invisible Text ---
+  [MANUAL CHECK REQUIRED] #1: Open page in browser and visually check for invisible text on any section. (18 white color declarations found)
+
+--- #2: Stars as Raw Text ---
+  [PASS] #2: Unicode stars (★★★★★) present (4 instances) — kitten template uses unicode stars intentionally for ratings
+
+--- #3: Icons as Emoji Text ---
+  [PASS] #3: Emoji icon usage OK (0 found — within acceptable range)
+
+--- #4: CSS Bleeding ---
+  [MANUAL CHECK REQUIRED] #4: Open page in browser. Check each section boundary for style leaks (wrong fonts, colors, spacing at section borders).
+
+--- #5: Raw HTML Entities ---
+  [PASS] #5: HTML entities OK (0 occurrences — normal for attributes/code)
+
+--- #6: Old Template Name Remnants ---
+  [MANUAL CHECK REQUIRED] #6: Template smoke-test content detected (42 template-name lines). Expected for base-template QA only.
+
+--- #7: Unreplaced Placeholders ---
+  [PASS] #7: Zero unreplaced placeholders
+
+--- #8: Hardcoded Template Content ---
+  [PASS] #8: No hardcoded template placeholder text
+
+--- #9: Image Path Validation ---
+  [PASS] #9: All image src paths resolve to real files
+
+--- #10: Required Images Exist ---
+  [PASS] #10: All required image files present
+
+--- #11: Image File Integrity ---
+  [PASS] #11: All referenced image files have reasonable file sizes
+
+--- #12: Testimonial Image Accuracy ---
+  [MANUAL CHECK REQUIRED] #12: Open page and verify each testimonial photo matches its quote/author. Check for duplicate images across different testimonials.
+
+--- #13: Price Matches Config ---
+  [PASS] #13: Single price 19 found in page
+
+--- #14: Size vs Quantity Selector ---
+  [MANUAL CHECK REQUIRED] #14: Open page and verify the dropdown shows QUANTITY (1, 2, 3...) not SIZE (S, M, L, XL) unless product is sized apparel.
+
+--- #15: Order Bump Content ---
+  [MANUAL CHECK REQUIRED] #15: Verify order bump popup shows the BUMP product (not the main product). Check image and description match.
+
+--- #16: Config Variable Coverage ---
+  [PASS] #16: All section placeholders covered by product.config
+
+--- #17: Build Script Replace Coverage ---
+  [PASS] #17: Build replacement coverage validated by zero unreplaced placeholders in output
+
+--- #18: Empty src Attributes ---
+  [PASS] #18: No empty src attributes
+
+--- #19: Fixed Pricing Enforcement ---
+  Price values found in page:
+    2 $29
+    2 $19
+    2 $10
+    2 $0
+    1 $59
+  [PASS] #19: Pricing values are within the current Teddy contract
+
+--- #20: Config Completeness ---
+  Total vars: 307 | Filled: 114 | Empty: 193
+  [MANUAL CHECK REQUIRED] #20: 193 config variables still empty in base template smoke-test. Acceptable before product-specific copy injection.
+
+--- #21: Font Loading ---
+  Font references found:
+    url(https://fonts.gstatic.com/s/materialsymbolsoutlined/v141/kJF4BvYX7BgnkSrUwT8OhrdQw4oELdPIeeII9v6oDMzBwG-RpA6RzaxHMPdY40KH8nGzv3fzfVJU22ZZLsYEpzC_1qmr5Y0.woff2
+  [MANUAL CHECK REQUIRED] #21: Verify font files exist and load correctly in browser. Check for FOUT/FOIT.
+
+--- #22: JavaScript Errors ---
+  [MANUAL CHECK REQUIRED] #22: Open browser DevTools Console and verify zero JS errors on page load and during interactions (cart, size select, order bump).
+
+--- #23: Mobile Viewport ---
+  [PASS] #23: Viewport meta tag present
+  [MANUAL CHECK REQUIRED] #23: Open in Chrome DevTools at 375px width. Check: no horizontal scroll, all text readable, buttons tappable (min 44x44px), images scale correctly.
+
+--- #24: CTA Links ---
+  Empty href: 0 | Hash-only: 1 | JS void: 0
+  [PASS] #24: CTA link count acceptable
+  [MANUAL CHECK REQUIRED] #24: Click every CTA button (Add to Cart, Buy Now, Order Bump Accept/Decline). Verify they trigger correct actions.
+
+--- #25: Checkout Flow ---
+  [MANUAL CHECK REQUIRED] #25: Complete a test purchase flow: Add to Cart -> Checkout -> Payment page loads. Verify SimpleSwap/Stripe redirect works. Check for 404s or blank pages.
+
+--- #26: Analytics & Tracking ---
+  Google Analytics/GTM refs: 0
+  Facebook/Meta Pixel refs: 0
+  TikTok Pixel refs: 0
+  [MANUAL CHECK REQUIRED] #26: No analytics/tracking code detected. Add GA4, Meta Pixel, or TikTok Pixel before launch.
+
+================================================================
+  26-POINT AUDIT COMPLETE
+================================================================
+
+  PASSED:  15 / 28
+  FAILED:  0 / 28
+  MANUAL:  13 (require visual/browser verification)
+
+  STATUS: ALL AUTOMATED CHECKS PASSED
+  ACTION: Complete 13 manual checks before deploying
+
+  When all manual checks pass: deploy with confidence!
+================================================================

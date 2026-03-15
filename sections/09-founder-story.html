@@ -1,0 +1,106 @@
+<div id="shopify-section-template--17453745111139__image_with_text_BJDyRi" class="shopify-section section">
+  <style data-shopify>
+    .section-template--17453745111139__image_with_text_BJDyRi-padding {
+      padding-top: 0px;
+      padding-bottom: 16px;
+    }
+
+    @media screen and (min-width: 750px) {
+      .section-template--17453745111139__image_with_text_BJDyRi-padding {
+        padding-top: 36px;
+        padding-bottom: 36px;
+      }
+
+      #image-with-text-template--17453745111139__image_with_text_BJDyRi .image-with-text__media-item {
+        width: 50%;
+      }
+
+      #image-with-text-template--17453745111139__image_with_text_BJDyRi .image-with-text__text-item {
+        width: 50%;
+      }
+    }
+
+    .color-scheme-template--17453745111139__image_with_text_BJDyRi.color-custom {
+      --color-background: 46, 42, 57;
+      --gradient-background: #2e2a39;
+      --color-foreground: 255, 255, 255;
+      --color-button: 221, 29, 29;
+      --color-button-text: 255, 255, 255;
+      --color-base-outline-button-labels: 221, 29, 29;
+    }
+
+    .section-color-scheme-template--17453745111139__image_with_text_BJDyRi.color-custom {
+      --color-background: 255, 255, 255;
+      --gradient-background: #ffffff;
+    }
+
+    /* Epiphany Box Styling */
+    .epiphany-box {
+      background: linear-gradient(135deg, #f8f4ff 0%, #f0e8ff 100%);
+      border-left: 4px solid #6d388b;
+      padding: 16px 20px;
+      margin: 20px 0;
+      border-radius: 0 8px 8px 0;
+      font-style: italic;
+    }
+
+    .epiphany-box strong {
+      color: #6d388b;
+      font-style: normal;
+      display: block;
+      margin-bottom: 8px;
+    }
+  </style>
+  <div id="image-with-text-template--17453745111139__image_with_text_BJDyRi"
+    class="section-color-scheme-template--17453745111139__image_with_text_BJDyRi color-background-1 gradient content-for-grouping animate-section animate--hidden desktop-hidden image-with-text--reverse">
+    <div
+      class="image-with-text image-with-text--no-overlap image-with-text--mobile-normal page-width isolate collapse-corners same-colors collapse-padding section-template--17453745111139__image_with_text_BJDyRi-padding">
+      <div class="image-with-text__grid grid grid--gapless grid--1-col animate-item">
+        <!-- HEADING FIRST (Nelson requirement: heading before image on mobile) -->
+        <div class="image-with-text__text-item grid__item">
+          <div id="ImageWithText--template--17453745111139__image_with_text_BJDyRi"
+            class="image-with-text__content image-with-text__content--top image-with-text__content--desktop-left image-with-text__content--mobile-left image-with-text__content--adapt gradient color-background-1 color-scheme-template--17453745111139__image_with_text_BJDyRi content-container">
+            <h2 class="image-with-text__heading h1 title-with-highlight" style="--hightlight-color: #000000">
+              {{FOUNDER_SECTION_HEADING}}
+            </h2>
+            <div class="image-with-text__text rte body">
+              <p>{{FOUNDER_BACKSTORY}}</p>
+              <p>{{FOUNDER_WALL}}</p>
+              <div class="founder-story-section">
+                <!-- 
+    FRAMEWORK: THE EPIPHANY BRIDGE (Founder Story)
+    - SEQUENCE:
+      1. BACKSTORY: High Desire, Low Status.
+      2. THE WALL: The frustration/failure event.
+      3. THE EPIPHANY: The "Aha" moment (New Opportunity).
+      4. THE PLAN: The development journey.
+      5. TRANSFORMATION: The result (Success).
+    - VISUAL: Authentic founder shot or "Origin Story" artifact.
+  -->{{FOUNDER_EPIPHANY}}
+              </div>
+              <p>{{FOUNDER_PLAN}}</p>
+              <p>{{FOUNDER_TRANSFORMATION}}</p>
+              <p><em>{{FOUNDER_INVITATION}}</em></p>
+            </div>
+          </div>
+        </div>
+        <!-- IMAGE SECOND -->
+        <div class="image-with-text__media-item image-with-text__media-item--top grid__item">
+          <div
+            class="image-with-text__media image-with-text__media--adapt gradient color-scheme-template--17453745111139__image_with_text_BJDyRi color-background-1 global-media-settings media"
+            style="padding-bottom: 100%">
+            <img src="{{FOUNDER_IMAGE}}" alt="Founder Story" srcset="
+                {{FOUNDER_IMAGE}}  165w,
+                {{FOUNDER_IMAGE}}  360w,
+                {{FOUNDER_IMAGE}}  535w,
+                {{FOUNDER_IMAGE}}  750w,
+                {{FOUNDER_IMAGE}} 1070w,
+                {{FOUNDER_IMAGE}} 1500w
+              " width="1024" height="1024" loading="eager" sizes="(min-width: 1400px) 650px,
+              (min-width: 750px) calc((100vw - 130px) / 2), calc((100vw - 50px) / 1)" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

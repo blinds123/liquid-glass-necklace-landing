@@ -1,0 +1,77 @@
+{
+  "run_id": "teddy-20260314-063159",
+  "entrypoint": "/teddy",
+  "product_name": "Teeth Bracelet",
+  "status": "running",
+  "current_phase": "audit",
+  "owner": "council",
+  "retry_counts": {
+    "subagent": 0,
+    "department_head": 0
+  },
+  "artifacts": [],
+  "blocking_reason": "",
+  "next_action": "Complete 26-point audit",
+  "history": [
+    {
+      "timestamp": "2026-03-14T06:31:59.778098+00:00",
+      "event": "run_initialized",
+      "owner": "rex",
+      "details": "Initialized Teddy run state for Teeth Bracelet"
+    },
+    {
+      "timestamp": "2026-03-14T06:31:59.847563+00:00",
+      "event": "step_started",
+      "owner": "image-gen",
+      "details": "Placeholder asset bootstrap started"
+    },
+    {
+      "timestamp": "2026-03-14T06:31:59.916095+00:00",
+      "event": "step_completed",
+      "owner": "image-gen",
+      "details": "Placeholder asset bootstrap completed"
+    },
+    {
+      "timestamp": "2026-03-14T06:31:59.959241+00:00",
+      "event": "step_started",
+      "owner": "copywriter",
+      "details": "Build pipeline started"
+    },
+    {
+      "timestamp": "2026-03-14T06:32:01.781314+00:00",
+      "event": "step_completed",
+      "owner": "copywriter",
+      "details": "Build pipeline completed"
+    },
+    {
+      "timestamp": "2026-03-14T06:32:01.825699+00:00",
+      "event": "step_started",
+      "owner": "council",
+      "details": "Post-build validation started"
+    },
+    {
+      "timestamp": "2026-03-14T06:32:01.991213+00:00",
+      "event": "step_completed",
+      "owner": "council",
+      "details": "Post-build validation completed"
+    },
+    {
+      "timestamp": "2026-03-14T06:32:02.032782+00:00",
+      "event": "step_started",
+      "owner": "builder",
+      "details": "Interactive validation started"
+    },
+    {
+      "timestamp": "2026-03-14T06:32:17.408168+00:00",
+      "event": "step_completed",
+      "owner": "builder",
+      "details": "Interactive validation completed"
+    },
+    {
+      "timestamp": "2026-03-14T06:32:17.452688+00:00",
+      "event": "step_started",
+      "owner": "council",
+      "details": "26-point audit started"
+    }
+  ]
+}

@@ -1,0 +1,239 @@
+#!/bin/bash
+# =============================================================================
+# PHASE 7.0 - TEMPLATE VERIFICATION (HARDCENED)
+# =============================================================================
+# Run this BEFORE build.sh to verify template has all required patterns
+# CRITICAL: Also validates pricing invariants from product.config
+# =============================================================================
+
+set -euo pipefail
+
+echo "═══════════════════════════════════════════════════════════════════════════"
+echo "PHASE 7.0 - TEMPLATE VERIFICATION"
+echo "═══════════════════════════════════════════════════════════════════════════"
+
+ERRORS=0
+
+price_to_int() {
+  local raw="${1:-}"
+  raw="${raw//&amp;#36;/}"
+  raw="${raw//&#36;/}"
+  raw="${raw//$/}"
+  raw="${raw//,/}"
+  raw="${raw// /}"
+  printf '%s\n' "$raw"
+}
+
+find_first_line_in_file() {
+  local file="$1"
+  local pattern="$2"
+  grep -n "$pattern" "$file" 2>/dev/null | head -1 | cut -d: -f1
+}
+
+# --- Check 1: IMAGE-MAP.md exists ---
+echo ""
+echo "[1/15] Checking IMAGE-MAP.md exists..."
+if [ ! -f "IMAGE-MAP.md" ]; then
+  echo "❌ ERROR: IMAGE-MAP.md not found"
+  ERRORS=$((ERRORS + 1))
+else
+  echo "✅ IMAGE-MAP.md exists"
+fi
+
+# --- Check 2: product.config exists ---
+echo ""
+echo "[2/15] Checking product.config exists..."
+if [ ! -f "product.config" ]; then
+  echo "❌ ERROR: product.config not found"
+  ERRORS=$((ERRORS + 1))
+else
+  echo "✅ product.config exists"
+fi
+
+# --- Check 3: CTA_BUTTON_TEXT defined in product.config ---
+echo ""
+echo "[3/15] Checking CTA_BUTTON_TEXT is defined..."
+if grep -q "^CTA_BUTTON_TEXT=" product.config; then
+  echo "✅ CTA_BUTTON_TEXT is defined"
+else
+  echo "❌ ERROR: CTA_BUTTON_TEXT missing from product.config"
+  ERRORS=$((ERRORS + 1))
+fi
+
+# --- Check 4: Pricing invariants in product.config ---
+echo ""
+echo "[4/15] Checking pricing invariants..."
+SINGLE_PRICE_RAW=$(grep '^SINGLE_PRICE=' product.config 2>/dev/null | head -1 | cut -d'=' -f2- | tr -d '"')
+BUNDLE_PRICE_RAW=$(grep '^BUNDLE_PRICE=' product.config 2>/dev/null | head -1 | cut -d'=' -f2- | tr -d '"')
+ORDER_BUMP_PRICE_RAW=$(grep '^ORDER_BUMP_PRICE=' product.config 2>/dev/null | head -1 | cut -d'=' -f2- | tr -d '"')
+
+SINGLE_PRICE_INT=$(price_to_int "$SINGLE_PRICE_RAW")
+BUNDLE_PRICE_INT=$(price_to_int "$BUNDLE_PRICE_RAW")
+ORDER_BUMP_PRICE_INT=$(price_to_int "$ORDER_BUMP_PRICE_RAW")
+
+if [ "$SINGLE_PRICE_INT" = "19" ]; then
+  echo "✅ SINGLE_PRICE resolves to 19"
+else
+  echo "❌ ERROR: SINGLE_PRICE must resolve to 19 (found: ${SINGLE_PRICE_RAW:-missing})"
+  ERRORS=$((ERRORS + 1))
+fi
+
+if [ "$BUNDLE_PRICE_INT" = "59" ]; then
+  echo "✅ BUNDLE_PRICE resolves to 59"
+else
+  echo "❌ ERROR: BUNDLE_PRICE must resolve to 59 (found: ${BUNDLE_PRICE_RAW:-missing})"
+  ERRORS=$((ERRORS + 1))
+fi
+
+if [ "$ORDER_BUMP_PRICE_INT" = "10" ]; then
+  echo "✅ ORDER_BUMP_PRICE resolves to 10"
+else
+  echo "❌ ERROR: ORDER_BUMP_PRICE must resolve to 10 (found: ${ORDER_BUMP_PRICE_RAW:-missing})"
+  ERRORS=$((ERRORS + 1))
+fi
+
+# --- Check 5: FAQ accordion CSS pattern ---
+echo ""
+echo "[5/15] Checking FAQ accordion CSS pattern..."
+if grep -q "details\[open\]" sections/14-faq.html; then
+  echo "✅ FAQ accordion CSS pattern found"
+else
+  echo "❌ ERROR: FAQ accordion CSS pattern missing"
+  ERRORS=$((ERRORS + 1))
+fi
+
+# --- Check 6: Hero gallery swipe CSS pattern ---
+echo ""
+echo "[6/15] Checking hero gallery swipe CSS pattern..."
+if grep -q "scroll-snap-type: x mandatory" sections/05-main-product.html; then
+  echo "✅ Hero gallery swipe CSS pattern found"
+else
+  echo "❌ ERROR: Hero gallery swipe CSS pattern missing"
+  ERRORS=$((ERRORS + 1))
+fi
+
+# --- Check 7: FAQ text visibility CSS pattern ---
+echo ""
+echo "[7/15] Checking FAQ text visibility CSS pattern..."
+if grep -q "color: #111" sections/14-faq.html; then
+  echo "✅ FAQ text visibility CSS pattern found"
+else
+  echo "❌ ERROR: FAQ text visibility CSS pattern missing"
+  ERRORS=$((ERRORS + 1))
+fi
+
+# --- Check 8: No hardcoded wrong bundle price in JS ---
+echo ""
+echo "[8/15] Checking for hardcoded bundle price drift in JavaScript..."
+if grep -q "bundle2: 59" sections/05-main-product.html; then
+  echo "❌ ERROR: Found stale hardcoded bundle2: 59"
+  ERRORS=$((ERRORS + 1))
+else
+  echo "✅ No stale hardcoded bundle price in JavaScript"
+fi
+
+# --- Check 9: Section 18 has Load More button ---
+echo ""
+echo "[9/15] Checking section 18 has Load More button..."
+if grep -q "kt-load-more" sections/18-testimonials.html; then
+  echo "✅ Section 18 has Load More button"
+else
+  echo "❌ ERROR: Section 18 missing Load More button"
+  ERRORS=$((ERRORS + 1))
+fi
+
+# --- Check 10: Testimonial section selection contract ---
+echo ""
+echo "[10/15] Checking TESTIMONIAL_SECTION contract..."
+TESTIMONIAL_SECTION=$(grep '^TESTIMONIAL_SECTION=' product.config 2>/dev/null | head -1 | cut -d'=' -f2- | tr -d '"' || true)
+TESTIMONIAL_SECTION=${TESTIMONIAL_SECTION:-18}
+if [ "$TESTIMONIAL_SECTION" = "15" ] || [ "$TESTIMONIAL_SECTION" = "18" ]; then
+  echo "✅ TESTIMONIAL_SECTION is valid (${TESTIMONIAL_SECTION})"
+else
+  echo "❌ ERROR: TESTIMONIAL_SECTION must be 15 or 18 (found: ${TESTIMONIAL_SECTION})"
+  ERRORS=$((ERRORS + 1))
+fi
+
+# --- Check 11: FAQ_IMAGE_SECTION_ENABLED contract ---
+echo ""
+echo "[11/15] Checking FAQ_IMAGE_SECTION_ENABLED contract..."
+FAQ_IMAGE_SECTION_ENABLED=$(grep '^FAQ_IMAGE_SECTION_ENABLED=' product.config 2>/dev/null | head -1 | cut -d'=' -f2- | tr -d '"' || true)
+FAQ_IMAGE_SECTION_ENABLED=${FAQ_IMAGE_SECTION_ENABLED:-0}
+if [ "$FAQ_IMAGE_SECTION_ENABLED" = "0" ] || [ "$FAQ_IMAGE_SECTION_ENABLED" = "1" ]; then
+  echo "✅ FAQ_IMAGE_SECTION_ENABLED is valid (${FAQ_IMAGE_SECTION_ENABLED})"
+else
+  echo "❌ ERROR: FAQ_IMAGE_SECTION_ENABLED must be 0 or 1 (found: ${FAQ_IMAGE_SECTION_ENABLED})"
+  ERRORS=$((ERRORS + 1))
+fi
+
+# --- Check 12: build.sh assembles sections with Teddy ordering contracts ---
+echo ""
+echo "[12/15] Checking build.sh section assembly contract..."
+FAQ_FLAG_LINE=$(find_first_line_in_file "build.sh" 'FAQ_IMAGE_SECTION_ENABLED=')
+FAQ_SECTION_LINE=$(find_first_line_in_file "build.sh" 'sections/14b-faq-image.html')
+DEEP_SCROLL_LINE=$(find_first_line_in_file "build.sh" 'sections/16-deep-scroll-guarantee.html')
+TESTIMONIAL_18_LINE=$(find_first_line_in_file "build.sh" 'sections/18-testimonials.html')
+TESTIMONIAL_15_LINE=$(find_first_line_in_file "build.sh" 'sections/15-custom-reviews.html')
+LOGOS_LINE=$(find_first_line_in_file "build.sh" 'sections/17-logos.html')
+if [ -n "$FAQ_FLAG_LINE" ] && [ -n "$FAQ_SECTION_LINE" ] && [ -n "$DEEP_SCROLL_LINE" ] && [ -n "$LOGOS_LINE" ] && \
+  { [ -n "$TESTIMONIAL_18_LINE" ] || [ -n "$TESTIMONIAL_15_LINE" ]; }; then
+  if [ "$DEEP_SCROLL_LINE" -lt "${TESTIMONIAL_18_LINE:-999999}" ] && \
+    [ "$DEEP_SCROLL_LINE" -lt "${TESTIMONIAL_15_LINE:-999999}" ] && \
+    [ "${TESTIMONIAL_18_LINE:-0}" -lt "$LOGOS_LINE" ] && \
+    [ "${TESTIMONIAL_15_LINE:-0}" -lt "$LOGOS_LINE" ]; then
+    echo "✅ build.sh section order matches Teddy contract"
+  else
+    echo "❌ ERROR: build.sh section order drift detected"
+    ERRORS=$((ERRORS + 1))
+  fi
+else
+  echo "❌ ERROR: Could not verify build.sh section assembly contract"
+  ERRORS=$((ERRORS + 1))
+fi
+
+# --- Check 13: main product section checkout flow order ---
+echo ""
+echo "[13/15] Checking source checkout flow order..."
+ORDER_BUMP_LINE=$(find_first_line_in_file "sections/05-main-product.html" 'id="order-bump-section"')
+CTA_LINE=$(find_first_line_in_file "sections/05-main-product.html" 'id="product-checkout-btn"')
+SHIPPING_LINE=$(find_first_line_in_file "sections/05-main-product.html" 'shipping-checkpoints')
+if [ -n "$ORDER_BUMP_LINE" ] && [ -n "$CTA_LINE" ] && [ -n "$SHIPPING_LINE" ] && \
+  [ "$ORDER_BUMP_LINE" -lt "$CTA_LINE" ] && [ "$CTA_LINE" -lt "$SHIPPING_LINE" ]; then
+  echo "✅ Source checkout flow is order bump -> CTA -> shipping"
+else
+  echo "❌ ERROR: Source checkout flow drift detected"
+  ERRORS=$((ERRORS + 1))
+fi
+
+# --- Check 14: Copy budgets ---
+echo ""
+echo "[14/15] Checking copy budgets..."
+if python3 ./scripts/validate-copy-budgets.py; then
+  echo "✅ Copy budgets are valid"
+else
+  echo "❌ ERROR: Copy budgets failed"
+  ERRORS=$((ERRORS + 1))
+fi
+
+# --- Check 15: OpenClaw/Teddy doc budgets ---
+echo ""
+echo "[15/15] Checking OpenClaw/Teddy doc budgets..."
+if python3 ./scripts/validate-openclaw-docs.py; then
+  echo "✅ OpenClaw/Teddy doc budgets are valid"
+else
+  echo "❌ ERROR: OpenClaw/Teddy doc budgets failed"
+  ERRORS=$((ERRORS + 1))
+fi
+
+# --- Final Result ---
+echo ""
+echo "═══════════════════════════════════════════════════════════════════════════"
+if [ $ERRORS -eq 0 ]; then
+  echo "✅ PHASE 7.0 VERIFICATION PASSED"
+  echo "═══════════════════════════════════════════════════════════════════════════"
+  exit 0
+else
+  echo "❌ PHASE 7.0 VERIFICATION FAILED"
+  echo "═══════════════════════════════════════════════════════════════════════════"
+  exit 1
+fi

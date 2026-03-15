@@ -1,0 +1,443 @@
+════════════════════════════════════════════
+  TEDDY ONE-SHOT RUNNER
+  TEDDY ONE-SHOT RUNNER
+════════════════════════════════════════════
+════════════════════════════════════════════
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+STEP: Placeholder asset bootstrap
+STEP: Placeholder asset bootstrap
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Placeholder asset bootstrap complete
+Placeholder asset bootstrap complete
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+STEP: Build pipeline
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+STEP: Build pipeline
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+════════════════════════════════════════════
+  AURALO PRO BUILDER v1.1
+════════════════════════════════════════════
+
+═══════════════════════════════════════════════════════════════════════════
+PHASE 7.0 - TEMPLATE VERIFICATION
+═══════════════════════════════════════════════════════════════════════════
+═══════════════════════════════════════════════════════════════════════════
+PHASE 7.0 - TEMPLATE VERIFICATION
+═══════════════════════════════════════════════════════════════════════════
+
+[1/10] Checking IMAGE-MAP.md exists...
+✅ IMAGE-MAP.md exists
+
+[2/10] Checking product.config exists...
+✅ product.config exists
+
+[3/10] Checking CTA_BUTTON_TEXT is defined...
+✅ CTA_BUTTON_TEXT is defined
+
+[4/10] Checking pricing invariants...
+✅ SINGLE_PRICE resolves to 19
+✅ BUNDLE_PRICE resolves to 29
+✅ ORDER_BUMP_PRICE resolves to 10
+
+[5/10] Checking FAQ accordion CSS pattern...
+✅ FAQ accordion CSS pattern found
+
+[6/10] Checking hero gallery swipe CSS pattern...
+✅ Hero gallery swipe CSS pattern found
+
+[7/10] Checking FAQ text visibility CSS pattern...
+✅ FAQ text visibility CSS pattern found
+
+[8/10] Checking for hardcoded bundle price drift in JavaScript...
+✅ No stale hardcoded bundle price in JavaScript
+
+[9/10] Checking section 18 has Load More button...
+✅ Section 18 has Load More button
+
+[10/10] Checking TESTIMONIAL_SECTION contract...
+✅ TESTIMONIAL_SECTION is valid (18)
+
+═══════════════════════════════════════════════════════════════════════════
+✅ PHASE 7.0 VERIFICATION PASSED
+═══════════════════════════════════════════════════════════════════════════
+
+✅ Template verification passed. Proceeding with build...
+
+=== PRE-BUILD VALIDATION ===
+  OK  FAQ text colors OK
+  OK  Secrets image loading OK (all eager)
+  WARN: 23 lazy-loaded images in hero section — consider loading="eager" for above-fold
+  WARN: 6 empty variable(s) in product.config
+  WARN MISSING IMAGE: images/logo.png
+  WARN MISSING IMAGE: images/og-image.jpg
+  WARN: 2 image path(s) in product.config don't exist on disk
+  OK  Section deduplication: build.sh assembles sections in fixed order
+=== PRE-BUILD VALIDATION COMPLETE ===
+
+
+=== MANIFEST VALIDATION ===
+════════════════════════════════════════════
+  AURALO PRO BUILDER v1.1
+════════════════════════════════════════════
+
+═══════════════════════════════════════════════════════════════════════════
+PHASE 7.0 - TEMPLATE VERIFICATION
+═══════════════════════════════════════════════════════════════════════════
+════════════════════════════════════════════
+  MANIFEST VALIDATION
+═══════════════════════════════════════════════════════════════════════════
+PHASE 7.0 - TEMPLATE VERIFICATION
+════════════════════════════════════════════
+═══════════════════════════════════════════════════════════════════════════
+Reading MANIFEST.json...
+
+[1/10] Checking IMAGE-MAP.md exists...
+✅ IMAGE-MAP.md exists
+
+[2/10] Checking product.config exists...
+✅ product.config exists
+
+[3/10] Checking CTA_BUTTON_TEXT is defined...
+✅ CTA_BUTTON_TEXT is defined
+
+[4/10] Checking pricing invariants...
+✅ SINGLE_PRICE resolves to 19
+✅ BUNDLE_PRICE resolves to 29
+✅ ORDER_BUMP_PRICE resolves to 10
+
+[5/10] Checking FAQ accordion CSS pattern...
+✅ FAQ accordion CSS pattern found
+
+[6/10] Checking hero gallery swipe CSS pattern...
+✅ Hero gallery swipe CSS pattern found
+
+[7/10] Checking FAQ text visibility CSS pattern...
+✅ FAQ text visibility CSS pattern found
+
+[8/10] Checking for hardcoded bundle price drift in JavaScript...
+✅ No stale hardcoded bundle price in JavaScript
+
+[9/10] Checking section 18 has Load More button...
+✅ Section 18 has Load More button
+
+[10/10] Checking TESTIMONIAL_SECTION contract...
+✅ TESTIMONIAL_SECTION is valid (18)
+
+═══════════════════════════════════════════════════════════════════════════
+✅ PHASE 7.0 VERIFICATION PASSED
+═══════════════════════════════════════════════════════════════════════════
+
+✅ Template verification passed. Proceeding with build...
+
+=== PRE-BUILD VALIDATION ===
+  OK  FAQ text colors OK
+✓ Manifest is valid JSON
+  OK  Secrets image loading OK (all eager)
+  WARN: 23 lazy-loaded images in hero section — consider loading="eager" for above-fold
+  WARN: 6 empty variable(s) in product.config
+  WARN MISSING IMAGE: images/logo.png
+  WARN MISSING IMAGE: images/og-image.jpg
+  WARN: 2 image path(s) in product.config don't exist on disk
+  OK  Section deduplication: build.sh assembles sections in fixed order
+=== PRE-BUILD VALIDATION COMPLETE ===
+
+
+=== MANIFEST VALIDATION ===
+════════════════════════════════════════════
+  MANIFEST VALIDATION
+════════════════════════════════════════════
+Reading MANIFEST.json...
+
+=== CHECKING REQUIRED IMAGES ===
+  ✓ images/product/product-01.webp
+  ✓ images/product/product-02.webp
+  ✓ images/product/product-03.webp
+  ✓ images/product/product-04.webp
+  ✓ images/product/product-05.webp
+  ✓ images/product/product-06.webp
+  ✓ images/product/comparison-01.webp
+  ✓ images/product/orderbump-01.webp
+  ✓ images/product/bundle-01.webp
+  ✓ images/awards/awards-1.webp
+  ✓ images/awards/awards-2.webp
+  ✓ images/awards/awards-3.webp
+  ✓ images/awards/awards-4.webp
+  ✓ images/awards/awards-5.webp
+  ✓ images/testimonials/testimonial-01.webp
+  ✓ images/testimonials/testimonial-02.webp
+  ✓ images/testimonials/testimonial-03.webp
+  ✓ images/testimonials/testimonial-04.webp
+  ✓ images/testimonials/testimonial-05.webp
+  ✓ images/testimonials/testimonial-06.webp
+  ✓ images/testimonials/testimonial-07.webp
+  ✓ images/testimonials/testimonial-08.webp
+  ✓ images/testimonials/testimonial-09.webp
+  ✓ images/testimonials/testimonial-10.webp
+  ✓ images/testimonials/testimonial-11.webp
+  ✓ images/testimonials/testimonial-12.webp
+  ✓ images/testimonials/testimonial-13.webp
+  ✓ images/testimonials/testimonial-14.webp
+  ✓ images/testimonials/testimonial-15.webp
+  ✓ images/testimonials/testimonial-16.webp
+  ✓ images/testimonials/testimonial-17.webp
+  ✓ images/testimonials/testimonial-18.webp
+  ✓ images/testimonials/testimonial-19.webp
+  ✓ images/testimonials/testimonial-20.webp
+  ✓ images/testimonials/testimonial-21.webp
+  ✓ images/testimonials/testimonial-22.webp
+  ✓ images/testimonials/testimonial-23.webp
+  ✓ images/testimonials/testimonial-24.webp
+  ✓ images/testimonials/testimonial-25.webp
+  ✓ images/product/overlayed/product-01_ttbubble.webp
+  ✓ images/product/overlayed/product-02_ttbubble.webp
+  ✓ images/product/overlayed/product-03_ttbubble.webp
+  ✓ images/product/overlayed/product-04_ttbubble.webp
+  ✓ images/product/overlayed/product-05_ttbubble.webp
+  ✓ images/product/overlayed/product-06_ttbubble.webp
+  ✓ images/testimonials/overlayed/testimonial-01_ttbubble.webp
+  ✓ images/testimonials/overlayed/testimonial-02_ttbubble.webp
+  ✓ images/testimonials/overlayed/testimonial-03_ttbubble.webp
+  ✓ images/testimonials/overlayed/testimonial-04_ttbubble.webp
+  ✓ images/testimonials/overlayed/testimonial-05_ttbubble.webp
+  ✓ images/testimonials/overlayed/testimonial-06_ttbubble.webp
+  ✓ images/testimonials/overlayed/testimonial-07_ttbubble.webp
+  ✓ images/testimonials/overlayed/testimonial-08_ttbubble.webp
+  ✓ images/testimonials/overlayed/testimonial-09_ttbubble.webp
+  ✓ images/testimonials/overlayed/testimonial-10_ttbubble.webp
+  ✓ images/testimonials/overlayed/testimonial-11_ttbubble.webp
+  ✓ images/testimonials/overlayed/testimonial-12_ttbubble.webp
+  ✓ images/founder/founder-1.webp
+
+=== CHECKING FORBIDDEN FILES ===
+
+=== CHECKING NAMING CONVENTIONS ===
+✓ Manifest is valid JSON
+  ✓ Found 31 overlay files with _ttbubble.webp suffix
+  ✓ Product images follow naming convention (product-01.webp, bundle-01.webp, orderbump-01.webp, comparison-01.webp)
+
+════════════════════════════════════════════
+  VALIDATION PASSED
+════════════════════════════════════════════
+=== MANIFEST VALIDATION COMPLETE ===
+
+Config validated — Template Product by Teddy Template
+
+Checking images...
+All required images present
+
+Assembling sections...
+Sections assembled -> index.html (  275543 bytes)
+
+Replacing placeholders...
+
+=== CHECKING REQUIRED IMAGES ===
+  ✓ images/product/product-01.webp
+  ✓ images/product/product-02.webp
+  ✓ images/product/product-03.webp
+  ✓ images/product/product-04.webp
+  ✓ images/product/product-05.webp
+  ✓ images/product/product-06.webp
+  ✓ images/product/comparison-01.webp
+  ✓ images/product/orderbump-01.webp
+  ✓ images/product/bundle-01.webp
+  ✓ images/awards/awards-1.webp
+  ✓ images/awards/awards-2.webp
+  ✓ images/awards/awards-3.webp
+  ✓ images/awards/awards-4.webp
+  ✓ images/awards/awards-5.webp
+  ✓ images/testimonials/testimonial-01.webp
+  ✓ images/testimonials/testimonial-02.webp
+  ✓ images/testimonials/testimonial-03.webp
+  ✓ images/testimonials/testimonial-04.webp
+  ✓ images/testimonials/testimonial-05.webp
+  ✓ images/testimonials/testimonial-06.webp
+  ✓ images/testimonials/testimonial-07.webp
+  ✓ images/testimonials/testimonial-08.webp
+  ✓ images/testimonials/testimonial-09.webp
+  ✓ images/testimonials/testimonial-10.webp
+  ✓ images/testimonials/testimonial-11.webp
+  ✓ images/testimonials/testimonial-12.webp
+  ✓ images/testimonials/testimonial-13.webp
+  ✓ images/testimonials/testimonial-14.webp
+  ✓ images/testimonials/testimonial-15.webp
+  ✓ images/testimonials/testimonial-16.webp
+  ✓ images/testimonials/testimonial-17.webp
+  ✓ images/testimonials/testimonial-18.webp
+  ✓ images/testimonials/testimonial-19.webp
+  ✓ images/testimonials/testimonial-20.webp
+  ✓ images/testimonials/testimonial-21.webp
+  ✓ images/testimonials/testimonial-22.webp
+  ✓ images/testimonials/testimonial-23.webp
+  ✓ images/testimonials/testimonial-24.webp
+  ✓ images/testimonials/testimonial-25.webp
+  ✓ images/product/overlayed/product-01_ttbubble.webp
+  ✓ images/product/overlayed/product-02_ttbubble.webp
+  ✓ images/product/overlayed/product-03_ttbubble.webp
+  ✓ images/product/overlayed/product-04_ttbubble.webp
+  ✓ images/product/overlayed/product-05_ttbubble.webp
+  ✓ images/product/overlayed/product-06_ttbubble.webp
+  ✓ images/testimonials/overlayed/testimonial-01_ttbubble.webp
+  ✓ images/testimonials/overlayed/testimonial-02_ttbubble.webp
+  ✓ images/testimonials/overlayed/testimonial-03_ttbubble.webp
+  ✓ images/testimonials/overlayed/testimonial-04_ttbubble.webp
+  ✓ images/testimonials/overlayed/testimonial-05_ttbubble.webp
+  ✓ images/testimonials/overlayed/testimonial-06_ttbubble.webp
+  ✓ images/testimonials/overlayed/testimonial-07_ttbubble.webp
+  ✓ images/testimonials/overlayed/testimonial-08_ttbubble.webp
+  ✓ images/testimonials/overlayed/testimonial-09_ttbubble.webp
+  ✓ images/testimonials/overlayed/testimonial-10_ttbubble.webp
+  ✓ images/testimonials/overlayed/testimonial-11_ttbubble.webp
+  ✓ images/testimonials/overlayed/testimonial-12_ttbubble.webp
+  ✓ images/founder/founder-1.webp
+
+=== CHECKING FORBIDDEN FILES ===
+
+=== CHECKING NAMING CONVENTIONS ===
+  ✓ Found 31 overlay files with _ttbubble.webp suffix
+  ✓ Product images follow naming convention (product-01.webp, bundle-01.webp, orderbump-01.webp, comparison-01.webp)
+
+════════════════════════════════════════════
+  VALIDATION PASSED
+════════════════════════════════════════════
+=== MANIFEST VALIDATION COMPLETE ===
+
+Config validated — Template Product by Teddy Template
+
+Checking images...
+All required images present
+
+Assembling sections...
+Sections assembled -> index.html (  275621 bytes)
+
+Replacing placeholders...
+Variable replacement complete
+
+Validating output...
+FATAL: Unreplaced placeholders found:
+  -> {{ACCOUNT_URL}}
+  -> {{AUDIENCE_DISPLAY}}
+  -> {{AWARDS_HEADING}}
+  -> {{AWARD_IMAGE_2}}
+  -> {{BUNDLE_PRICE}}
+  -> {{COLOR_IMAGE_MAP}}
+  -> {{COMPARISON_HEADLINE}}
+  -> {{COMPARISON_PARAGRAPH}}
+  -> {{CTA_BUTTON_TEXT}}
+  -> {{FAQ_ANSWER_3}}
+  -> {{FAQ_QUESTION_3}}
+  -> {{FOUNDER_BACKSTORY}}
+  -> {{FOUNDER_EPIPHANY}}
+  -> {{MULTIROW_2_IMAGE}}
+  -> {{MULTIROW_2_PARAGRAPH_1}}
+  -> {{MULTIROW_2_PARAGRAPH_2}}
+  -> {{MULTIROW_2_PARAGRAPH}}
+  -> {{MULTIROW_IMAGE_2}}
+  -> {{PRODUCT_IMAGE_4}}
+  -> {{PRODUCT_IMAGE_6}}
+  -> {{ROTATING_TESTIMONIAL_4}}
+  -> {{SECRET_HEADLINE_1}}
+  -> {{SHOP_URL}}
+  -> {{SINGLE_PRICE}}
+  -> {{SLIDESHOW_HEADING_1}}
+  -> {{SLIDESHOW_HEADING_2}}
+  -> {{TESTIMONIAL_11_AUTHOR}}
+  -> {{TESTIMONIAL_12_QUOTE}}
+  -> {{TESTIMONIAL_13_AUTHOR}}
+  -> {{TESTIMONIAL_13_LOCATION}}
+  -> {{TESTIMONIAL_15_AUTHOR}}
+  -> {{TESTIMONIAL_16_LOCATION}}
+  -> {{TESTIMONIAL_16_QUOTE}}
+  -> {{TESTIMONIAL_16_TITLE}}
+  -> {{TESTIMONIAL_18_AUTHOR}}
+  -> {{TESTIMONIAL_19_LOCATION}}
+  -> {{TESTIMONIAL_19_TITLE}}
+  -> {{TESTIMONIAL_20_QUOTE}}
+  -> {{TESTIMONIAL_21_TITLE}}
+  -> {{TESTIMONIAL_22_AUTHOR}}
+  -> {{TESTIMONIAL_23_TITLE}}
+  -> {{TESTIMONIAL_24_AUTHOR}}
+  -> {{TESTIMONIAL_24_QUOTE}}
+  -> {{TESTIMONIAL_25_LOCATION}}
+  -> {{TESTIMONIAL_25_TITLE}}
+  -> {{TESTIMONIAL_2_AUTHOR}}
+  -> {{TESTIMONIAL_2_LOCATION}}
+  -> {{TESTIMONIAL_2_TITLE}}
+  -> {{TESTIMONIAL_3_QUOTE}}
+  -> {{TESTIMONIAL_4_AUTHOR}}
+  -> {{TESTIMONIAL_4_LOCATION}}
+  -> {{TESTIMONIAL_7_TITLE}}
+  -> {{TESTIMONIAL_IMAGE_10}}
+  -> {{TESTIMONIAL_IMAGE_15}}
+  -> {{TESTIMONIAL_IMAGE_17}}
+  -> {{TESTIMONIAL_IMAGE_18}}
+  -> {{TESTIMONIAL_IMAGE_23}}
+  -> {{TESTIMONIAL_IMAGE_24}}
+  -> {{TESTIMONIAL_IMAGE_25}}
+
+Fix product.config to add values for these variables, then re-run build.sh
+Variable replacement complete
+
+Validating output...
+FATAL: Unreplaced placeholders found:
+  -> {{ACCOUNT_URL}}
+  -> {{AUDIENCE_DISPLAY}}
+  -> {{AWARDS_HEADING}}
+  -> {{AWARD_IMAGE_2}}
+  -> {{BUNDLE_PRICE}}
+  -> {{COLOR_IMAGE_MAP}}
+  -> {{COMPARISON_HEADLINE}}
+  -> {{COMPARISON_PARAGRAPH}}
+  -> {{CTA_BUTTON_TEXT}}
+  -> {{FAQ_ANSWER_3}}
+  -> {{FAQ_QUESTION_3}}
+  -> {{FOUNDER_BACKSTORY}}
+  -> {{FOUNDER_EPIPHANY}}
+  -> {{MULTIROW_2_IMAGE}}
+  -> {{MULTIROW_2_PARAGRAPH_1}}
+  -> {{MULTIROW_2_PARAGRAPH_2}}
+  -> {{MULTIROW_2_PARAGRAPH}}
+  -> {{MULTIROW_IMAGE_2}}
+  -> {{PRODUCT_IMAGE_4}}
+  -> {{PRODUCT_IMAGE_6}}
+  -> {{ROTATING_TESTIMONIAL_4}}
+  -> {{SECRET_HEADLINE_1}}
+  -> {{SHOP_URL}}
+  -> {{SINGLE_PRICE}}
+  -> {{SLIDESHOW_HEADING_1}}
+  -> {{SLIDESHOW_HEADING_2}}
+  -> {{TESTIMONIAL_11_AUTHOR}}
+  -> {{TESTIMONIAL_12_QUOTE}}
+  -> {{TESTIMONIAL_13_AUTHOR}}
+  -> {{TESTIMONIAL_13_LOCATION}}
+  -> {{TESTIMONIAL_15_AUTHOR}}
+  -> {{TESTIMONIAL_16_LOCATION}}
+  -> {{TESTIMONIAL_16_QUOTE}}
+  -> {{TESTIMONIAL_16_TITLE}}
+  -> {{TESTIMONIAL_18_AUTHOR}}
+  -> {{TESTIMONIAL_19_LOCATION}}
+  -> {{TESTIMONIAL_19_TITLE}}
+  -> {{TESTIMONIAL_20_QUOTE}}
+  -> {{TESTIMONIAL_21_TITLE}}
+  -> {{TESTIMONIAL_22_AUTHOR}}
+  -> {{TESTIMONIAL_23_TITLE}}
+  -> {{TESTIMONIAL_24_AUTHOR}}
+  -> {{TESTIMONIAL_24_QUOTE}}
+  -> {{TESTIMONIAL_2_AUTHOR}}
+  -> {{TESTIMONIAL_2_LOCATION}}
+  -> {{TESTIMONIAL_2_TITLE}}
+  -> {{TESTIMONIAL_3_QUOTE}}
+  -> {{TESTIMONIAL_4_AUTHOR}}
+  -> {{TESTIMONIAL_4_LOCATION}}
+  -> {{TESTIMONIAL_7_TITLE}}
+  -> {{TESTIMONIAL_IMAGE_10}}
+  -> {{TESTIMONIAL_IMAGE_15}}
+  -> {{TESTIMONIAL_IMAGE_17}}
+  -> {{TESTIMONIAL_IMAGE_18}}
+  -> {{TESTIMONIAL_IMAGE_23}}
+  -> {{TESTIMONIAL_IMAGE_24}}
+  -> {{TESTIMONIAL_IMAGE_25}}
+
+Fix product.config to add values for these variables, then re-run build.sh

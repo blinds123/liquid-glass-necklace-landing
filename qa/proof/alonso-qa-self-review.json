@@ -1,0 +1,145 @@
+{
+  "timestamp": "2026-03-13T02:25:37.331Z",
+  "task": "builder-qa",
+  "proofDir": "./qa/proof/",
+  "mode": "normal",
+  "owner": "builder",
+  "verdict": "reject",
+  "summary": {
+    "totalIssues": 14,
+    "criticalIssues": 12,
+    "observations": 8,
+    "artifacts": {
+      "videos": 1,
+      "screenshots": 47,
+      "recordings": 1,
+      "reports": 2,
+      "chains": 2
+    }
+  },
+  "issues": [
+    {
+      "task": "builder-qa-browser",
+      "issue": "Original verdict was FAIL"
+    },
+    {
+      "task": "builder-qa-browser",
+      "issue": "10 broken images detected"
+    },
+    {
+      "task": "builder-qa-browser",
+      "issue": "  → Missing: file:///Users/nelsonchan/Desktop/teddy-template/images/testimonials/overlayed/testimonial-17_ttbubble.webp"
+    },
+    {
+      "task": "builder-qa-browser",
+      "issue": "  → Missing: file:///Users/nelsonchan/Desktop/teddy-template/images/testimonials/overlayed/testimonial-11_ttbubble.webp"
+    },
+    {
+      "task": "builder-qa-browser",
+      "issue": "  → Missing: file:///Users/nelsonchan/Desktop/teddy-template/images/testimonials/overlayed/testimonial-12_ttbubble.webp"
+    },
+    {
+      "task": "builder-qa-browser",
+      "issue": "  → Missing: file:///Users/nelsonchan/Desktop/teddy-template/images/testimonials/overlayed/testimonial-17_ttbubble.webp"
+    },
+    {
+      "task": "builder-qa-browser",
+      "issue": "  → Missing: file:///Users/nelsonchan/Desktop/teddy-template/images/testimonials/overlayed/testimonial-18_ttbubble.webp"
+    },
+    {
+      "task": "builder-qa-browser",
+      "issue": "  → Missing: file:///Users/nelsonchan/Desktop/teddy-template/images/testimonials/overlayed/testimonial-19_ttbubble.webp"
+    },
+    {
+      "task": "builder-qa-browser",
+      "issue": "  → Missing: file:///Users/nelsonchan/Desktop/teddy-template/images/testimonials/overlayed/testimonial-20_ttbubble.webp"
+    },
+    {
+      "task": "builder-qa-browser",
+      "issue": "  → Missing: file:///Users/nelsonchan/Desktop/teddy-template/images/testimonials/overlayed/testimonial-21_ttbubble.webp"
+    },
+    {
+      "task": "builder-qa-browser",
+      "issue": "  → Missing: file:///Users/nelsonchan/Desktop/teddy-template/images/testimonials/overlayed/testimonial-22_ttbubble.webp"
+    },
+    {
+      "task": "builder-qa-browser",
+      "issue": "  → Missing: file:///Users/nelsonchan/Desktop/teddy-template/images/testimonials/overlayed/testimonial-23_ttbubble.webp"
+    },
+    {
+      "task": "builder-qa-mobile-chain-summary.json",
+      "issue": "1 sections not captured:"
+    },
+    {
+      "task": "builder-qa-mobile-chain-summary.json",
+      "issue": "  → shopify-section-sections--17453745209443__header (missing)"
+    }
+  ],
+  "observations": [
+    {
+      "task": "builder-qa-browser",
+      "note": "Pass rate: 5/6 (83%)"
+    },
+    {
+      "task": "builder-qa-browser",
+      "note": "6 screenshots captured"
+    },
+    {
+      "task": "builder-qa-terminal",
+      "note": "Duration: 0s"
+    },
+    {
+      "task": "builder-qa-terminal",
+      "note": "Verdict: pass"
+    },
+    {
+      "task": "builder-qa-terminal",
+      "note": "Log: 1 lines"
+    },
+    {
+      "task": "builder-qa-terminal",
+      "note": "No errors/warnings found in log"
+    },
+    {
+      "task": "builder-qa-chain-chain-summary.json",
+      "note": "Chain: 21/21 sections captured"
+    },
+    {
+      "task": "builder-qa-mobile-chain-summary.json",
+      "note": "Chain: 20/21 sections captured"
+    }
+  ],
+  "reviewResults": [
+    {
+      "task": "builder-qa-browser",
+      "issues": [
+        "Original verdict was FAIL",
+        "10 broken images detected",
+        "  → Missing: file:///Users/nelsonchan/Desktop/teddy-template/images/testimonials/overlayed/testimonial-17_ttbubble.webp",
+        "  → Missing: file:///Users/nelsonchan/Desktop/teddy-template/images/testimonials/overlayed/testimonial-11_ttbubble.webp",
+        "  → Missing: file:///Users/nelsonchan/Desktop/teddy-template/images/testimonials/overlayed/testimonial-12_ttbubble.webp",
+        "  → Missing: file:///Users/nelsonchan/Desktop/teddy-template/images/testimonials/overlayed/testimonial-17_ttbubble.webp",
+        "  → Missing: file:///Users/nelsonchan/Desktop/teddy-template/images/testimonials/overlayed/testimonial-18_ttbubble.webp",
+        "  → Missing: file:///Users/nelsonchan/Desktop/teddy-template/images/testimonials/overlayed/testimonial-19_ttbubble.webp",
+        "  → Missing: file:///Users/nelsonchan/Desktop/teddy-template/images/testimonials/overlayed/testimonial-20_ttbubble.webp",
+        "  → Missing: file:///Users/nelsonchan/Desktop/teddy-template/images/testimonials/overlayed/testimonial-21_ttbubble.webp",
+        "  → Missing: file:///Users/nelsonchan/Desktop/teddy-template/images/testimonials/overlayed/testimonial-22_ttbubble.webp",
+        "  → Missing: file:///Users/nelsonchan/Desktop/teddy-template/images/testimonials/overlayed/testimonial-23_ttbubble.webp"
+      ],
+      "observations": [
+        "Pass rate: 5/6 (83%)",
+        "6 screenshots captured"
+      ]
+    },
+    {
+      "task": "builder-qa-terminal",
+      "issues": [],
+      "observations": [
+        "Duration: 0s",
+        "Verdict: pass",
+        "Log: 1 lines",
+        "No errors/warnings found in log"
+      ]
+    }
+  ]
+}

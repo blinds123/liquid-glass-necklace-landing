@@ -1,0 +1,598 @@
+{
+  "contract_name": "jerry-research-contract",
+  "version": "1.0.0",
+  "phase_id": "research",
+  "phase_name": "Research & Discovery",
+  "owner": "researcher",
+  "description": "Defines 4 atomic research actions with exact inputs, outputs, schemas, gates, and retry policies. All 4 run in parallel as independent subagents.",
+  "actions": [
+    {
+      "id": "fetch-competitor",
+      "name": "Fetch competitor structure",
+      "parallel": true,
+      "depends_on": [],
+      "subagent_model": "openrouter/hunter-alpha",
+      "exact_input": {
+        "required": [
+          {
+            "name": "competition_url",
+            "type": "string",
+            "description": "Full URL of the competitor landing page to analyze",
+            "source": "launch config or user input"
+          },
+          {
+            "name": "product_name",
+            "type": "string",
+            "description": "Name of the product being built (for context in analysis)",
+            "source": "jerry-manifest.json or launch config"
+          }
+        ],
+        "optional": [
+          {
+            "name": "secondary_urls",
+            "type": "array[string]",
+            "description": "Optional additional competitor URLs for broader analysis"
+          }
+        ]
+      },
+      "exact_output": {
+        "file": "competitor-analysis.json",
+        "path": "research/competitor-analysis.json",
+        "schema": {
+          "product_name": "string",
+          "competitor_url": "string",
+          "analyzed_at": "ISO-8601 timestamp",
+          "sections": [
+            {
+              "order": "number (1-indexed)",
+              "heading": "string (exact text from page)",
+              "type": "string (hero | features | social-proof | pricing | faq | cta | guarantee | other)",
+              "content_summary": "string (max 100 words)"
+            }
+          ],
+          "ctas": [
+            {
+              "text": "string (exact CTA button/link text)",
+              "location": "string (section heading or position)",
+              "style": "string (primary | secondary | anchor)"
+            }
+          ],
+          "prices": [
+            {
+              "amount": "number",
+              "currency": "string (USD | EUR | etc)",
+              "context": "string (what is being priced)",
+              "has_discount": "boolean",
+              "original_price": "number | null"
+            }
+          ],
+          "testimonials": {
+            "count": "number",
+            "types_observed": "string[] (text | video | image | star-rating)",
+            "themes": "string[] (top 3 recurring themes)"
+          },
+          "guarantees": "string[] (exact guarantee text)",
+          "social_proof_elements": "string[] (trust badges, counts, logos)",
+          "page_structure": {
+            "total_sections": "number",
+            "estimated_length_px": "number",
+            "mobile_responsive": "boolean"
+          }
+        }
+      },
+      "behavioral_spec": {
+        "steps": [
+          "1. Open the competition_url in a headless browser (or fetch HTML if static).",
+          "2. If the page requires JS rendering, use browser tool to wait for full load (max 15s).",
+          "3. Scroll through the entire page. For each visible section, record: the heading text, section type, and a brief content summary.",
+          "4. Extract ALL CTA elements (buttons, links with action intent). Record exact text and location.",
+          "5. Extract ALL price points. Record amount, currency, context, and any discount/original price.",
+          "6. Count testimonials. Note types (text/video/image/star). Extract the top 3 recurring themes across testimonials.",
+          "7. Extract any guarantee/return policy text verbatim.",
+          "8. Note social proof elements: trust badges, customer counts, brand logos, media mentions.",
+          "9. Record page structure metrics: total sections, approximate page height, mobile responsiveness.",
+          "10. Output competitor-analysis.json to research/competitor-analysis.json with all fields populated."
+        ],
+        "examples": {
+          "good_section": {
+            "order": 1,
+            "heading": "Finally — Clear Skin Without the 10-Step Routine",
+            "type": "hero",
+            "content_summary": "Hero section with before/after image, headline addressing acne frustration, subheadline promising simplified routine, primary CTA button."
+          },
+          "bad_section": {
+            "heading": "Section 1",
+            "type": "unknown",
+            "content_summary": "Some stuff about the product"
+          }
+        }
+      },
+      "gate_criteria": {
+        "pass_conditions": [
+          "File exists at research/competitor-analysis.json",
+          "Valid JSON (parses without error)",
+          "sections array has >= 5 entries",
+          "ctas array has >= 1 entry",
+          "prices array has >= 1 entry",
+          "testimonials.count is a number >= 0",
+          "page_structure.total_sections is a number >= 3",
+          "All required top-level keys present: product_name, competitor_url, analyzed_at, sections, ctas, prices, testimonials, guarantees, social_proof_elements, page_structure"
+        ],
+        "fail_conditions": [
+          "JSON parse error",
+          "sections array empty or missing",
+          "competitor_url is empty or missing",
+          "File size < 200 bytes (too shallow)"
+        ],
+        "numeric_thresholds": {
+          "min_sections": 5,
+          "min_ctas": 1,
+          "min_prices": 1,
+          "min_file_bytes": 200
+        }
+      },
+      "retry_policy": {
+        "max_retries": 3,
+        "backoff_strategy": "exponential",
+        "backoff_seconds": [2, 4, 8],
+        "retry_on": [
+          "network timeout (URL unreachable)",
+          "page load timeout (>15s)",
+          "JSON output validation failure"
+        ],
+        "skip_on": [
+          "HTTP 404 (competitor URL not found) — report BLOCKED with status code"
+        ],
+        "on_max_retries_exceeded": "ABORT: Write research/competitor-analysis.json with error field containing last error message. Gate fails. Pipeline halts."
+      }
+    },
+    {
+      "id": "scrape-social",
+      "name": "Scrape social proof",
+      "parallel": true,
+      "depends_on": [],
+      "subagent_model": "minimax/MiniMax-M2.5",
+      "exact_input": {
+        "required": [
+          {
+            "name": "product_name",
+            "type": "string",
+            "description": "Product name to search for on social platforms",
+            "source": "launch config"
+          },
+          {
+            "name": "product_keywords",
+            "type": "array[string]",
+            "description": "3-5 search keywords/phrases related to the product",
+            "source": "launch config"
+          }
+        ],
+        "optional": [
+          {
+            "name": "competitor_brands",
+            "type": "array[string]",
+            "description": "Competitor brand names to also search for social proof"
+          },
+          {
+            "name": "niche_hashtags",
+            "type": "array[string]",
+            "description": "Relevant hashtags to search on TikTok"
+          }
+        ]
+      },
+      "exact_output": {
+        "file": "social-proof-raw.json",
+        "path": "research/social-proof-raw.json",
+        "schema": {
+          "product_name": "string",
+          "search_queries_used": "string[]",
+          "scraped_at": "ISO-8601 timestamp",
+          "total_comments_collected": "number",
+          "comments": [
+            {
+              "id": "number (sequential, 1-indexed)",
+              "text": "string (exact comment text, preserve original casing/spelling)",
+              "platform": "string (tiktok | reddit | instagram | twitter | youtube)",
+              "url": "string (source URL if available)",
+              "intent": "string (buy | question | complaint | praise | comparison)",
+              "sentiment": "string (positive | negative | neutral)",
+              "upvotes_or_likes": "number | null",
+              "author_demographic_hint": "string | null (age range, gender, location if inferable)"
+            }
+          ],
+          "summary": {
+            "buy_intent_count": "number",
+            "question_count": "number",
+            "complaint_count": "number",
+            "praise_count": "number",
+            "comparison_count": "number",
+            "top_pain_points": "string[] (top 5 exact phrases from complaints)",
+            "top_desires": "string[] (top 5 exact phrases from praise/questions)",
+            "price_mentions": "string[] (exact quotes mentioning price)"
+          }
+        }
+      },
+      "behavioral_spec": {
+        "steps": [
+          "1. For each product keyword, perform web searches on TikTok and Reddit.",
+          "2. TikTok: search for '[product keyword] review' and '[product keyword] tiktok'. Fetch results pages. Extract comments from top 10 videos.",
+          "3. Reddit: search 'site:reddit.com [product keyword]' and '[product keyword] review reddit'. Fetch top 5 threads. Extract top-level comments.",
+          "4. For each comment extracted, classify intent: buy (mentions purchasing/ordered), question (asks about product), complaint (negative experience), praise (positive experience), comparison (compares to alternatives).",
+          "5. Classify sentiment: positive, negative, neutral.",
+          "6. Record exact comment text — do NOT paraphrase, summarize, or correct grammar.",
+          "7. Collect minimum 50 comments total across all platforms. If fewer than 50 found, expand search with broader keywords.",
+          "8. Extract top 5 pain points from complaint and question intents — use exact phrases.",
+          "9. Extract top 5 desires from praise and buy intents — use exact phrases.",
+          "10. Collect all price mentions verbatim.",
+          "11. Compile summary counts by intent and sentiment.",
+          "12. Output social-proof-raw.json to research/social-proof-raw.json."
+        ],
+        "intent_classification_examples": {
+          "buy": ["Just ordered this!", "Where can I buy this?", "Just got mine in the mail", "Take my money"],
+          "question": ["Does this work for sensitive skin?", "How long before results?", "Is this worth the price?"],
+          "complaint": ["Didn't work for me", "Shipping took forever", "Way too expensive for what you get"],
+          "praise": ["Life changing product", "My skin has never looked better", "Best purchase I made this year"],
+          "comparison": ["Better than [competitor]", "I switched from X to this", "Tried both, this one wins"]
+        }
+      },
+      "gate_criteria": {
+        "pass_conditions": [
+          "File exists at research/social-proof-raw.json",
+          "Valid JSON (parses without error)",
+          "total_comments_collected >= 30 (minimum threshold)",
+          "comments array has >= 30 entries",
+          "Each comment has: text, platform, intent (from allowed set)",
+          "summary.top_pain_points has >= 3 entries",
+          "summary.top_desires has >= 3 entries",
+          "At least 2 different platforms represented"
+        ],
+        "fail_conditions": [
+          "JSON parse error",
+          "comments array empty or missing",
+          "total_comments_collected < 30",
+          "All comments from single platform (insufficient diversity)",
+          "No pain points or desires extracted"
+        ],
+        "numeric_thresholds": {
+          "min_comments": 30,
+          "target_comments": 50,
+          "min_pain_points": 3,
+          "min_desires": 3,
+          "min_platforms": 2
+        }
+      },
+      "retry_policy": {
+        "max_retries": 3,
+        "backoff_strategy": "exponential",
+        "backoff_seconds": [2, 4, 8],
+        "retry_on": [
+          "Insufficient comments (< 30)",
+          "Only one platform represented",
+          "JSON output validation failure",
+          "No pain points or desires extracted"
+        ],
+        "on_max_retries_exceeded": "ABORT: Write social-proof-raw.json with error field. Gate fails. Pipeline halts."
+      }
+    },
+    {
+      "id": "build-avatar",
+      "name": "Build buyer avatar",
+      "parallel": true,
+      "depends_on": ["scrape-social"],
+      "subagent_model": "openrouter/hunter-alpha",
+      "exact_input": {
+        "required": [
+          {
+            "name": "social_proof_path",
+            "type": "string",
+            "value": "research/social-proof-raw.json",
+            "description": "Path to social proof output from scrape-social action"
+          }
+        ],
+        "optional": [
+          {
+            "name": "competitor_analysis_path",
+            "type": "string",
+            "value": "research/competitor-analysis.json",
+            "description": "Competitor analysis for additional demographic/messaging signals"
+          }
+        ]
+      },
+      "exact_output": {
+        "file": "buyer-avatar.md",
+        "path": "research/buyer-avatar.md",
+        "schema": {
+          "format": "markdown",
+          "required_sections": [
+            {
+              "section": "Identity",
+              "template": "This person is [age range], [gender signal if available], [life stage]. They [occupation/income signal]. They spend their time [lifestyle signals from comments]."
+            },
+            {
+              "section": "Struggles (Top 3 Pain Points)",
+              "template": "They struggle with:\n1. [exact phrase from comments]\n2. [exact phrase from comments]\n3. [exact phrase from comments]",
+              "note": "Use EXACT WORDS from social proof comments. Do not rephrase."
+            },
+            {
+              "section": "Desires (Top 3 Wants)",
+              "template": "They want:\n1. [exact phrase from comments]\n2. [exact phrase from comments]\n3. [exact phrase from comments]",
+              "note": "Use EXACT WORDS from social proof comments."
+            },
+            {
+              "section": "Objections",
+              "template": "Their biggest objections are:\n1. [price concern or hesitation]\n2. [skepticism about results]\n3. [comparison to alternatives]",
+              "note": "Extract from question and complaint intents."
+            },
+            {
+              "section": "Language & Voice",
+              "template": "They describe their problem as: '[exact quote]'\nThey describe their ideal outcome as: '[exact quote]'\nThey sound like: [tone, slang, formality level]"
+            },
+            {
+              "section": "Price Sensitivity",
+              "template": "Price sensitivity: [high | medium | low]\nEvidence: [exact price-related quotes from comments]\nWilling to pay: [price range if inferable]"
+            }
+          ]
+        }
+      },
+      "behavioral_spec": {
+        "steps": [
+          "1. Read research/social-proof-raw.json completely.",
+          "2. If competitor-analysis.json exists, read it for additional context on messaging and pricing.",
+          "3. From comments with intent=buy and intent=praise: extract demographic signals (age hints, gender, lifestyle, occupation). Compile into Identity section.",
+          "4. From comments with intent=complaint and intent=question: extract the top 3 pain points using EXACT PHRASES from the comments. Do not reword.",
+          "5. From comments with intent=buy and intent=praise: extract the top 3 desires using EXACT PHRASES. Do not reword.",
+          "6. From comments with intent=question and intent=complaint: identify top 3 objections (price, skepticism, comparison).",
+          "7. Select 2-3 quotes that best capture the avatar's voice and language. Include verbatim.",
+          "8. Determine price sensitivity from summary.price_mentions and price-related comments. Classify as high/medium/low with evidence quotes.",
+          "9. Write buyer-avatar.md following the required section template exactly.",
+          "10. Output to research/buyer-avatar.md."
+        ],
+        "output_example": "# Buyer Avatar\n\n## Identity\nThis person is 25-34, female, working professional. They spend their time looking for skincare solutions on TikTok. They've tried multiple products without lasting results.\n\n## Struggles\nThey struggle with:\n1. \"nothing works for my acne\"\n2. \"tired of the 10 step routine\"\n3. \"breakouts keep coming back\"\n\n## Desires\nThey want:\n1. \"clear skin without all the effort\"\n2. \"something that actually lasts\"\n3. \"simple routine that works\"\n\n## Objections\nTheir biggest objections are:\n1. \"is it worth the price though\"\n2. \"sounds too good to be true\"\n3. \"I've tried everything already\"\n\n## Language & Voice\nThey describe their problem as: \"my skin is a mess and nothing works\"\nThey describe their ideal outcome as: \"just wake up with clear skin\"\nThey sound like: casual, frustrated, hopeful but skeptical\n\n## Price Sensitivity\nPrice sensitivity: medium\nEvidence: \"kind of pricey but if it works\", \"not cheap but cheaper than dermatologist\"\nWilling to pay: $30-60 for something that works"
+      },
+      "gate_criteria": {
+        "pass_conditions": [
+          "File exists at research/buyer-avatar.md",
+          "File size >= 500 bytes",
+          "Contains all 6 required sections: Identity, Struggles, Desires, Objections, Language & Voice, Price Sensitivity",
+          "Struggles section has >= 3 items",
+          "Desires section has >= 3 items",
+          "Price Sensitivity section classifies as high/medium/low",
+          "Language & Voice section contains >= 1 exact quote from comments"
+        ],
+        "fail_conditions": [
+          "File missing or empty",
+          "Missing any of the 6 required sections",
+          "Struggles or Desires have fewer than 3 items",
+          "Pain points are paraphrased instead of exact phrases",
+          "No exact quotes in Language & Voice section"
+        ],
+        "numeric_thresholds": {
+          "min_file_bytes": 500,
+          "min_pain_points": 3,
+          "min_desires": 3,
+          "min_quotes": 1
+        }
+      },
+      "retry_policy": {
+        "max_retries": 3,
+        "backoff_strategy": "exponential",
+        "backoff_seconds": [2, 4, 8],
+        "retry_on": [
+          "Missing required sections",
+          "Pain points are paraphrased (not exact phrases)",
+          "No demographic signals extracted",
+          "JSON/YAML formatting error in output"
+        ],
+        "on_max_retries_exceeded": "ABORT: Write buyer-avatar.md with error note. Gate fails. Pipeline halts."
+      }
+    },
+    {
+      "id": "validate-market",
+      "name": "Validate market proof",
+      "parallel": false,
+      "depends_on": ["fetch-competitor", "scrape-social", "build-avatar"],
+      "subagent_model": "openrouter/hunter-alpha",
+      "exact_input": {
+        "required": [
+          {
+            "name": "competitor_analysis_path",
+            "type": "string",
+            "value": "research/competitor-analysis.json",
+            "description": "Output from fetch-competitor action"
+          },
+          {
+            "name": "social_proof_path",
+            "type": "string",
+            "value": "research/social-proof-raw.json",
+            "description": "Output from scrape-social action"
+          },
+          {
+            "name": "buyer_avatar_path",
+            "type": "string",
+            "value": "research/buyer-avatar.md",
+            "description": "Output from build-avatar action"
+          },
+          {
+            "name": "product_name",
+            "type": "string",
+            "description": "Product being validated"
+          },
+          {
+            "name": "product_price",
+            "type": "number",
+            "description": "Intended selling price"
+          },
+          {
+            "name": "product_benefits",
+            "type": "array[string]",
+            "description": "List of product benefits claims to validate"
+          }
+        ]
+      },
+      "exact_output": {
+        "file": "market-proof-report.json",
+        "path": "research/market-proof-report.json",
+        "schema": {
+          "product_name": "string",
+          "validated_at": "ISO-8601 timestamp",
+          "market_demand_score": "number (1-10)",
+          "score_breakdown": {
+            "pain_point_alignment": {
+              "score": "number (1-10)",
+              "evidence": "string[] (specific quotes/data points)",
+              "notes": "string"
+            },
+            "demand_volume": {
+              "score": "number (1-10)",
+              "evidence": "string[] (comment counts, search signals)",
+              "notes": "string"
+            },
+            "price_viability": {
+              "score": "number (1-10)",
+              "evidence": "string[] (price quotes from social proof, competitor prices)",
+              "notes": "string"
+            },
+            "competitive_position": {
+              "score": "number (1-10)",
+              "evidence": "string[] (competitor gaps, differentiation points)",
+              "notes": "string"
+            },
+            "social_proof_strength": {
+              "score": "number (1-10)",
+              "evidence": "string[] (testimonial quality, volume signals)",
+              "notes": "string"
+            }
+          },
+          "gaps": [
+            {
+              "type": "string (pain-point | price | proof | positioning)",
+              "description": "string (specific gap identified)",
+              "severity": "string (critical | warning | info)",
+              "recommendation": "string (how to address)"
+            }
+          ],
+          "verdict": "string (PROCEED | CONDITIONAL | STOP)",
+          "verdict_reason": "string"
+        }
+      },
+      "behavioral_spec": {
+        "steps": [
+          "1. Read all 3 required input files: competitor-analysis.json, social-proof-raw.json, buyer-avatar.md.",
+          "2. PAIN POINT ALIGNMENT (score 1-10): Compare product_benefits against buyer-avatar pain points. For each pain point, check if a product benefit directly addresses it. Score based on % of pain points addressed. 10 = all addressed, 1 = none addressed.",
+          "3. DEMAND VOLUME (score 1-10): Analyze social proof volume. More comments = higher demand signal. Score: 10 = 100+ comments with strong buy intent, 7 = 50-99, 5 = 30-49, 3 = <30, 1 = no social proof found.",
+          "4. PRICE VIABILITY (score 1-10): Compare product_price against price mentions in social proof and competitor prices. If product_price is within 20% of what buyers expect to pay, score 9-10. If 20-50% higher, score 5-7. If >50% higher, score 1-3.",
+          "5. COMPETITIVE POSITION (score 1-10): Analyze competitor gaps from competitor-analysis.json. Score higher if product has unique angles or addresses competitor weaknesses. 10 = clear differentiation, 5 = similar to competition, 1 = worse than competitors.",
+          "6. SOCIAL PROOF STRENGTH (score 1-10): Evaluate quality of testimonials in social-proof-raw.json. Look for: specific results, emotional transformations, objection handling. 10 = strong varied proof, 5 = generic praise, 1 = negative sentiment dominant.",
+          "7. CALCULATE market_demand_score as weighted average: pain_point_alignment (30%) + demand_volume (20%) + price_viability (20%) + competitive_position (15%) + social_proof_strength (15%).",
+          "8. IDENTIFY GAPS: List any gaps where score < 6. Classify severity and provide recommendation.",
+          "9. DETERMINE VERDICT: PROCEED if market_demand_score >= 7. CONDITIONAL if 5-6 (proceed with gap mitigation). STOP if < 5.",
+          "10. Output market-proof-report.json to research/market-proof-report.json."
+        ],
+        "scoring_example": {
+          "scenario": "Product is a $45 acne cream. Social proof has 67 comments. Buyer avatar's #1 pain is acne. Competitor sells similar for $39.",
+          "scores": {
+            "pain_point_alignment": 9,
+            "demand_volume": 7,
+            "price_viability": 7,
+            "competitive_position": 6,
+            "social_proof_strength": 7
+          },
+          "calculated_score": 7.3,
+          "verdict": "PROCEED"
+        }
+      },
+      "gate_criteria": {
+        "pass_conditions": [
+          "File exists at research/market-proof-report.json",
+          "Valid JSON (parses without error)",
+          "market_demand_score is a number between 1 and 10",
+          "score_breakdown contains all 5 sub-scores (each 1-10)",
+          "market_demand_score >= 7 (threshold for PROCEED)",
+          "verdict is PROCEED or CONDITIONAL",
+          "All required keys present"
+        ],
+        "fail_conditions": [
+          "JSON parse error",
+          "market_demand_score < 7 (below threshold)",
+          "verdict is STOP",
+          "Missing any of the 5 score breakdowns",
+          "Input files missing or unreadable"
+        ],
+        "numeric_thresholds": {
+          "min_market_score": 7,
+          "conditional_min_score": 5,
+          "stop_below_score": 5
+        }
+      },
+      "retry_policy": {
+        "max_retries": 2,
+        "backoff_strategy": "exponential",
+        "backoff_seconds": [2, 4],
+        "retry_on": [
+          "JSON output validation failure",
+          "Missing score breakdown entries",
+          "Input file read error (may be race condition with parallel actions)"
+        ],
+        "on_max_retries_exceeded": "ABORT: Write market-proof-report.json with error field and verdict=STOP. Gate fails. Pipeline halts."
+      }
+    }
+  ],
+  "execution_model": {
+    "parallelism": "3 actions launch simultaneously (fetch-competitor, scrape-social, build-avatar start after scrape-social completes). validate-market runs last after all 3 complete.",
+    "dependency_graph": {
+      "fetch-competitor": "independent (no dependencies)",
+      "scrape-social": "independent (no dependencies)",
+      "build-avatar": "depends on scrape-social",
+      "validate-market": "depends on fetch-competitor, scrape-social, build-avatar"
+    },
+    "actual_parallel_flow": [
+      "T+0: Launch fetch-competitor + scrape-social simultaneously",
+      "T+complete(scrape-social): Launch build-avatar",
+      "T+complete(fetch-competitor AND scrape-social AND build-avatar): Launch validate-market"
+    ],
+    "estimated_duration": "5-10 minutes total (dominated by social scraping + competitor fetch running in parallel)"
+  },
+  "failure_cascade": {
+    "description": "How failures propagate through the research phase",
+    "rules": [
+      "If fetch-competitor fails: validate-market runs with competitor_analysis_path=null. Score breakdown skips competitive_position (uses average of other 4). Warning added to gaps.",
+      "If scrape-social fails: BOTH build-avatar AND validate-market cannot run. Pipeline ABORTS. This is a hard dependency.",
+      "If build-avatar fails: validate-market runs with buyer_avatar_path=null. Pain point alignment score defaults to 5 (unknown). Verdict capped at CONDITIONAL.",
+      "If validate-market fails or scores < 7: Research phase produces a CONDITIONAL/STOP verdict. Pipeline halts. User must decide: lower threshold, improve product positioning, or abort."
+    ],
+    "halt_conditions": [
+      "scrape-social fails (blocks build-avatar and validate-market)",
+      "validate-market verdict = STOP (score < 5)",
+      "3+ actions fail (insufficient data to proceed)"
+    ]
+  },
+  "output_artifacts": {
+    "description": "All files produced by the research phase",
+    "files": [
+      {
+        "id": "competitor-analysis",
+        "path": "research/competitor-analysis.json",
+        "produced_by": "fetch-competitor",
+        "consumed_by": ["validate-market", "write-features (copy phase)"]
+      },
+      {
+        "id": "social-proof-raw",
+        "path": "research/social-proof-raw.json",
+        "produced_by": "scrape-social",
+        "consumed_by": ["build-avatar", "validate-market", "write-faq (copy phase)", "select-testimonials (copy phase)"]
+      },
+      {
+        "id": "buyer-avatar",
+        "path": "research/buyer-avatar.md",
+        "produced_by": "build-avatar",
+        "consumed_by": ["validate-market", "write-hero (copy phase)", "write-features (copy phase)", "write-order-bump (copy phase)", "gen-testimonials (image phase)"]
+      },
+      {
+        "id": "market-proof-report",
+        "path": "research/market-proof-report.json",
+        "produced_by": "validate-market",
+        "consumed_by": ["pipeline gate decision", "copy phase context"]
+      }
+    ]
+  }
+}

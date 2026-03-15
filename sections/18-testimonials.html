@@ -1,0 +1,905 @@
+<section id="kt-testimonials-section" class="kt-testimonials-section">
+
+  <style>
+    /* =========================================================
+       TESTIMONIALS SECTION — Waistmafia Static Grid Pattern
+       Scoped to #kt-testimonials-section to prevent bleeding
+    ========================================================= */
+
+    #kt-testimonials-section {
+      background: #f3f3f3;
+      padding: 72px 0 80px;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* --- Section Header --- */
+    #kt-testimonials-section .kt-testi-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 48px;
+      padding: 0 20px;
+    }
+
+    #kt-testimonials-section .kt-testi-header .kt-testi-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #000;
+      color: #e5ff00;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 100px;
+      margin-bottom: 16px;
+    }
+
+    #kt-testimonials-section .kt-testi-header h2 {
+      font-size: clamp(26px, 4vw, 40px);
+      font-weight: 800;
+      color: #111111;
+      line-height: 1.15;
+      margin: 0 0 12px;
+      letter-spacing: -0.02em;
+    }
+
+    #kt-testimonials-section .kt-testi-header p {
+      font-size: 15px;
+      color: #555;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    /* --- Aggregate rating bar --- */
+    #kt-testimonials-section .kt-rating-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    #kt-testimonials-section .kt-rating-bar .kt-stars-wrap {
+      position: relative;
+      display: inline-block;
+      font-size: 22px;
+      line-height: 1;
+      letter-spacing: 2px;
+    }
+
+    #kt-testimonials-section .kt-rating-bar .kt-stars-bg {
+      color: #ddd;
+    }
+
+    #kt-testimonials-section .kt-rating-bar .kt-stars-fill {
+      position: absolute;
+      top: 0;
+      left: 0;
+      overflow: hidden;
+      width: 96%; /* 4.8 / 5 = 96% */
+      color: #ffd700;
+      white-space: nowrap;
+    }
+
+    #kt-testimonials-section .kt-rating-bar .kt-rating-text {
+      font-size: 14px;
+      color: #444;
+      font-weight: 600;
+    }
+
+    #kt-testimonials-section .kt-rating-bar .kt-rating-count {
+      font-size: 13px;
+      color: #888;
+    }
+
+    /* --- Static Grid Layout (Waistmafia Pattern) --- */
+    #kt-testimonials-section .kt-testi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      overflow-x: visible;
+    }
+
+    /* Desktop: 3 columns */
+    @media (min-width: 1024px) {
+      #kt-testimonials-section .kt-testi-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+      }
+    }
+
+    /* Mobile: 1 column */
+    @media (max-width: 768px) {
+      #kt-testimonials-section .kt-testi-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* --- Individual card --- */
+    #kt-testimonials-section .kt-card {
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.08);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    #kt-testimonials-section .kt-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.14);
+    }
+
+    /* Card image: portrait aspect ratio */
+    #kt-testimonials-section .kt-card-img {
+      width: 100%;
+      overflow: visible;
+      position: relative;
+      background: #eee;
+    }
+
+    #kt-testimonials-section .kt-card-img img {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    /* Card body */
+    #kt-testimonials-section .kt-card-body {
+      padding: 20px 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    /* Stars in card */
+    #kt-testimonials-section .kt-card-stars {
+      position: relative;
+      display: inline-block;
+      font-size: 17px;
+      line-height: 1;
+      letter-spacing: 1px;
+    }
+
+    #kt-testimonials-section .kt-card-stars .ks-bg {
+      color: #ddd;
+    }
+
+    #kt-testimonials-section .kt-card-stars .ks-fill {
+      position: absolute;
+      top: 0;
+      left: 0;
+      overflow: hidden;
+      width: 96%;
+      color: #ffd700;
+      white-space: nowrap;
+    }
+
+    /* Review title */
+    #kt-testimonials-section .kt-card-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #111;
+      line-height: 1.35;
+      margin: 0;
+    }
+
+    /* Quote text */
+    #kt-testimonials-section .kt-card-quote {
+      font-size: 14px;
+      color: #444;
+      line-height: 1.65;
+      margin: 0;
+      flex: 1;
+    }
+
+    /* Verified badge + author line */
+    #kt-testimonials-section .kt-card-footer {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid #f0f0f0;
+      margin-top: auto;
+    }
+
+    #kt-testimonials-section .kt-card-verified {
+      width: 20px;
+      height: 20px;
+      background: #e5ff00;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    #kt-testimonials-section .kt-card-verified svg {
+      width: 11px;
+      height: 11px;
+    }
+
+    #kt-testimonials-section .kt-card-author {
+      font-size: 13px;
+      color: #333;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    #kt-testimonials-section .kt-card-author span {
+      display: block;
+      font-size: 11px;
+      font-weight: 400;
+      color: #999;
+      margin-top: 1px;
+    }
+
+    /* Mobile adjustments */
+    @media screen and (max-width: 749px) {
+      #kt-testimonials-section {
+        padding: 56px 0 72px;
+      }
+
+      #kt-testimonials-section .kt-testi-header {
+        margin-bottom: 36px;
+      }
+
+      /* Card image slightly shorter on mobile */
+      #kt-testimonials-section .kt-card-img {
+        aspect-ratio: 3 / 4;
+      }
+    }
+
+    /* --- Load More Button & Hidden Cards --- */
+    #kt-testimonials-section .kt-card.kt-hidden { display: none; }
+    #kt-testimonials-section .kt-load-more-wrap { text-align: center; padding: 32px 0 16px; }
+    #kt-testimonials-section .kt-load-more-btn {
+      background: #000; color: #fff; border: none; padding: 14px 40px;
+      font-size: 15px; font-weight: 600; letter-spacing: 0.05em;
+      cursor: pointer; border-radius: 4px; text-transform: uppercase;
+    }
+    #kt-testimonials-section .kt-load-more-btn:hover { background: #222; }
+  </style>
+
+  <div class="kt-testi-inner">
+
+    <!-- Section header -->
+    <div class="kt-testi-header">
+      <div class="kt-rating-bar">
+        <div class="kt-stars-wrap">
+          <span class="kt-stars-bg">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          <span class="kt-stars-fill">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+        </div>
+        <span class="kt-rating-text">4.8 / 5</span>
+        <span class="kt-rating-count">(2,400+ reviews)</span>
+      </div>
+      <div class="kt-testi-eyebrow">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        Verified Customer Stories
+      </div>
+      <h2>Real People. Real Results.</h2>
+      <p>Thousands have already made the switch. Here's what they're saying.</p>
+    </div>
+
+    <!-- Static Grid (Waistmafia Pattern - no carousel) -->
+    <div class="kt-testi-grid">
+
+      <!-- Card 1 -->
+      <div class="kt-card">
+        <div class="kt-card-img">
+          <img src="{{TESTIMONIAL_IMAGE_1}}" alt="Customer photo" loading="eager" />
+        </div>
+        <div class="kt-card-body">
+          <div class="kt-card-stars">
+            <span class="ks-bg">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            <span class="ks-fill">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          </div>
+          <h3 class="kt-card-title">{{TESTIMONIAL_1_TITLE}}</h3>
+          <p class="kt-card-quote">{{TESTIMONIAL_1_QUOTE}}</p>
+          <div class="kt-card-footer">
+            <div class="kt-card-verified">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div class="kt-card-author">
+              {{TESTIMONIAL_1_AUTHOR}}
+              <span>{{TESTIMONIAL_1_LOCATION}}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="kt-card">
+        <div class="kt-card-img">
+          <img src="{{TESTIMONIAL_IMAGE_2}}" alt="Customer photo" loading="eager" />
+        </div>
+        <div class="kt-card-body">
+          <div class="kt-card-stars">
+            <span class="ks-bg">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            <span class="ks-fill">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          </div>
+          <h3 class="kt-card-title">{{TESTIMONIAL_2_TITLE}}</h3>
+          <p class="kt-card-quote">{{TESTIMONIAL_2_QUOTE}}</p>
+          <div class="kt-card-footer">
+            <div class="kt-card-verified">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div class="kt-card-author">
+              {{TESTIMONIAL_2_AUTHOR}}
+              <span>{{TESTIMONIAL_2_LOCATION}}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="kt-card">
+        <div class="kt-card-img">
+          <img src="{{TESTIMONIAL_IMAGE_3}}" alt="Customer photo" loading="lazy" />
+        </div>
+        <div class="kt-card-body">
+          <div class="kt-card-stars">
+            <span class="ks-bg">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            <span class="ks-fill">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          </div>
+          <h3 class="kt-card-title">{{TESTIMONIAL_3_TITLE}}</h3>
+          <p class="kt-card-quote">{{TESTIMONIAL_3_QUOTE}}</p>
+          <div class="kt-card-footer">
+            <div class="kt-card-verified">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div class="kt-card-author">
+              {{TESTIMONIAL_3_AUTHOR}}
+              <span>{{TESTIMONIAL_3_LOCATION}}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="kt-card">
+        <div class="kt-card-img">
+          <img src="{{TESTIMONIAL_IMAGE_4}}" alt="Customer photo" loading="lazy" />
+        </div>
+        <div class="kt-card-body">
+          <div class="kt-card-stars">
+            <span class="ks-bg">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            <span class="ks-fill">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          </div>
+          <h3 class="kt-card-title">{{TESTIMONIAL_4_TITLE}}</h3>
+          <p class="kt-card-quote">{{TESTIMONIAL_4_QUOTE}}</p>
+          <div class="kt-card-footer">
+            <div class="kt-card-verified">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div class="kt-card-author">
+              {{TESTIMONIAL_4_AUTHOR}}
+              <span>{{TESTIMONIAL_4_LOCATION}}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="kt-card">
+        <div class="kt-card-img">
+          <img src="{{TESTIMONIAL_IMAGE_5}}" alt="Customer photo" loading="lazy" />
+        </div>
+        <div class="kt-card-body">
+          <div class="kt-card-stars">
+            <span class="ks-bg">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            <span class="ks-fill">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          </div>
+          <h3 class="kt-card-title">{{TESTIMONIAL_5_TITLE}}</h3>
+          <p class="kt-card-quote">{{TESTIMONIAL_5_QUOTE}}</p>
+          <div class="kt-card-footer">
+            <div class="kt-card-verified">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div class="kt-card-author">
+              {{TESTIMONIAL_5_AUTHOR}}
+              <span>{{TESTIMONIAL_5_LOCATION}}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 6 -->
+      <div class="kt-card">
+        <div class="kt-card-img">
+          <img src="{{TESTIMONIAL_IMAGE_6}}" alt="Customer photo" loading="lazy" />
+        </div>
+        <div class="kt-card-body">
+          <div class="kt-card-stars">
+            <span class="ks-bg">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            <span class="ks-fill">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          </div>
+          <h3 class="kt-card-title">{{TESTIMONIAL_6_TITLE}}</h3>
+          <p class="kt-card-quote">{{TESTIMONIAL_6_QUOTE}}</p>
+          <div class="kt-card-footer">
+            <div class="kt-card-verified">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div class="kt-card-author">
+              {{TESTIMONIAL_6_AUTHOR}}
+              <span>{{TESTIMONIAL_6_LOCATION}}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 7 -->
+      <div class="kt-card">
+        <div class="kt-card-img">
+          <img src="{{TESTIMONIAL_IMAGE_7}}" alt="Customer photo" loading="lazy" />
+        </div>
+        <div class="kt-card-body">
+          <div class="kt-card-stars">
+            <span class="ks-bg">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            <span class="ks-fill">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          </div>
+          <h3 class="kt-card-title">{{TESTIMONIAL_7_TITLE}}</h3>
+          <p class="kt-card-quote">{{TESTIMONIAL_7_QUOTE}}</p>
+          <div class="kt-card-footer">
+            <div class="kt-card-verified">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div class="kt-card-author">
+              {{TESTIMONIAL_7_AUTHOR}}
+              <span>{{TESTIMONIAL_7_LOCATION}}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 8 -->
+      <div class="kt-card">
+        <div class="kt-card-img">
+          <img src="{{TESTIMONIAL_IMAGE_8}}" alt="Customer photo" loading="lazy" />
+        </div>
+        <div class="kt-card-body">
+          <div class="kt-card-stars">
+            <span class="ks-bg">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            <span class="ks-fill">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          </div>
+          <h3 class="kt-card-title">{{TESTIMONIAL_8_TITLE}}</h3>
+          <p class="kt-card-quote">{{TESTIMONIAL_8_QUOTE}}</p>
+          <div class="kt-card-footer">
+            <div class="kt-card-verified">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div class="kt-card-author">
+              {{TESTIMONIAL_8_AUTHOR}}
+              <span>{{TESTIMONIAL_8_LOCATION}}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 9 -->
+      <div class="kt-card">
+        <div class="kt-card-img">
+          <img src="{{TESTIMONIAL_IMAGE_9}}" alt="Customer photo" loading="lazy" />
+        </div>
+        <div class="kt-card-body">
+          <div class="kt-card-stars">
+            <span class="ks-bg">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            <span class="ks-fill">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          </div>
+          <h3 class="kt-card-title">{{TESTIMONIAL_9_TITLE}}</h3>
+          <p class="kt-card-quote">{{TESTIMONIAL_9_QUOTE}}</p>
+          <div class="kt-card-footer">
+            <div class="kt-card-verified">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div class="kt-card-author">
+              {{TESTIMONIAL_9_AUTHOR}}
+              <span>{{TESTIMONIAL_9_LOCATION}}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 10 -->
+      <div class="kt-card">
+        <div class="kt-card-img">
+          <img src="{{TESTIMONIAL_IMAGE_10}}" alt="Customer photo" loading="lazy" />
+        </div>
+        <div class="kt-card-body">
+          <div class="kt-card-stars">
+            <span class="ks-bg">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            <span class="ks-fill">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          </div>
+          <h3 class="kt-card-title">{{TESTIMONIAL_10_TITLE}}</h3>
+          <p class="kt-card-quote">{{TESTIMONIAL_10_QUOTE}}</p>
+          <div class="kt-card-footer">
+            <div class="kt-card-verified">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div class="kt-card-author">
+              {{TESTIMONIAL_10_AUTHOR}}
+              <span>{{TESTIMONIAL_10_LOCATION}}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 11 (hidden initially) -->
+      <div class="kt-card kt-hidden">
+        <div class="kt-card-img">
+          <img src="{{TESTIMONIAL_IMAGE_11}}" alt="Customer photo" loading="lazy" />
+        </div>
+        <div class="kt-card-body">
+          <div class="kt-card-stars">
+            <span class="ks-bg">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            <span class="ks-fill">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          </div>
+          <h3 class="kt-card-title">{{TESTIMONIAL_11_TITLE}}</h3>
+          <p class="kt-card-quote">{{TESTIMONIAL_11_QUOTE}}</p>
+          <div class="kt-card-footer">
+            <div class="kt-card-verified">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div class="kt-card-author">
+              {{TESTIMONIAL_11_AUTHOR}}
+              <span>{{TESTIMONIAL_11_LOCATION}}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 12 (hidden initially) -->
+      <div class="kt-card kt-hidden">
+        <div class="kt-card-img">
+          <img src="{{TESTIMONIAL_IMAGE_12}}" alt="Customer photo" loading="lazy" />
+        </div>
+        <div class="kt-card-body">
+          <div class="kt-card-stars">
+            <span class="ks-bg">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            <span class="ks-fill">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          </div>
+          <h3 class="kt-card-title">{{TESTIMONIAL_12_TITLE}}</h3>
+          <p class="kt-card-quote">{{TESTIMONIAL_12_QUOTE}}</p>
+          <div class="kt-card-footer">
+            <div class="kt-card-verified">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div class="kt-card-author">
+              {{TESTIMONIAL_12_AUTHOR}}
+              <span>{{TESTIMONIAL_12_LOCATION}}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 13 (hidden initially) -->
+      <div class="kt-card kt-hidden">
+        <div class="kt-card-img">
+          <img src="{{TESTIMONIAL_IMAGE_13}}" alt="Customer photo" loading="lazy" />
+        </div>
+        <div class="kt-card-body">
+          <div class="kt-card-stars">
+            <span class="ks-bg">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            <span class="ks-fill">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          </div>
+          <h3 class="kt-card-title">{{TESTIMONIAL_13_TITLE}}</h3>
+          <p class="kt-card-quote">{{TESTIMONIAL_13_QUOTE}}</p>
+          <div class="kt-card-footer">
+            <div class="kt-card-verified">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div class="kt-card-author">
+              {{TESTIMONIAL_13_AUTHOR}}
+              <span>{{TESTIMONIAL_13_LOCATION}}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 14 (hidden initially) -->
+      <div class="kt-card kt-hidden">
+        <div class="kt-card-img">
+          <img src="{{TESTIMONIAL_IMAGE_14}}" alt="Customer photo" loading="lazy" />
+        </div>
+        <div class="kt-card-body">
+          <div class="kt-card-stars">
+            <span class="ks-bg">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            <span class="ks-fill">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          </div>
+          <h3 class="kt-card-title">{{TESTIMONIAL_14_TITLE}}</h3>
+          <p class="kt-card-quote">{{TESTIMONIAL_14_QUOTE}}</p>
+          <div class="kt-card-footer">
+            <div class="kt-card-verified">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div class="kt-card-author">
+              {{TESTIMONIAL_14_AUTHOR}}
+              <span>{{TESTIMONIAL_14_LOCATION}}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 15 (hidden initially) -->
+      <div class="kt-card kt-hidden">
+        <div class="kt-card-img">
+          <img src="{{TESTIMONIAL_IMAGE_15}}" alt="Customer photo" loading="lazy" />
+        </div>
+        <div class="kt-card-body">
+          <div class="kt-card-stars">
+            <span class="ks-bg">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            <span class="ks-fill">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          </div>
+          <h3 class="kt-card-title">{{TESTIMONIAL_15_TITLE}}</h3>
+          <p class="kt-card-quote">{{TESTIMONIAL_15_QUOTE}}</p>
+          <div class="kt-card-footer">
+            <div class="kt-card-verified">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div class="kt-card-author">
+              {{TESTIMONIAL_15_AUTHOR}}
+              <span>{{TESTIMONIAL_15_LOCATION}}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 16 (hidden initially) -->
+      <div class="kt-card kt-hidden">
+        <div class="kt-card-img">
+          <img src="{{TESTIMONIAL_IMAGE_16}}" alt="Customer photo" loading="lazy" />
+        </div>
+        <div class="kt-card-body">
+          <div class="kt-card-stars">
+            <span class="ks-bg">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            <span class="ks-fill">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          </div>
+          <h3 class="kt-card-title">{{TESTIMONIAL_16_TITLE}}</h3>
+          <p class="kt-card-quote">{{TESTIMONIAL_16_QUOTE}}</p>
+          <div class="kt-card-footer">
+            <div class="kt-card-verified">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div class="kt-card-author">
+              {{TESTIMONIAL_16_AUTHOR}}
+              <span>{{TESTIMONIAL_16_LOCATION}}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 17 (hidden initially) -->
+      <div class="kt-card kt-hidden">
+        <div class="kt-card-img">
+          <img src="{{TESTIMONIAL_IMAGE_17}}" alt="Customer photo" loading="lazy" />
+        </div>
+        <div class="kt-card-body">
+          <div class="kt-card-stars">
+            <span class="ks-bg">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            <span class="ks-fill">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          </div>
+          <h3 class="kt-card-title">{{TESTIMONIAL_17_TITLE}}</h3>
+          <p class="kt-card-quote">{{TESTIMONIAL_17_QUOTE}}</p>
+          <div class="kt-card-footer">
+            <div class="kt-card-verified">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div class="kt-card-author">
+              {{TESTIMONIAL_17_AUTHOR}}
+              <span>{{TESTIMONIAL_17_LOCATION}}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 18 (hidden initially) -->
+      <div class="kt-card kt-hidden">
+        <div class="kt-card-img">
+          <img src="{{TESTIMONIAL_IMAGE_18}}" alt="Customer photo" loading="lazy" />
+        </div>
+        <div class="kt-card-body">
+          <div class="kt-card-stars">
+            <span class="ks-bg">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            <span class="ks-fill">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          </div>
+          <h3 class="kt-card-title">{{TESTIMONIAL_18_TITLE}}</h3>
+          <p class="kt-card-quote">{{TESTIMONIAL_18_QUOTE}}</p>
+          <div class="kt-card-footer">
+            <div class="kt-card-verified">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div class="kt-card-author">
+              {{TESTIMONIAL_18_AUTHOR}}
+              <span>{{TESTIMONIAL_18_LOCATION}}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 19 (hidden initially) -->
+      <div class="kt-card kt-hidden">
+        <div class="kt-card-img">
+          <img src="{{TESTIMONIAL_IMAGE_19}}" alt="Customer photo" loading="lazy" />
+        </div>
+        <div class="kt-card-body">
+          <div class="kt-card-stars">
+            <span class="ks-bg">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            <span class="ks-fill">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          </div>
+          <h3 class="kt-card-title">{{TESTIMONIAL_19_TITLE}}</h3>
+          <p class="kt-card-quote">{{TESTIMONIAL_19_QUOTE}}</p>
+          <div class="kt-card-footer">
+            <div class="kt-card-verified">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div class="kt-card-author">
+              {{TESTIMONIAL_19_AUTHOR}}
+              <span>{{TESTIMONIAL_19_LOCATION}}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 20 (hidden initially) -->
+      <div class="kt-card kt-hidden">
+        <div class="kt-card-img">
+          <img src="{{TESTIMONIAL_IMAGE_20}}" alt="Customer photo" loading="lazy" />
+        </div>
+        <div class="kt-card-body">
+          <div class="kt-card-stars">
+            <span class="ks-bg">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            <span class="ks-fill">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          </div>
+          <h3 class="kt-card-title">{{TESTIMONIAL_20_TITLE}}</h3>
+          <p class="kt-card-quote">{{TESTIMONIAL_20_QUOTE}}</p>
+          <div class="kt-card-footer">
+            <div class="kt-card-verified">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div class="kt-card-author">
+              {{TESTIMONIAL_20_AUTHOR}}
+              <span>{{TESTIMONIAL_20_LOCATION}}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 21 (hidden initially) -->
+      <div class="kt-card kt-hidden">
+        <div class="kt-card-img">
+          <img src="{{TESTIMONIAL_IMAGE_21}}" alt="Customer photo" loading="lazy" />
+        </div>
+        <div class="kt-card-body">
+          <div class="kt-card-stars">
+            <span class="ks-bg">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            <span class="ks-fill">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          </div>
+          <h3 class="kt-card-title">{{TESTIMONIAL_21_TITLE}}</h3>
+          <p class="kt-card-quote">{{TESTIMONIAL_21_QUOTE}}</p>
+          <div class="kt-card-footer">
+            <div class="kt-card-verified">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div class="kt-card-author">
+              {{TESTIMONIAL_21_AUTHOR}}
+              <span>{{TESTIMONIAL_21_LOCATION}}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 22 (hidden initially) -->
+      <div class="kt-card kt-hidden">
+        <div class="kt-card-img">
+          <img src="{{TESTIMONIAL_IMAGE_22}}" alt="Customer photo" loading="lazy" />
+        </div>
+        <div class="kt-card-body">
+          <div class="kt-card-stars">
+            <span class="ks-bg">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            <span class="ks-fill">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          </div>
+          <h3 class="kt-card-title">{{TESTIMONIAL_22_TITLE}}</h3>
+          <p class="kt-card-quote">{{TESTIMONIAL_22_QUOTE}}</p>
+          <div class="kt-card-footer">
+            <div class="kt-card-verified">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div class="kt-card-author">
+              {{TESTIMONIAL_22_AUTHOR}}
+              <span>{{TESTIMONIAL_22_LOCATION}}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 23 (hidden initially) -->
+      <div class="kt-card kt-hidden">
+        <div class="kt-card-img">
+          <img src="{{TESTIMONIAL_IMAGE_23}}" alt="Customer photo" loading="lazy" />
+        </div>
+        <div class="kt-card-body">
+          <div class="kt-card-stars">
+            <span class="ks-bg">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            <span class="ks-fill">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          </div>
+          <h3 class="kt-card-title">{{TESTIMONIAL_23_TITLE}}</h3>
+          <p class="kt-card-quote">{{TESTIMONIAL_23_QUOTE}}</p>
+          <div class="kt-card-footer">
+            <div class="kt-card-verified">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div class="kt-card-author">
+              {{TESTIMONIAL_23_AUTHOR}}
+              <span>{{TESTIMONIAL_23_LOCATION}}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 24 (hidden initially) -->
+      <div class="kt-card kt-hidden">
+        <div class="kt-card-img">
+          <img src="{{TESTIMONIAL_IMAGE_24}}" alt="Customer photo" loading="lazy" />
+        </div>
+        <div class="kt-card-body">
+          <div class="kt-card-stars">
+            <span class="ks-bg">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            <span class="ks-fill">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          </div>
+          <h3 class="kt-card-title">{{TESTIMONIAL_24_TITLE}}</h3>
+          <p class="kt-card-quote">{{TESTIMONIAL_24_QUOTE}}</p>
+          <div class="kt-card-footer">
+            <div class="kt-card-verified">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div class="kt-card-author">
+              {{TESTIMONIAL_24_AUTHOR}}
+              <span>{{TESTIMONIAL_24_LOCATION}}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 25 (hidden initially) -->
+      <div class="kt-card kt-hidden">
+        <div class="kt-card-img">
+          <img src="{{TESTIMONIAL_IMAGE_25}}" alt="Customer photo" loading="lazy" />
+        </div>
+        <div class="kt-card-body">
+          <div class="kt-card-stars">
+            <span class="ks-bg">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            <span class="ks-fill">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          </div>
+          <h3 class="kt-card-title">{{TESTIMONIAL_25_TITLE}}</h3>
+          <p class="kt-card-quote">{{TESTIMONIAL_25_QUOTE}}</p>
+          <div class="kt-card-footer">
+            <div class="kt-card-verified">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div class="kt-card-author">
+              {{TESTIMONIAL_25_AUTHOR}}
+              <span>{{TESTIMONIAL_25_LOCATION}}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Load More Button -->
+      <div class="kt-load-more-wrap" id="kt-load-more-wrap">
+        <button class="kt-load-more-btn" id="kt-load-more-btn" onclick="document.querySelectorAll('#kt-testimonials-section .kt-hidden').forEach(function(el){el.classList.remove('kt-hidden')}); document.getElementById('kt-load-more-wrap').style.display='none';">Load More Reviews</button>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>

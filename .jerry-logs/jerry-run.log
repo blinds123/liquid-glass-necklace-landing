@@ -1,0 +1,283 @@
+[13:12:59] [INFO] Product: TestProduct
+[13:12:59] [INFO] Competition: https://example.com
+[13:12:59] [INFO] Keywords: keywords
+[13:12:59] [INFO] Starting from level: level-3
+[13:12:59] [INFO] Mode: DRY-RUN
+[13:12:59] [LEVEL] DRY-RUN MODE — No subagents will be spawned
+[13:12:59] [INFO] [level-0] Zero-Dependency Actions (max_parallel: 4, est: 120s)
+[13:12:59] [RUN]   Would spawn: fetch-competitor
+[13:12:59] [INFO]     owner=lando model=minimax → competitor-analysis.json
+[13:12:59] [RUN]   Would spawn: scrape-social
+[13:12:59] [INFO]     owner=lando model=minimax → social-proof-raw.json
+[13:12:59] [RUN]   Would spawn: gen-product
+[13:13:00] [INFO]     owner=russell model=minimax → images/product-*.webp
+[13:13:00] [RUN]   Would spawn: gen-context
+[13:13:00] [INFO]     owner=russell model=minimax → images/feature-*.webp
+[13:13:00] [INFO] [level-1] Depends on Level 0 Only (max_parallel: 1, est: 90s)
+[13:13:00] [RUN]   Would spawn: build-avatar
+[13:13:00] [INFO]     owner=lando model=minimax → buyer-avatar.md
+[13:13:00] [INFO] [level-2] Depends on Level 1 Outputs (max_parallel: 6, est: 120s)
+[13:17:44] [INFO] Product: test-product
+[13:17:44] [INFO] Competition: https://test.com
+[13:17:44] [INFO] Keywords: test keyword
+[13:17:44] [INFO] Mode: DRY-RUN
+[13:17:44] [LEVEL] DRY-RUN MODE — No subagents will be spawned
+[13:17:45] [INFO] [level-0] Zero-Dependency Actions (max_parallel: 4, est: 120s)
+[13:17:45] [RUN]   Would spawn: fetch-competitor
+[13:17:45] [INFO]     owner=lando model=minimax → competitor-analysis.json
+[13:17:45] [RUN]   Would spawn: scrape-social
+[13:17:45] [INFO]     owner=lando model=minimax → social-proof-raw.json
+[13:17:45] [RUN]   Would spawn: gen-product
+[13:17:45] [INFO]     owner=russell model=minimax → images/product-*.webp
+[13:17:45] [RUN]   Would spawn: gen-context
+[13:17:45] [INFO]     owner=russell model=minimax → images/feature-*.webp
+[13:17:45] [INFO] [level-1] Depends on Level 0 Only (max_parallel: 1, est: 90s)
+[13:17:45] [RUN]   Would spawn: build-avatar
+[13:17:46] [INFO]     owner=lando model=minimax → buyer-avatar.md
+[13:17:46] [INFO] [level-2] Depends on Level 1 Outputs (max_parallel: 6, est: 120s)
+[13:17:46] [RUN]   Would spawn: write-hero
+[13:17:46] [INFO]     owner=piastri model=minimax → copy-hero.json
+[13:17:46] [RUN]   Would spawn: write-features
+[13:17:46] [INFO]     owner=piastri model=minimax → copy-features.json
+[13:17:46] [RUN]   Would spawn: write-faq
+[13:17:46] [INFO]     owner=piastri model=minimax → copy-faq.json
+[13:17:46] [RUN]   Would spawn: select-testimonials
+[13:17:46] [INFO]     owner=piastri model=minimax → copy-testimonials.json
+[13:17:46] [RUN]   Would spawn: write-order-bump
+[13:17:47] [INFO]     owner=piastri model=minimax → copy-order-bump.json
+[13:17:47] [RUN]   Would spawn: gen-testimonials
+[13:18:03] [INFO] Product: test-product
+[13:18:03] [INFO] Competition: https://test.com
+[13:18:03] [INFO] Keywords: test keyword
+[13:18:03] [INFO] Mode: DRY-RUN
+[13:18:03] [LEVEL] DRY-RUN MODE — No subagents will be spawned
+[13:18:03] [INFO] [level-0] Zero-Dependency Actions (max_parallel: 4, est: 120s)
+[13:18:03] [RUN]   Would spawn: fetch-competitor
+[13:18:03] [INFO]     owner=lando model=minimax → competitor-analysis.json
+[13:18:03] [RUN]   Would spawn: scrape-social
+[13:18:03] [INFO]     owner=lando model=minimax → social-proof-raw.json
+[13:18:03] [RUN]   Would spawn: gen-product
+[13:18:04] [INFO]     owner=russell model=minimax → images/product-*.webp
+[13:18:04] [RUN]   Would spawn: gen-context
+[13:18:04] [INFO]     owner=russell model=minimax → images/feature-*.webp
+[13:18:04] [INFO] [level-1] Depends on Level 0 Only (max_parallel: 1, est: 90s)
+[13:18:04] [RUN]   Would spawn: build-avatar
+[13:18:04] [INFO]     owner=lando model=minimax → buyer-avatar.md
+[13:18:04] [INFO] [level-2] Depends on Level 1 Outputs (max_parallel: 6, est: 120s)
+[13:18:04] [RUN]   Would spawn: write-hero
+[13:18:04] [INFO]     owner=piastri model=minimax → copy-hero.json
+[13:18:04] [RUN]   Would spawn: write-features
+[13:18:05] [INFO]     owner=piastri model=minimax → copy-features.json
+[13:18:05] [RUN]   Would spawn: write-faq
+[13:18:05] [INFO]     owner=piastri model=minimax → copy-faq.json
+[13:18:05] [RUN]   Would spawn: select-testimonials
+[13:18:06] [INFO]     owner=piastri model=minimax → copy-testimonials.json
+[13:18:06] [RUN]   Would spawn: write-order-bump
+[13:18:06] [INFO]     owner=piastri model=minimax → copy-order-bump.json
+[13:18:06] [RUN]   Would spawn: gen-testimonials
+[13:18:06] [INFO]     owner=russell model=minimax → images/testimonial-*.webp
+[13:18:06] [INFO] [level-3] Depends on Level 2 Outputs (max_parallel: 2, est: 60s)
+[13:18:06] [RUN]   Would spawn: validate-market
+[13:18:07] [INFO]     owner=lando model=minimax → market-proof-report.json
+[13:18:07] [RUN]   Would spawn: apply-config
+[13:18:07] [INFO]     owner=leclerc model=minimax → product.config
+[13:18:07] [INFO] [level-4] Config + Template Ready (max_parallel: 1, est: 30s)
+[13:18:07] [RUN]   Would spawn: validate-config
+[13:18:07] [INFO]     owner=leclerc model=minimax → config-validation.json
+[13:18:07] [INFO] [level-5] Render HTML (max_parallel: 1, est: 30s)
+[13:18:07] [RUN]   Would spawn: render-html
+[13:18:07] [INFO]     owner=leclerc model=minimax → index.html
+[13:18:07] [INFO] [level-6] Post-Build Validation (max_parallel: 2, est: 60s)
+[13:18:07] [RUN]   Would spawn: validate-output
+[13:18:07] [INFO]     owner=leclerc model=minimax → build-validation.json
+[13:18:07] [RUN]   Would spawn: lint
+[13:18:07] [INFO]     owner=alonso model=minimax → qa/lint-report.json
+[13:18:07] [INFO] [level-7] Static QA (needs rendered HTML) (max_parallel: 1, est: 45s)
+[13:18:07] [RUN]   Would spawn: static-qa
+[13:18:08] [INFO]     owner=alonso model=minimax → qa/static-qa-report.json
+[13:18:08] [INFO] [level-8] Deploy (max_parallel: 1, est: 90s)
+[13:18:08] [RUN]   Would spawn: netlify-deploy
+[13:18:08] [INFO]     owner=hamilton model=minimax → deployed_url
+[13:18:08] [INFO] [level-9] Live Verification (max_parallel: 2, est: 120s)
+[13:18:08] [RUN]   Would spawn: live-audit
+[13:18:08] [INFO]     owner=alonso model=minimax → qa/live-audit-report.json
+[13:18:08] [RUN]   Would spawn: video-verify
+[13:18:08] [INFO]     owner=alonso model=minimax → qa/video-verify-report.json
+[13:18:08] [RUN]   Would spawn: dns-verify
+[13:18:08] [INFO]     owner=hamilton model=minimax → qa/dns-verify.json
+[13:18:08] [INFO] Dry-run complete. Run without --dry-run to execute.
+[14:43:04] [INFO] Product: test-product
+[14:43:04] [INFO] Mode: CHECK-ONLY
+[14:43:04] [LEVEL] CHECK-ONLY MODE
+[14:43:04] [INFO] [level-0] Zero-Dependency Actions
+[14:43:04] [WARN]   fetch-competitor — 
+[14:43:05] [OK]   scrape-social — Output validated
+[14:43:05] [WARN]   gen-product — 
+[14:43:05] [WARN]   gen-context — 
+[14:43:05] [INFO] [level-1] Depends on Level 0 Only
+[14:43:05] [WARN]   build-avatar — 
+[14:43:05] [INFO] [level-2] Depends on Level 1 Outputs
+[14:43:05] [OK]   write-hero — Output validated
+[14:43:05] [OK]   write-features — Output validated
+[14:43:05] [OK]   write-faq — Output validated
+[14:43:05] [OK]   select-testimonials — Output validated
+[14:43:05] [OK]   write-order-bump — Output validated
+[14:43:05] [OK]   gen-testimonials — 25 files found
+[14:43:05] [INFO] [level-3] Depends on Level 2 Outputs
+[14:43:06] [WARN]   validate-market — 
+[14:43:06] [OK]   apply-config — Output validated
+[14:43:06] [INFO] [level-4] Config + Template Ready
+[14:43:06] [WARN]   validate-config — 
+[14:43:06] [INFO] [level-5] Render HTML
+[14:43:06] [OK]   render-html — Output validated
+[14:43:06] [INFO] [level-6] Post-Build Validation
+[14:43:06] [WARN]   validate-output — 
+[14:43:06] [WARN]   lint — 
+[14:43:06] [INFO] [level-7] Static QA (needs rendered HTML)
+[14:43:06] [OK]   static-qa — Output validated
+[14:43:06] [INFO] [level-8] Deploy
+[14:43:06] [WARN]   netlify-deploy — 
+[14:43:06] [INFO] [level-9] Live Verification
+[14:43:07] [WARN]   live-audit — 
+[14:43:07] [WARN]   video-verify — 
+[14:43:07] [WARN]   dns-verify — 
+[14:43:07] [INFO] Check-only complete. Run without --check-only to execute.
+[14:43:11] [INFO] Product: test-product
+[14:43:11] [INFO] Competition: https://example.com
+[14:43:11] [INFO] Keywords: test keywords
+[14:43:11] [INFO] Mode: DRY-RUN
+[14:43:11] [LEVEL] DRY-RUN MODE — No subagents will be spawned
+[14:43:11] [INFO] [level-0] Zero-Dependency Actions (max_parallel: 4, est: 120s)
+[14:43:11] [RUN]   Would spawn: fetch-competitor
+[14:43:11] [INFO]     owner=researcher model=minimax → competitor-analysis.json
+[14:43:11] [RUN]   Would spawn: scrape-social
+[14:43:11] [INFO]     owner=researcher model=minimax → social-proof-raw.json
+[14:43:11] [RUN]   Would spawn: gen-product
+[14:43:11] [INFO]     owner=image-gen model=minimax → images/product-*.webp
+[14:43:11] [RUN]   Would spawn: gen-context
+[14:43:12] [INFO]     owner=image-gen model=minimax → images/feature-*.webp
+[14:43:12] [INFO] [level-1] Depends on Level 0 Only (max_parallel: 1, est: 90s)
+[14:43:12] [RUN]   Would spawn: build-avatar
+[14:43:12] [INFO]     owner=researcher model=minimax → buyer-avatar.md
+[14:43:12] [INFO] [level-2] Depends on Level 1 Outputs (max_parallel: 6, est: 120s)
+[14:43:12] [RUN]   Would spawn: write-hero
+[14:43:12] [INFO]     owner=deployer model=minimax → copy-hero.json
+[14:43:12] [RUN]   Would spawn: write-features
+[14:43:12] [INFO]     owner=deployer model=minimax → copy-features.json
+[14:43:12] [RUN]   Would spawn: write-faq
+[14:43:12] [INFO]     owner=deployer model=minimax → copy-faq.json
+[14:43:12] [RUN]   Would spawn: select-testimonials
+[14:43:12] [INFO]     owner=deployer model=minimax → copy-testimonials.json
+[14:43:12] [RUN]   Would spawn: write-order-bump
+[14:43:12] [INFO]     owner=deployer model=minimax → copy-order-bump.json
+[14:43:13] [RUN]   Would spawn: gen-testimonials
+[14:43:13] [INFO]     owner=image-gen model=minimax → images/testimonial-*.webp
+[14:43:13] [INFO] [level-3] Depends on Level 2 Outputs (max_parallel: 2, est: 60s)
+[14:43:13] [RUN]   Would spawn: validate-market
+[14:43:13] [INFO]     owner=researcher model=minimax → market-proof-report.json
+[14:43:13] [RUN]   Would spawn: apply-config
+[14:43:13] [INFO]     owner=copywriter model=minimax → product.config
+[14:43:13] [INFO] [level-4] Config + Template Ready (max_parallel: 1, est: 30s)
+[14:43:13] [RUN]   Would spawn: validate-config
+[14:43:13] [INFO]     owner=copywriter model=minimax → config-validation.json
+[14:43:13] [INFO] [level-5] Render HTML (max_parallel: 1, est: 30s)
+[14:43:13] [RUN]   Would spawn: render-html
+[14:43:13] [INFO]     owner=copywriter model=minimax → index.html
+[14:43:13] [INFO] [level-6] Post-Build Validation (max_parallel: 2, est: 60s)
+[14:43:13] [RUN]   Would spawn: validate-output
+[14:43:13] [INFO]     owner=copywriter model=minimax → build-validation.json
+[14:43:14] [RUN]   Would spawn: lint
+[14:43:14] [INFO]     owner=builder model=minimax → qa/lint-report.json
+[14:43:14] [INFO] [level-7] Static QA (needs rendered HTML) (max_parallel: 1, est: 45s)
+[14:43:14] [RUN]   Would spawn: static-qa
+[14:43:14] [INFO]     owner=builder model=minimax → qa/static-qa-report.json
+[14:43:14] [INFO] [level-8] Deploy (max_parallel: 1, est: 90s)
+[14:43:14] [RUN]   Would spawn: netlify-deploy
+[14:43:14] [INFO]     owner=qa-agent model=minimax → deployed_url
+[14:43:14] [INFO] [level-9] Live Verification (max_parallel: 2, est: 120s)
+[14:43:14] [RUN]   Would spawn: live-audit
+[14:43:14] [INFO]     owner=builder model=minimax → qa/live-audit-report.json
+[14:43:14] [RUN]   Would spawn: video-verify
+[14:43:14] [INFO]     owner=builder model=minimax → qa/video-verify-report.json
+[14:43:14] [RUN]   Would spawn: dns-verify
+[14:43:14] [INFO]     owner=qa-agent model=minimax → qa/dns-verify.json
+[14:43:14] [INFO] Dry-run complete. Run without --dry-run to execute.
+[14:43:35] [INFO] Product: test-product
+[14:43:35] [INFO] Mode: RESUME
+[14:43:35] [INFO] Initialized .tasks.json
+[14:43:35] [LEVEL] LEVEL: level-0 — Zero-Dependency Actions
+[14:43:36] [INFO] [level-0] Launching 4 parallel subagents: fetch-competitor scrape-social gen-product gen-context
+[14:43:36] [RUN] Spawning [fetch-competitor] (owner: researcher) → minimax
+[14:43:36] [RUN] Spawning [scrape-social] (owner: researcher) → minimax
+[14:43:36] [RUN] Spawning [gen-product] (owner: image-gen) → minimax
+[14:43:36] [RUN] Spawning [gen-context] (owner: image-gen) → minimax
+[14:43:36] [INFO] [level-0] Waiting for 4 subagents to complete...
+[14:49:55] [INFO] Product: test-product
+[14:49:55] [INFO] Mode: RESUME
+[14:49:55] [INFO] Resuming from existing .tasks.json
+[14:49:56] [LEVEL] LEVEL: level-0 — Zero-Dependency Actions
+[14:49:56] [INFO] [level-0] Launching 4 parallel subagents: fetch-competitor scrape-social gen-product gen-context
+[14:49:56] [RUN] Spawning [fetch-competitor] (owner: researcher) → minimax
+[14:49:57] [RUN] Spawning [scrape-social] (owner: researcher) → minimax
+[14:49:57] [RUN] Spawning [gen-product] (owner: image-gen) → minimax
+[14:49:57] [RUN] Spawning [gen-context] (owner: image-gen) → minimax
+[14:50:18] [INFO] Product: test-product
+[14:50:18] [INFO] Mode: RESUME
+[14:50:18] [INFO] Resuming from existing .tasks.json
+[14:50:18] [LEVEL] LEVEL: level-0 — Zero-Dependency Actions
+[14:50:19] [INFO] [level-0] Launching 4 parallel subagents: fetch-competitor scrape-social gen-product gen-context
+[14:50:19] [RUN] Spawning [fetch-competitor] (owner: researcher) → minimax
+[14:50:19] [RUN] Spawning [scrape-social] (owner: researcher) → minimax
+[14:50:19] [RUN] Spawning [gen-product] (owner: image-gen) → minimax
+[14:50:19] [RUN] Spawning [gen-context] (owner: image-gen) → minimax
+[14:50:19] [INFO] [level-0] Waiting for 4 subagents to complete...
+[14:53:15] [INFO] Product: test-product
+[14:53:15] [INFO] Mode: RESUME
+[14:53:15] [INFO] Resuming from existing .tasks.json
+[14:53:16] [LEVEL] LEVEL: level-0 — Zero-Dependency Actions
+[14:53:16] [INFO] [level-0] Launching 4 parallel subagents: fetch-competitor scrape-social gen-product gen-context
+[14:53:16] [RUN] Spawning [fetch-competitor] (owner: researcher) → minimax
+[14:53:16] [RUN] Spawning [scrape-social] (owner: researcher) → minimax
+[14:53:17] [RUN] Spawning [gen-product] (owner: image-gen) → minimax
+[14:53:17] [RUN] Spawning [gen-context] (owner: image-gen) → minimax
+[14:53:17] [INFO] [level-0] Waiting for 4 subagents to complete...
+[14:53:48] [INFO] Level in progress: 4 subagents still running (30s elapsed)
+[14:54:08] [INFO] Product: test-product
+[14:54:08] [INFO] Mode: CHECK-ONLY
+[14:54:08] [LEVEL] CHECK-ONLY MODE
+[14:54:08] [INFO] [level-0] Zero-Dependency Actions
+[14:54:08] [OK]   fetch-competitor — Output validated
+[14:54:09] [OK]   scrape-social — Output validated
+[14:54:09] [WARN]   gen-product — 
+[14:54:09] [WARN]   gen-context — 
+[14:54:09] [INFO] [level-1] Depends on Level 0 Only
+[14:54:09] [WARN]   build-avatar — 
+[14:54:09] [INFO] [level-2] Depends on Level 1 Outputs
+[14:54:09] [OK]   write-hero — Output validated
+[14:54:10] [OK]   write-features — Output validated
+[14:54:10] [OK]   write-faq — Output validated
+[14:54:10] [OK]   select-testimonials — Output validated
+[14:54:10] [OK]   write-order-bump — Output validated
+[14:54:10] [OK]   gen-testimonials — 25 files found
+[14:54:10] [INFO] [level-3] Depends on Level 2 Outputs
+[14:54:10] [WARN]   validate-market — 
+[14:54:11] [OK]   apply-config — Output validated
+[14:54:11] [INFO] [level-4] Config + Template Ready
+[14:54:11] [WARN]   validate-config — 
+[14:54:11] [INFO] [level-5] Render HTML
+[14:54:11] [OK]   render-html — Output validated
+[14:54:11] [INFO] [level-6] Post-Build Validation
+[14:54:11] [WARN]   validate-output — 
+[14:54:12] [WARN]   lint — 
+[14:54:12] [INFO] [level-7] Static QA (needs rendered HTML)
+[14:54:12] [OK]   static-qa — Output validated
+[14:54:12] [INFO] [level-8] Deploy
+[14:54:12] [WARN]   netlify-deploy — 
+[14:54:12] [INFO] [level-9] Live Verification
+[14:54:12] [WARN]   live-audit — 
+[14:54:12] [WARN]   video-verify — 
+[14:54:13] [WARN]   dns-verify — 
+[14:54:13] [INFO] Check-only complete. Run without --check-only to execute.
+[14:54:19] [INFO] Level in progress: 2 subagents still running (60s elapsed)
+[14:54:41] [OK] [fetch-competitor] Gate PASSED
+[14:54:41] [OK] [scrape-social] Gate PASSED

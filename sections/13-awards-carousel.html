@@ -1,0 +1,340 @@
+<!-- AWARDS CAROUSEL — Editorial, fully templated, desktop 5-up / mobile swipe -->
+<div id="awards-section-final" class="shopify-section">
+
+  <style>
+    /* ── Scoped to #awards-section-final to avoid theme collisions ── */
+
+    #awards-section-final {
+      box-sizing: border-box;
+    }
+
+    #awards-section-final *,
+    #awards-section-final *::before,
+    #awards-section-final *::after {
+      box-sizing: inherit;
+    }
+
+    /* ── Section shell ── */
+    #awards-section-final .aw-section {
+      background: #f3f3f3;
+      padding: 60px 0 56px;
+      overflow: hidden;
+      position: relative;
+      width: 100%;
+    }
+
+    /* ── Heading ── */
+    #awards-section-final .aw-heading {
+      font-family: 'Poppins', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #000;
+      text-align: center;
+      margin: 0 0 40px;
+      padding: 0;
+    }
+
+    /* ── Slider wrapper — holds the track + nav buttons ── */
+    #awards-section-final .aw-wrapper {
+      position: relative;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 52px; /* room for nav buttons */
+    }
+
+    /* ── Scrollable track ── */
+    #awards-section-final .aw-track {
+      display: flex;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      gap: 16px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    #awards-section-final .aw-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* ── Individual award card ── */
+    #awards-section-final .aw-item {
+      flex: 0 0 calc(80% - 16px); /* mobile: show 1.2 cards */
+      scroll-snap-align: start;
+      background: #fff;
+      border-radius: 14px;
+      padding: 28px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      /* No border - clean look per Nelson requirement */
+      border: none;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+      transition: box-shadow 0.25s ease, transform 0.25s ease;
+    }
+
+    #awards-section-final .aw-item:hover {
+      box-shadow: 0 6px 24px rgba(0,0,0,0.1);
+      transform: translateY(-2px);
+    }
+
+    /* ── Award image container — fixed height keeps cards uniform ── */
+    #awards-section-final .aw-img-wrap {
+      width: 100%;
+      height: 140px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    #awards-section-final .aw-img-wrap img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    /* ── Nav buttons ── */
+    #awards-section-final .aw-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #fff;
+      border: 1.5px solid #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 3;
+      transition: background 0.2s ease, transform 0.2s ease;
+      padding: 0;
+      outline: none;
+    }
+
+    #awards-section-final .aw-nav:hover {
+      background: #e5ff00;
+      border-color: #e5ff00;
+    }
+
+    #awards-section-final .aw-nav svg {
+      width: 11px;
+      height: 11px;
+      display: block;
+      fill: none;
+      stroke: #000;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    #awards-section-final .aw-nav--prev {
+      left: 0;
+    }
+
+    #awards-section-final .aw-nav--next {
+      right: 0;
+    }
+
+    #awards-section-final .aw-nav[disabled] {
+      opacity: 0.25;
+      pointer-events: none;
+    }
+
+    /* ── Dot indicators (mobile) ── */
+    #awards-section-final .aw-dots {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 20px;
+    }
+
+    #awards-section-final .aw-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #ccc;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s ease;
+      outline: none;
+    }
+
+    #awards-section-final .aw-dot.active {
+      background: #000;
+      transform: scale(1.3);
+    }
+
+    /* ── Desktop: show all 5 ── */
+    @media screen and (min-width: 900px) {
+      #awards-section-final .aw-item {
+        flex: 0 0 calc(20% - 13px); /* 5 across with 16px gaps */
+      }
+
+      #awards-section-final .aw-dots {
+        display: none; /* dots not needed on desktop */
+      }
+
+      #awards-section-final .aw-section {
+        padding: 72px 0 68px;
+      }
+    }
+
+    @media screen and (min-width: 600px) and (max-width: 899px) {
+      #awards-section-final .aw-item {
+        flex: 0 0 calc(33.333% - 11px); /* 3 visible with peek */
+      }
+    }
+  </style>
+
+  <div class="aw-section">
+    <p class="aw-heading">{{AWARDS_HEADING}}</p>
+
+    <div class="aw-wrapper">
+      <!-- Nav: prev -->
+      <button class="aw-nav aw-nav--prev" aria-label="Previous award" type="button">
+        <svg viewBox="0 0 11 11" aria-hidden="true">
+          <polyline points="7,2 4,5.5 7,9"/>
+        </svg>
+      </button>
+
+      <!-- Track -->
+      <ul class="aw-track" id="aw-track" role="list">
+
+        <li class="aw-item">
+          <div class="aw-img-wrap">
+            <img src="{{AWARD_IMAGE_1}}" alt="{{AWARD_TEXT_1}}" loading="eager">
+          </div>
+        </li>
+
+        <li class="aw-item">
+          <div class="aw-img-wrap">
+            <img src="{{AWARD_IMAGE_2}}" alt="{{AWARD_TEXT_2}}" loading="eager">
+          </div>
+        </li>
+
+        <li class="aw-item">
+          <div class="aw-img-wrap">
+            <img src="{{AWARD_IMAGE_3}}" alt="{{AWARD_TEXT_3}}" loading="eager">
+          </div>
+        </li>
+
+        <li class="aw-item">
+          <div class="aw-img-wrap">
+            <img src="{{AWARD_IMAGE_4}}" alt="{{AWARD_TEXT_4}}" loading="eager">
+          </div>
+        </li>
+
+        <li class="aw-item">
+          <div class="aw-img-wrap">
+            <img src="{{AWARD_IMAGE_5}}" alt="{{AWARD_TEXT_5}}" loading="eager">
+          </div>
+        </li>
+
+      </ul>
+
+      <!-- Nav: next -->
+      <button class="aw-nav aw-nav--next" aria-label="Next award" type="button">
+        <svg viewBox="0 0 11 11" aria-hidden="true">
+          <polyline points="4,2 7,5.5 4,9"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Dot indicators -->
+    <div class="aw-dots" id="aw-dots" aria-hidden="true">
+      <button class="aw-dot active" data-idx="0" type="button"></button>
+      <button class="aw-dot" data-idx="1" type="button"></button>
+      <button class="aw-dot" data-idx="2" type="button"></button>
+      <button class="aw-dot" data-idx="3" type="button"></button>
+      <button class="aw-dot" data-idx="4" type="button"></button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var section = document.getElementById('awards-section-final');
+      if (!section) return;
+
+      var track    = section.querySelector('#aw-track');
+      var prevBtn  = section.querySelector('.aw-nav--prev');
+      var nextBtn  = section.querySelector('.aw-nav--next');
+      var dots     = section.querySelectorAll('.aw-dot');
+      var items    = section.querySelectorAll('.aw-item');
+
+      if (!track || !prevBtn || !nextBtn) return;
+
+      /* ── Utility: get the width of one card + gap ── */
+      function slideUnit() {
+        if (!items.length) return 0;
+        var itemWidth = items[0].offsetWidth;
+        var trackStyle = window.getComputedStyle(track);
+        var gap = parseFloat(trackStyle.gap || trackStyle.columnGap) || 16;
+        return itemWidth + gap;
+      }
+
+      /* ── Scroll by one card ── */
+      function scroll(dir) {
+        track.scrollBy({ left: dir * slideUnit(), behavior: 'smooth' });
+      }
+
+      prevBtn.addEventListener('click', function () { scroll(-1); });
+      nextBtn.addEventListener('click', function () { scroll(1); });
+
+      /* ── Dot click: scroll to card index ── */
+      dots.forEach(function (dot) {
+        dot.addEventListener('click', function () {
+          var idx = parseInt(dot.getAttribute('data-idx'), 10);
+          track.scrollTo({ left: idx * slideUnit(), behavior: 'smooth' });
+        });
+      });
+
+      /* ── Sync button state + active dot on scroll ── */
+      function sync() {
+        var sl  = Math.round(track.scrollLeft);
+        var max = track.scrollWidth - track.clientWidth;
+
+        prevBtn.disabled = sl <= 2;
+        nextBtn.disabled = sl >= max - 2;
+
+        /* Determine which card is most visible */
+        var unit = slideUnit();
+        var activeIdx = unit > 0 ? Math.round(sl / unit) : 0;
+        activeIdx = Math.min(Math.max(activeIdx, 0), items.length - 1);
+
+        dots.forEach(function (d, i) {
+          d.classList.toggle('active', i === activeIdx);
+        });
+
+        /* Hide nav entirely when all cards fit in viewport */
+        var hidden = max <= 2;
+        prevBtn.style.display = hidden ? 'none' : 'flex';
+        nextBtn.style.display = hidden ? 'none' : 'flex';
+      }
+
+      track.addEventListener('scroll', sync, { passive: true });
+
+      /* ── Initial state after fonts / layout settle ── */
+      setTimeout(sync, 300);
+
+      /* ── Recheck on resize ── */
+      if (window.ResizeObserver) {
+        new ResizeObserver(sync).observe(track);
+      } else {
+        window.addEventListener('resize', sync);
+      }
+    })();
+  </script>
+
+</div>

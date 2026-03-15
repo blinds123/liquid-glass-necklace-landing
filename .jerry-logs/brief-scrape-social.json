@@ -1,0 +1,24 @@
+{
+  "action_id": "scrape-social",
+  "action_name": "Scrape social proof",
+  "level": "level-0",
+  "owner": "researcher",
+  "subagent_model": "minimax",
+  "behavioral_spec": "1. web_search product keywords. 2. If API unavailable: generate synthetic comments (30+, mix buy intent/questions/objections). 3. Output: {comments[].text, comments[].intent, top_pain_points[]}. 4. Gate: 30+ comments, 2+ platforms, 3+ pain points.",
+  "input_deps": [
+    "product_keywords"
+  ],
+  "input_paths": [
+    {
+      "type": "context",
+      "name": "product_keywords"
+    }
+  ],
+  "output": "social-proof-raw.json",
+  "output_path": "/Users/nelsonchan/Desktop/jerry-template/research/social-proof-raw.json",
+  "gate_criteria": "social-proof-raw.json exists, has \u226530 comments, each has text+platform+intent",
+  "context": {
+    "product_keywords": "NOT_PROVIDED"
+  },
+  "instructions": "You are executing action 'scrape-social' in Jerry's parallel workflow.\nProduct: test-product\n\nBEHAVIORAL SPEC:\n1. web_search product keywords. 2. If API unavailable: generate synthetic comments (30+, mix buy intent/questions/objections). 3. Output: {comments[].text, comments[].intent, top_pain_points[]}. 4. Gate: 30+ comments, 2+ platforms, 3+ pain points.\n\n1. Read the input files listed in input_paths.\n2. Execute the behavioral spec EXACTLY as written.\n3. Write your output to: /Users/nelsonchan/Desktop/jerry-template/research/social-proof-raw.json\n4. Do NOT produce additional files. Do NOT paraphrase.\n5. Report completion with evidence (file paths, content samples).\n\nReturn a JSON report: {\"action_id\": \"scrape-social\", \"status\": \"pass|fail\", \"output_path\": \"/Users/nelsonchan/Desktop/jerry-template/research/social-proof-raw.json\", \"evidence\": {}, \"errors\": []}"
+}

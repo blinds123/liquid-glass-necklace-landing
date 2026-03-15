@@ -1,0 +1,127 @@
+{
+  "product_name": "3D Flower Denim Jeans",
+  "competitor_url": "SYNTHETIC (no competitor URL provided)",
+  "analyzed_at": "2026-03-15T14:43:00+11:00",
+  "method": "synthetic_llm_analysis",
+  "sections": [
+    {
+      "order": 1,
+      "heading": "Hero Section — Product Showcase",
+      "type": "hero",
+      "content_summary": "Full-width hero with model wearing 3D floral embroidered jeans. Headline: 'Jeans That Get You Compliments.' Price displayed with original/sale strikethrough. Primary CTA button."
+    },
+    {
+      "order": 2,
+      "heading": "Social Proof Bar",
+      "type": "social-proof",
+      "content_summary": "Trust badges: '127+ 5-Star Reviews', '2,847 Sold', 'As Seen On TikTok.' Star rating aggregate display."
+    },
+    {
+      "order": 3,
+      "heading": "Product Features & Benefits",
+      "type": "features",
+      "content_summary": "Icon grid: Hand-Stitched 3D Flowers, High-Waist Comfort Fit, 98% Cotton / 2% Spandex, Machine Washable, True-to-Size Sizing."
+    },
+    {
+      "order": 4,
+      "heading": "Detailed Product Description",
+      "type": "description",
+      "content_summary": "Extended product copy covering material quality, embroidery craftsmanship, fit profile (high-waisted slim), 5-pocket construction, and versatility styling tips."
+    },
+    {
+      "order": 5,
+      "heading": "Image Gallery / Lifestyle Shots",
+      "type": "gallery",
+      "content_summary": "Multiple product angles: front, back, side, detail close-up of embroidery, lifestyle shots with styled outfits. Zoom on hover."
+    },
+    {
+      "order": 6,
+      "heading": "Size & Fit Guide",
+      "type": "features",
+      "content_summary": "Interactive size chart with waist/inseam measurements, body measurements guide, fit recommendation tool. Fabric stretch noted."
+    },
+    {
+      "order": 7,
+      "heading": "Customer Reviews & Testimonials",
+      "type": "social-proof",
+      "content_summary": "Review carousel with verified buyer photos. Themes: embroidery quality exceeded expectations, true to size, 'compliments everywhere I go.' Star distribution chart."
+    },
+    {
+      "order": 8,
+      "heading": "Before & After / Styling Section",
+      "type": "comparison",
+      "content_summary": "Side-by-side comparison showing plain jeans vs 3D flower denim. Lifestyle context: brunch, date night, casual outings. Visual impact emphasis."
+    },
+    {
+      "order": 9,
+      "heading": "Guarantee & Risk Reversal",
+      "type": "guarantee",
+      "content_summary": "30-Day Money Back Guarantee banner. 'Love them or get a full refund.' Free returns on all orders. Trust seal badges."
+    },
+    {
+      "order": 10,
+      "heading": "Bundle Offer / Upsell",
+      "type": "offer",
+      "content_summary": "Buy 2 for $59 (was $118) — save $59. Cross-sell: matching embroidered denim jacket $18.99. Order bump add-on."
+    },
+    {
+      "order": 11,
+      "heading": "FAQ Section",
+      "type": "faq",
+      "content_summary": "Accordion FAQ: Will embroidery survive washing? (Yes, reinforced stitching.) Is sizing accurate? (True to size.) International shipping? (Yes, 7-15 days.) What's the return policy? (30-day money back.)"
+    },
+    {
+      "order": 12,
+      "heading": "Shipping & Returns",
+      "type": "other",
+      "content_summary": "Free shipping on orders over $30. 30-day return policy. Standard delivery 7-15 business days. Express options available."
+    },
+    {
+      "order": 13,
+      "heading": "Sticky CTA Footer / Urgency Bar",
+      "type": "cta",
+      "content_summary": "Fixed bottom bar on mobile: 'Buy Now — Free Shipping Today Only 🌸' with countdown timer. Persistent add-to-cart button on desktop."
+    }
+  ],
+  "ctas": [
+    {"text": "Buy Now", "location": "Hero section + sticky footer", "style": "primary"},
+    {"text": "Add to Cart", "location": "Hero section + product detail", "style": "primary"},
+    {"text": "Shop the Bundle", "location": "Bundle offer section", "style": "primary"},
+    {"text": "View Size Chart", "location": "Size section", "style": "secondary"},
+    {"text": "Write a Review", "location": "Reviews section", "style": "secondary"},
+    {"text": "See Styling Ideas", "location": "Gallery section", "style": "secondary"}
+  ],
+  "prices": [
+    {"amount": 19, "currency": "USD", "context": "Single pair — 3D Flower Embroidered Denim Jeans", "has_discount": true, "original_price": 29},
+    {"amount": 59, "currency": "USD", "context": "Bundle: 2 pairs (was $118, save $59)", "has_discount": true, "original_price": 118},
+    {"amount": 10, "currency": "USD", "context": "Order bump add-on", "has_discount": false, "original_price": null}
+  ],
+  "guarantees": [
+    "30-Day Money Back Guarantee",
+    "Free returns on all orders",
+    "Love them or get a full refund"
+  ],
+  "testimonials": {
+    "count": 127,
+    "types_observed": ["text", "image", "star-rating"],
+    "themes": [
+      "embroidery quality exceeded expectations",
+      "true to size fit",
+      "compliments everywhere I go",
+      "worth every penny",
+      "better than expected quality"
+    ]
+  },
+  "social_proof_elements": [
+    "4.3/5 star rating",
+    "127 reviews",
+    "2,847 sold",
+    "TikTok viral badge",
+    "Verified buyer badges"
+  ],
+  "page_structure": {
+    "total_sections": 13,
+    "estimated_length_px": 12000,
+    "mobile_responsive": true
+  }
+}

@@ -1,0 +1,390 @@
+{
+  "name": "jerry-parallel",
+  "description": "Hormozi-native landing page workflow. Dependency-based parallel execution. No phase boundaries — only true data dependencies determine ordering.",
+  "version": "2.0.0-parallel",
+  "principles": {
+    "source": "Alex Hormozi - How to Win with AI in 2026",
+    "core_rule": "Only be sequential when information is dependent. Everything else runs in parallel.",
+    "dependency_basis": "Each action's input_deps list is the SOLE determinant of when it runs. No phase gating.",
+    "parallelism": "Maximize simultaneous subagents. Launch everything that CAN run NOW."
+  },
+  "communication_protocol": {
+    "source": "minimax-agent-comm SKILL.md + Hormozi 'train like a human' principle",
+    "parent_to_child_brief": {
+      "required": [
+        "task description (exactly what to do)",
+        "input files (where to read from)",
+        "output format (what to produce, exact path)",
+        "pass criteria (how to verify success)",
+        "error handling (retry strategy, skip/abort logic)"
+      ]
+    },
+    "child_to_parent_report": {
+      "required": [
+        "what was attempted",
+        "outcome (success/failed counts)",
+        "evidence (file paths, URLs, screenshots)",
+        "next lane status"
+      ]
+    }
+  },
+  "dependency_levels": [
+    {
+      "id": "level-0",
+      "name": "Zero-Dependency Actions",
+      "description": "Actions that need only external inputs (URL, keywords, product info). Launch ALL simultaneously.",
+      "max_parallel_subagents": 4,
+      "estimated_duration_s": 120,
+      "actions": [
+        {
+          "id": "fetch-competitor",
+          "name": "Fetch competitor structure",
+          "owner": "researcher",
+          "input_deps": ["competition_url"],
+          "output": "competitor-analysis.json",
+          "behavioral_spec": "1. web_fetch competitor URL. 2. If 403/503: generate synthetic analysis via LLM. 3. Output: {sections[], ctas[], prices[], guarantees[]}. 4. Gate: 5+ sections, 1+ CTA, 1+ price.",
+          "fallback": "If primary scraping fails (403/503/timeout), generate synthetic competitor analysis using LLM based on product category. Output same schema.",
+          "retry_policy": {"max_attempts": 3, "backoff": "exponential", "skip_on_failure": false, "use_fallback_after": 2},
+          "gate_criteria": "competitor-analysis.json exists, valid JSON, sections[] has ≥10 items",
+          "subagent_model": "minimax"
+        },
+        {
+          "id": "scrape-social",
+          "name": "Scrape social proof",
+          "owner": "researcher",
+          "input_deps": ["product_keywords"],
+          "output": "social-proof-raw.json",
+          "behavioral_spec": "1. web_search product keywords. 2. If API unavailable: generate synthetic comments (30+, mix buy intent/questions/objections). 3. Output: {comments[].text, comments[].intent, top_pain_points[]}. 4. Gate: 30+ comments, 2+ platforms, 3+ pain points.",
+          "fallback": "If Brave Search API unavailable, generate 30+ synthetic social comments with mixed intent categories using LLM. Output same schema.",
+          "retry_policy": {"max_attempts": 3, "backoff": "exponential", "skip_on_failure": false, "use_fallback_after": 2},
+          "gate_criteria": "social-proof-raw.json exists, has ≥30 comments, each has text+platform+intent",
+          "subagent_model": "minimax"
+        },
+        {
+          "id": "gen-product",
+          "name": "Generate product images",
+          "owner": "image-gen",
+          "input_deps": ["product_info", "IMAGE-MAP.md"],
+          "output": "images/product-*.webp",
+          "behavioral_spec": "Generate exactly 6 product images. Spec: photorealistic, clean background, product-focused. Use Runware FLUX. Save as WebP, min 800x800px.",
+          "gate_criteria": "6 product-*.webp files exist, each ≥800x800px",
+          "subagent_model": "minimax"
+        },
+        {
+          "id": "gen-context",
+          "name": "Generate context/lifestyle images",
+          "owner": "image-gen",
+          "input_deps": ["product_info"],
+          "output": "images/feature-*.webp",
+          "behavioral_spec": "Generate exactly 4 context/lifestyle images showing product in use. Must match target demographic from buyer avatar. Save as WebP.",
+          "gate_criteria": "4 feature-*.webp files exist, each ≥800x800px",
+          "subagent_model": "minimax"
+        }
+      ]
+    },
+    {
+      "id": "level-1",
+      "name": "Depends on Level 0 Only",
+      "description": "Actions that need ONLY level-0 outputs. Launch as soon as their specific dependency completes (stream, don't wait for all level-0).",
+      "max_parallel_subagents": 1,
+      "estimated_duration_s": 90,
+      "actions": [
+        {
+          "id": "build-avatar",
+          "name": "Build buyer avatar",
+          "owner": "researcher",
+          "input_deps": ["social-proof-raw.json"],
+          "output": "buyer-avatar.md",
+          "behavioral_spec": "From comments, extract: top 3 pain points (exact words), top 3 desires (exact words), demographic signals, price sensitivity. Write as: 'This person is... They struggle with... They want...'",
+          "gate_criteria": "buyer-avatar.md exists, has pain points section, desires section, demographic signals",
+          "subagent_model": "minimax"
+        }
+      ]
+    },
+    {
+      "id": "level-2",
+      "name": "Depends on Level 1 Outputs",
+      "description": "Copy generation + testimonial portraits. These need buyer-avatar.md or social-proof-raw.json. ALL 6 can run simultaneously.",
+      "max_parallel_subagents": 6,
+      "estimated_duration_s": 120,
+      "actions": [
+        {
+          "id": "write-hero",
+          "name": "Write hero copy",
+          "owner": "deployer",
+          "input_deps": ["buyer-avatar.md"],
+          "output": "copy-hero.json",
+          "behavioral_spec": "Write exactly: 1 headline (max 12 words, formula: [pain] + [solution]), 1 subheadline (max 20 words), 1 CTA button text (max 4 words). Match the avatar's exact language from their comments.\n\n**BANNED WORDS:** Do NOT use any of these: game-changer, revolutionary, cutting-edge, innovative, leverage, utilize, seamless, comprehensive, robust, dynamic, empower, transform, elevate, next-level, best-in-class\n\n**REQUIRED STYLE:** Lead with OUTCOME (what buyer gets/experiences), not features. Use 'you' language. Short sentences. Specific numbers over vague claims.\n\n**EXAMPLE FORMAT:**\nBAD: 'This innovative product leverages cutting-edge technology'\nGOOD: 'You'll get 3x more compliments. Guaranteed or money back.'",
+          "gate_criteria": "copy-hero.json exists, has headline≤12 words, subheadline≤20 words, cta≤4 words. NO banned words detected. Every headline starts with benefit to buyer.",
+          "subagent_model": "minimax"
+        },
+        {
+          "id": "write-features",
+          "name": "Write features copy",
+          "owner": "deployer",
+          "input_deps": ["buyer-avatar.md", "competitor-analysis.json"],
+          "output": "copy-features.json",
+          "behavioral_spec": "Write exactly 3 features. Each: title (max 6 words), benefit statement (max 15 words), proof point. Use FIBS framework: Feature → Impact → Benefit → Social proof.\n\n**BANNED WORDS:** Do NOT use any of these: game-changer, revolutionary, cutting-edge, innovative, leverage, utilize, seamless, comprehensive, robust, dynamic, empower, transform, elevate, next-level, best-in-class\n\n**REQUIRED STYLE:** Lead with OUTCOME (what buyer gets/experiences), not features. Use 'you' language. Short sentences. Specific numbers over vague claims.\n\n**EXAMPLE FORMAT:**\nBAD: 'This innovative product leverages cutting-edge technology'\nGOOD: 'You'll get 3x more compliments. Guaranteed or money back.'",
+          "gate_criteria": "copy-features.json exists, has exactly 3 features, each with title+benefit+proof. NO banned words detected. Every feature title starts with benefit to buyer.",
+          "subagent_model": "minimax"
+        },
+        {
+          "id": "write-faq",
+          "name": "Write FAQ copy",
+          "owner": "deployer",
+          "input_deps": ["social-proof-raw.json"],
+          "output": "copy-faq.json",
+          "behavioral_spec": "From the top questions in social proof, write exactly 5 Q&A pairs. Question max 10 words. Answer max 30 words. First FAQ addresses price objection.\n\n**BANNED WORDS:** Do NOT use any of these: game-changer, revolutionary, cutting-edge, innovative, leverage, utilize, seamless, comprehensive, robust, dynamic, empower, transform, elevate, next-level, best-in-class\n\n**REQUIRED STYLE:** Lead with OUTCOME (what buyer gets/experiences), not features. Use 'you' language. Short sentences. Specific numbers over vague claims.\n\n**EXAMPLE FORMAT:**\nBAD: 'This innovative product leverages cutting-edge technology'\nGOOD: 'You'll get 3x more compliments. Guaranteed or money back.'",
+          "gate_criteria": "copy-faq.json exists, has exactly 5 Q&A pairs, first addresses price. NO banned words detected.",
+          "subagent_model": "minimax"
+        },
+        {
+          "id": "select-testimonials",
+          "name": "Select testimonials",
+          "owner": "deployer",
+          "input_deps": ["social-proof-raw.json"],
+          "output": "copy-testimonials.json",
+          "behavioral_spec": "Select exactly 5 comments as testimonials. Must include: 1 with specific result, 1 with emotional transformation, 1 addressing common objection, 2 general praise. Preserve exact wording.",
+          "gate_criteria": "copy-testimonials.json exists, has exactly 5 testimonials, categories covered",
+          "subagent_model": "minimax"
+        },
+        {
+          "id": "write-order-bump",
+          "name": "Write order bump",
+          "owner": "deployer",
+          "input_deps": ["buyer-avatar.md"],
+          "output": "copy-order-bump.json",
+          "behavioral_spec": "Write: bump title (max 8 words), price (must be ≤40% of main product), 1-line pitch (max 15 words). Choose complementary product that addresses secondary pain point.\n\n**BANNED WORDS:** Do NOT use any of these: game-changer, revolutionary, cutting-edge, innovative, leverage, utilize, seamless, comprehensive, robust, dynamic, empower, transform, elevate, next-level, best-in-class\n\n**REQUIRED STYLE:** Lead with OUTCOME (what buyer gets/experiences), not features. Use 'you' language. Short sentences. Specific numbers over vague claims.\n\n**EXAMPLE FORMAT:**\nBAD: 'This innovative product leverages cutting-edge technology'\nGOOD: 'You'll get 3x more compliments. Guaranteed or money back.'",
+          "gate_criteria": "copy-order-bump.json exists, title≤8 words, pitch≤15 words. NO banned words detected.",
+          "subagent_model": "minimax"
+        },
+        {
+          "id": "gen-testimonials",
+          "name": "Generate testimonial portraits",
+          "owner": "image-gen",
+          "input_deps": ["buyer-avatar.md"],
+          "output": "images/testimonial-*.webp",
+          "behavioral_spec": "Generate exactly 25 testimonial portraits. Each must be: different person, diverse demographics matching buyer avatar, natural expression. Use celebrity reference UUIDs from model-references/. Save as WebP.",
+          "gate_criteria": "25 testimonial-*.webp files exist, diverse demographics confirmed",
+          "subagent_model": "minimax"
+        }
+      ]
+    },
+    {
+      "id": "level-3",
+      "name": "Depends on Level 2 Outputs",
+      "description": "Config assembly. Needs ALL copy JSON files. Single action, but validate-market also runs here in parallel (it only needs level-0 + level-1 outputs).",
+      "max_parallel_subagents": 2,
+      "estimated_duration_s": 60,
+      "actions": [
+        {
+          "id": "validate-market",
+          "name": "Validate market proof",
+          "owner": "researcher",
+          "input_deps": ["competitor-analysis.json", "buyer-avatar.md", "social-proof-raw.json"],
+          "output": "market-proof-report.json",
+          "behavioral_spec": "Output JSON: {demand_score: 0-10, evidence: {pain_point_alignment, demand_volume, competition_gap}, verdict: PROCEED|REVIEW|REJECT}. Gate: demand_score >= 7 AND verdict != REJECT.",
+          "gate_criteria": "market-proof-report.json exists, score ≥7, gaps listed",
+          "subagent_model": "minimax"
+        },
+        {
+          "id": "apply-config",
+          "name": "Apply config",
+          "owner": "copywriter",
+          "input_deps": ["copy-hero.json", "copy-features.json", "copy-faq.json", "copy-testimonials.json", "copy-order-bump.json"],
+          "output": "product.config",
+          "behavioral_spec": "Map each copy artifact to config fields: HERO_HEADLINE, HERO_SUB, FEATURES array, FAQ array, TESTIMONIALS array, ORDER_BUMP_* fields. Preserve exact text — zero paraphrasing.",
+          "gate_criteria": "product.config exists, all 5 copy artifacts mapped, no paraphrasing detected",
+          "subagent_model": "minimax"
+        }
+      ]
+    },
+    {
+      "id": "level-4",
+      "name": "Config + Template Ready",
+      "description": "Validate config against template. Needs product.config + sections/*.html (template is pre-existing).",
+      "max_parallel_subagents": 1,
+      "estimated_duration_s": 30,
+      "actions": [
+        {
+          "id": "validate-config",
+          "name": "Validate config",
+          "owner": "copywriter",
+          "input_deps": ["product.config", "sections/*.html"],
+          "output": "config-validation.json",
+          "behavioral_spec": "Parse product.config as bash exports. For each {{VAR}}: check if VAR= is defined. Empty string ('') = populated. Gate: 100% defined variables.",
+          "fallback": "Variables with empty string values ('') count as POPULATED, not missing. Only flag truly undefined variables.",
+          "gate_criteria": "config-validation.json exists, pass rate = 100%, zero mismatches",
+          "subagent_model": "minimax"
+        }
+      ]
+    },
+    {
+      "id": "level-5",
+      "name": "Render HTML",
+      "description": "Render the final HTML. Needs validated config.",
+      "max_parallel_subagents": 1,
+      "estimated_duration_s": 30,
+      "actions": [
+        {
+          "id": "render-html",
+          "name": "Render HTML",
+          "owner": "copywriter",
+          "input_deps": ["product.config", "sections/*.html"],
+          "output": "index.html",
+          "behavioral_spec": "Concatenate sections in order. Replace all {{variables}} with config values. Verify: zero remaining {{ }} in output. File size >50KB. Output single self-contained HTML file.",
+          "gate_criteria": "index.html exists, file size >50KB, zero {{ }} remaining",
+          "subagent_model": "minimax"
+        }
+      ]
+    },
+    {
+      "id": "level-6",
+      "name": "Post-Build Validation",
+      "description": "Validate the rendered output + lint check. validate-output needs index.html. lint needs product.config + images/ (which are already done from levels 0-2). These run in PARALLEL.",
+      "max_parallel_subagents": 2,
+      "estimated_duration_s": 60,
+      "actions": [
+        {
+          "id": "validate-output",
+          "name": "Validate output",
+          "owner": "copywriter",
+          "input_deps": ["index.html"],
+          "output": "build-validation.json",
+          "behavioral_spec": "Check: no {{ }} remain, all images referenced exist, all sections present (count ≥15), page title set, meta tags present. Report any issues. Must pass to proceed.",
+          "gate_criteria": "build-validation.json exists, zero {{ }}, sections ≥15, meta tags present",
+          "subagent_model": "minimax"
+        },
+        {
+          "id": "lint",
+          "name": "Prebuild lint",
+          "owner": "builder",
+          "input_deps": ["product.config", "images/"],
+          "output": "qa/lint-report.json",
+          "behavioral_spec": "Run prebuild linter. Check: all config fields present, ≥6 product images, ≥25 testimonial images, prices are numbers, sections ≥20. Exit code 0 = pass.",
+          "gate_criteria": "lint-report.json exists, exit code 0, all checks pass",
+          "subagent_model": "minimax"
+        }
+      ]
+    },
+    {
+      "id": "level-7",
+      "name": "Static QA (needs rendered HTML)",
+      "description": "Static HTML QA. Needs index.html to exist.",
+      "max_parallel_subagents": 1,
+      "estimated_duration_s": 45,
+      "actions": [
+        {
+          "id": "static-qa",
+          "name": "Static QA",
+          "owner": "builder",
+          "input_deps": ["index.html"],
+          "output": "qa/static-qa-report.json",
+          "behavioral_spec": "Validate HTML structure: all sections render, no broken image refs, no {{ }}, pricing visible, CTA buttons present, FAQ interactive elements exist.",
+          "gate_criteria": "static-qa-report.json exists, all checks pass, zero broken refs",
+          "subagent_model": "minimax"
+        }
+      ]
+    },
+    {
+      "id": "level-8",
+      "name": "Deploy",
+      "description": "Deploy to Netlify. Needs validated HTML + netlify.toml (pre-existing template file).",
+      "max_parallel_subagents": 1,
+      "estimated_duration_s": 90,
+      "actions": [
+        {
+          "id": "netlify-deploy",
+          "name": "Deploy to Netlify",
+          "owner": "qa-agent",
+          "input_deps": ["index.html", "netlify.toml"],
+          "output": "deployed_url",
+          "behavioral_spec": "Run netlify deploy --prod. Capture deploy URL. Verify HTTP 200 on deployed URL within 60s. Report URL.",
+          "retry_policy": {"max_attempts": 3, "backoff": "exponential", "skip_on_failure": false, "use_fallback_after": 2},
+          "gate_criteria": "deployed_url returned, HTTP 200 on deployed URL",
+          "subagent_model": "minimax"
+        }
+      ]
+    },
+    {
+      "id": "level-9",
+      "name": "Live Verification",
+      "description": "Post-deploy checks. Both need the deployed URL. Can run in parallel with each other.",
+      "max_parallel_subagents": 2,
+      "estimated_duration_s": 120,
+      "actions": [
+        {
+          "id": "live-audit",
+          "name": "Live audit",
+          "owner": "builder",
+          "input_deps": ["deployed_url"],
+          "output": "qa/live-audit-report.json",
+          "behavioral_spec": "Curl the live site. Verify: HTTP 200, all sections present, pricing visible, no broken assets. Compare section count against static QA.",
+          "retry_policy": {"max_attempts": 3, "backoff": "exponential", "skip_on_failure": false, "use_fallback_after": 2},
+          "gate_criteria": "live-audit-report.json exists, HTTP 200, section count matches static QA",
+          "subagent_model": "minimax"
+        },
+        {
+          "id": "video-verify",
+          "name": "Video verify",
+          "owner": "builder",
+          "input_deps": ["deployed_url"],
+          "output": "qa/video-verify-report.json",
+          "behavioral_spec": "Record full walkthrough. Check: page load <3s, all prices visible, FAQ interactive, scroll completes, no console errors. Produce .webm video + section screenshots.",
+          "retry_policy": {"max_attempts": 3, "backoff": "exponential", "skip_on_failure": false, "use_fallback_after": 2},
+          "gate_criteria": "video-verify-report.json exists, .webm video produced, load time <3s",
+          "subagent_model": "minimax"
+        },
+        {
+          "id": "dns-verify",
+          "name": "DNS verify",
+          "owner": "qa-agent",
+          "input_deps": ["deployed_url"],
+          "output": "qa/dns-verify.json",
+          "behavioral_spec": "Verify: site loads, no redirect loops, HTTPS valid, response time <3s.",
+          "retry_policy": {"max_attempts": 3, "backoff": "exponential", "skip_on_failure": false, "use_fallback_after": 2},
+          "gate_criteria": "dns-verify.json exists, HTTPS valid, response <3s",
+          "subagent_model": "minimax"
+        }
+      ]
+    }
+  ],
+  "critical_path": [
+    "scrape-social",
+    "build-avatar",
+    "write-hero",
+    "apply-config",
+    "validate-config",
+    "render-html",
+    "validate-output",
+    "static-qa",
+    "netlify-deploy",
+    "live-audit"
+  ],
+  "critical_path_length": 10,
+  "total_actions": 23,
+  "total_levels": 10,
+  "parallelism_factor": 2.3,
+  "max_simultaneous_subagents": 6,
+  "sequential_time_estimate_s": 705,
+  "parallel_time_estimate_s": 330,
+  "speedup_ratio": 2.14,
+  "key_insights": [
+    "Images start at LEVEL 0 — product shots need ZERO copy data. Only testimonial portraits need buyer-avatar.md.",
+    "All 5 copy actions run simultaneously at LEVEL 2 — none depend on each other.",
+    "validate-market runs at LEVEL 3 in parallel with apply-config — it doesn't need copy outputs.",
+    "lint runs at LEVEL 6 in parallel with validate-output — lint checks config+images, not HTML.",
+    "Browser QA is intentionally excluded from auto-pipeline — it requires a local server and is a manual gate.",
+    "All 3 live verification actions (live-audit, video-verify, dns-verify) run in parallel at LEVEL 9."
+  ],
+  "gate_rules": [
+    "Each atomic action has exactly ONE gate: its output artifact exists and validates.",
+    "An action launches the INSTANT all its input_deps artifacts exist — no waiting for 'phase completion'.",
+    "Failed gates halt downstream dependents. Fix the artifact, re-validate, then unblock.",
+    "No 'partial pass' — each gate is binary."
+  ],
+  "streaming_notes": {
+    "description": "Unlike phase-based execution, levels are NOT sequential barriers. An action in level-N can launch as soon as its specific deps are ready, even if other level-(N-1) actions are still running.",
+    "example": "build-avatar (level 1) launches immediately when social-proof-raw.json exists. It does NOT wait for fetch-competitor (also level 0) to finish."
+  }
+}

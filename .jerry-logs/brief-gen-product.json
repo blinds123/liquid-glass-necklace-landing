@@ -1,0 +1,30 @@
+{
+  "action_id": "gen-product",
+  "action_name": "Generate product images",
+  "level": "level-0",
+  "owner": "image-gen",
+  "subagent_model": "minimax",
+  "behavioral_spec": "Generate exactly 6 product images. Spec: photorealistic, clean background, product-focused. Use Runware FLUX. Save as WebP, min 800x800px.",
+  "input_deps": [
+    "product_info",
+    "IMAGE-MAP.md"
+  ],
+  "input_paths": [
+    {
+      "type": "context",
+      "name": "product_info"
+    },
+    {
+      "type": "file",
+      "name": "IMAGE-MAP.md",
+      "path": "/Users/nelsonchan/Desktop/jerry-template/IMAGE-MAP.md"
+    }
+  ],
+  "output": "images/product-*.webp",
+  "output_path": "/Users/nelsonchan/Desktop/jerry-template/images/product-*.webp",
+  "gate_criteria": "6 product-*.webp files exist, each \u2265800x800px",
+  "context": {
+    "product_name": "test-product"
+  },
+  "instructions": "You are executing action 'gen-product' in Jerry's parallel workflow.\nProduct: test-product\n\nBEHAVIORAL SPEC:\nGenerate exactly 6 product images. Spec: photorealistic, clean background, product-focused. Use Runware FLUX. Save as WebP, min 800x800px.\n\n1. Read the input files listed in input_paths.\n2. Execute the behavioral spec EXACTLY as written.\n3. Write your output to: /Users/nelsonchan/Desktop/jerry-template/images/product-*.webp\n4. Do NOT produce additional files. Do NOT paraphrase.\n5. Report completion with evidence (file paths, content samples).\n\nReturn a JSON report: {\"action_id\": \"gen-product\", \"status\": \"pass|fail\", \"output_path\": \"/Users/nelsonchan/Desktop/jerry-template/images/product-*.webp\", \"evidence\": {}, \"errors\": []}"
+}

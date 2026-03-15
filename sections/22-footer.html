@@ -1,0 +1,91 @@
+<footer class="footer-section" style="background:#1a1a1a; color:#ccc; padding:3rem 1.5rem 2rem; margin-top:2rem;">
+  <style>
+    .footer-section { font-family: inherit; }
+    .footer-inner { max-width: 1200px; margin: 0 auto; }
+    .footer-top { display: flex; flex-wrap: wrap; gap: 2rem; justify-content: space-between; align-items: flex-start; margin-bottom: 2rem; padding-bottom: 2rem; border-bottom: 1px solid #333; }
+    .footer-brand { flex: 0 0 auto; }
+    .footer-brand-logo { font-size: 1.4rem; font-weight: bold; color: #fff; text-decoration: none; }
+    .footer-brand-tagline { margin-top: 0.5rem; font-size: 0.85rem; color: #999; max-width: 220px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 2rem; }
+    .footer-links-group h4 { color: #fff; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; margin: 0 0 0.75rem; }
+    .footer-links-group ul { list-style: none; padding: 0; margin: 0; }
+    .footer-links-group ul li { margin-bottom: 0.4rem; }
+    .footer-links-group ul li a { color: #999; text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+    .footer-links-group ul li a:hover { color: #fff; }
+    .footer-guarantee { display: flex; align-items: center; gap: 0.75rem; background: #2a2a2a; border-radius: 8px; padding: 1rem 1.25rem; }
+    .footer-guarantee-icon { font-size: 1.8rem; flex-shrink: 0; }
+    .footer-guarantee-text { font-size: 0.82rem; line-height: 1.4; color: #bbb; }
+    .footer-guarantee-text strong { color: #fff; display: block; margin-bottom: 0.2rem; }
+    .footer-bottom { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; align-items: center; }
+    .footer-legal { font-size: 0.78rem; color: #666; }
+    .footer-legal a { color: #666; text-decoration: none; }
+    .footer-legal a:hover { color: #999; }
+    .footer-payment-icons { display: flex; gap: 0.5rem; align-items: center; }
+    .footer-payment-icons span { background: #2a2a2a; border-radius: 4px; padding: 0.2rem 0.5rem; font-size: 0.7rem; color: #999; border: 1px solid #333; }
+    @media (max-width: 768px) {
+      .footer-top { flex-direction: column; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="/" class="footer-brand-logo">{{BRAND_LOGO_HTML}}</a>
+        <p class="footer-brand-tagline">{{TAGLINE}}</p>
+        <div class="footer-guarantee" style="margin-top:1rem;">
+          <div class="footer-guarantee-icon">🛡️</div>
+          <div class="footer-guarantee-text">
+            <strong>{{GUARANTEE_NAME}}</strong>
+            {{GUARANTEE_CONDITION}}
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <div class="footer-links-group">
+          <h4>Shop</h4>
+          <ul>
+            <li><a href="{{PRODUCT_URL}}">{{PRODUCT_NAME}}</a></li>
+            <li><a href="{{SHOP_URL}}">All Products</a></li>
+            <li><a href="{{SHOP_URL}}">Best Sellers</a></li>
+          </ul>
+        </div>
+        <div class="footer-links-group">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="{{ACCOUNT_URL}}">My Account</a></li>
+            <li><a href="{{SHOP_URL}}/pages/contact">Contact Us</a></li>
+            <li><a href="{{SHOP_URL}}/pages/faq">FAQ</a></li>
+            <li><a href="{{SHOP_URL}}/pages/returns">Returns</a></li>
+          </ul>
+        </div>
+        <div class="footer-links-group">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="{{SHOP_URL}}/pages/about">About Us</a></li>
+            <li><a href="{{SHOP_URL}}/pages/shipping">Shipping Info</a></li>
+            <li><a href="{{SHOP_URL}}/blogs/news">Blog</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-legal">
+        &copy; <script>document.write(new Date().getFullYear())</script> {{BRAND_NAME}}. All rights reserved. &nbsp;|&nbsp;
+        <a href="{{SHOP_URL}}/policies/privacy-policy">Privacy Policy</a> &nbsp;|&nbsp;
+        <a href="{{SHOP_URL}}/policies/terms-of-service">Terms of Service</a> &nbsp;|&nbsp;
+        <a href="{{SHOP_URL}}/policies/refund-policy">Refund Policy</a>
+      </div>
+      <div class="footer-payment-icons">
+        <span>VISA</span>
+        <span>MC</span>
+        <span>AMEX</span>
+        <span>PayPal</span>
+        <span>Apple Pay</span>
+        <span>Shop Pay</span>
+      </div>
+    </div>
+  </div>
+</footer>

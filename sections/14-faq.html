@@ -1,0 +1,483 @@
+<!-- FAQ ACCORDION — Editorial, lime accent on open, forced dark text, CSS grid collapse, one-at-a-time -->
+<section id="faq-section-teddy" class="shopify-section section">
+
+  <style>
+    /* ── Scoped entirely to #faq-section-teddy ── */
+
+    #faq-section-teddy {
+      box-sizing: border-box;
+    }
+
+    #faq-section-teddy *,
+    #faq-section-teddy *::before,
+    #faq-section-teddy *::after {
+      box-sizing: inherit;
+    }
+
+    /* ── Section shell ── */
+    #faq-section-teddy .faq-shell {
+      background: #fff;
+      padding: 72px 24px 80px;
+    }
+
+    /* ── Page-width constraint ── */
+    #faq-section-teddy .faq-inner {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    /* ── Heading block ── */
+    #faq-section-teddy .faq-heading-wrap {
+      text-align: center;
+      margin-bottom: 52px;
+    }
+
+    /* FAQ FIX: Make accordion content visible when open */
+    #faq-section-teddy .accordion__details[open] .accordion__content-wrapper {
+      grid-template-rows: 1fr;
+    }
+    #faq-section-teddy .accordion__details[open] .accordion__content {
+      opacity: 1 !important;
+      visibility: visible !important;
+    }
+    #faq-section-teddy .accordion__content p {
+      color: #111111 !important;
+    }
+
+    #faq-section-teddy .faq-eyebrow {
+      display: block;
+      font-family: 'Poppins', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #000 !important;
+      margin-bottom: 10px;
+    }
+
+    #faq-section-teddy .faq-heading {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(26px, 5vw, 40px);
+      font-weight: 800;
+      line-height: 1.15;
+      color: #111111 !important;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* ── Accordion list ── */
+    #faq-section-teddy .faq-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    /* ── Individual accordion item ── */
+    #faq-section-teddy .faq-item {
+      border-bottom: 1px solid #e8e8e8;
+    }
+
+    #faq-section-teddy .faq-item:first-child {
+      border-top: 1px solid #e8e8e8;
+    }
+
+    /* ── Native <details> reset ── */
+    #faq-section-teddy details {
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Remove default disclosure triangle in every browser */
+    #faq-section-teddy details > summary {
+      list-style: none;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      outline: none;
+    }
+
+    #faq-section-teddy details > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    /* ── Summary row ── */
+    #faq-section-teddy .faq-summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 22px 0;
+      user-select: none;
+    }
+
+    /* ── Question text ── */
+    #faq-section-teddy .faq-question {
+      font-family: 'Poppins', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.4;
+      color: #111111 !important;
+      margin: 0;
+      flex: 1;
+      transition: color 0.2s ease;
+    }
+
+    /* Lime accent on open question */
+    #faq-section-teddy details.open .faq-question {
+      color: #000 !important;
+    }
+
+    /* ── Icon button (the +/× toggle) ── */
+    #faq-section-teddy .faq-icon {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #f3f3f3;
+      border: 1.5px solid transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.3s ease;
+    }
+
+    /* Open state: lime fill, rotate 45deg so + becomes × */
+    #faq-section-teddy details.open .faq-icon {
+      background: #e5ff00;
+      border-color: #e5ff00;
+      transform: rotate(45deg);
+    }
+
+    #faq-section-teddy .faq-icon svg {
+      width: 12px;
+      height: 12px;
+      display: block;
+      fill: none;
+      stroke: #111;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+    }
+
+    /* ── Left lime bar on open item ── */
+    #faq-section-teddy .faq-item {
+      position: relative;
+      padding-left: 0;
+      transition: padding-left 0.25s ease;
+    }
+
+    #faq-section-teddy .faq-item::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      border-radius: 2px;
+      background: #e5ff00;
+      opacity: 0;
+      transform: scaleY(0.4);
+      transform-origin: top;
+      transition: opacity 0.25s ease, transform 0.3s ease;
+    }
+
+    #faq-section-teddy .faq-item.item-open::before {
+      opacity: 1;
+      transform: scaleY(1);
+    }
+
+    #faq-section-teddy .faq-item.item-open {
+      padding-left: 16px;
+    }
+
+    /* ── Content wrapper — CSS grid collapse trick ── */
+    /* Reason: grid-template-rows: 0fr → 1fr animates height without JS measuring */
+    #faq-section-teddy .faq-content-wrap {
+      display: grid;
+      grid-template-rows: 0fr;
+      overflow: hidden;
+      transition: grid-template-rows 0.32s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    #faq-section-teddy details.open .faq-content-wrap {
+      grid-template-rows: 1fr;
+    }
+
+    /* Required: inner div must have min-height: 0 for the 0fr trick to work */
+    #faq-section-teddy .faq-content-inner {
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    /* ── Answer text ── */
+    #faq-section-teddy .faq-answer {
+      font-family: 'Poppins', sans-serif;
+      font-size: 15px;
+      font-weight: 400;
+      line-height: 1.7;
+      color: #111111 !important;
+      margin: 0;
+      padding: 0 0 24px;
+    }
+
+    /* Force dark color on ALL child elements regardless of theme color schemes */
+    #faq-section-teddy .faq-answer *,
+    #faq-section-teddy .faq-answer p,
+    #faq-section-teddy .faq-answer span,
+    #faq-section-teddy .faq-answer a,
+    #faq-section-teddy .faq-answer li {
+      color: #111111 !important;
+    }
+
+    #faq-section-teddy .faq-answer a {
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    /* ── Desktop refinements ── */
+    @media screen and (min-width: 750px) {
+      #faq-section-teddy .faq-shell {
+        padding: 88px 24px 96px;
+      }
+
+      #faq-section-teddy .faq-question {
+        font-size: 17px;
+      }
+
+      #faq-section-teddy .faq-answer {
+        font-size: 15px;
+      }
+
+      #faq-section-teddy .faq-summary {
+        padding: 26px 0;
+      }
+    }
+  </style>
+
+  <!-- FAQ ACCORDION - Native details/summary CSS (global override) -->
+  <style>
+    /* FAQ ACCORDION - Native details/summary CSS */
+    details[open] .faq-content-wrap {
+      grid-template-rows: 1fr;
+    }
+
+    .faq-content-wrap {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.3s ease;
+      overflow: hidden;
+    }
+
+    .faq-content-wrap > .faq-content {
+      min-height: 0;
+    }
+
+    details[open] .faq-icon {
+      transform: rotate(180deg);
+    }
+
+    .faq-icon {
+      transition: transform 0.3s ease;
+    }
+
+    /* FAQ TEXT VISIBILITY - Force dark on light */
+    #faq-section-teddy .faq-answer,
+    #faq-section-teddy .faq-answer p,
+    #faq-section-teddy .faq-answer span,
+    #faq-section-teddy .faq-answer li,
+    #faq-section-teddy .faq-answer a {
+      color: #111111 !important;
+      background-color: transparent !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+      display: block !important;
+    }
+
+    #faq-section-teddy .faq-question {
+      color: #111111 !important;
+    }
+
+    #faq-section-teddy .faq-content-wrap {
+      background-color: transparent !important;
+    }
+  </style>
+
+  <div class="faq-shell">
+    <div class="faq-inner">
+
+      <!-- Heading -->
+      <div class="faq-heading-wrap">
+        <span class="faq-eyebrow">Got Questions?</span>
+        <h2 class="faq-heading">{{FAQ_HEADING}}</h2>
+      </div>
+
+      <!-- Accordion list -->
+      <ul class="faq-list" id="faq-list-teddy">
+
+        <!-- Item 1 -->
+        <li class="faq-item">
+          <details class="accordion__details">
+            <summary class="faq-summary accordion__summary">
+              <h3 class="faq-question accordion__title">{{FAQ_QUESTION_1}}</h3>
+              <span class="faq-icon" aria-hidden="true">
+                <svg viewBox="0 0 12 12">
+                  <line x1="6" y1="1" x2="6" y2="11"/>
+                  <line x1="1" y1="6" x2="11" y2="6"/>
+                </svg>
+              </span>
+            </summary>
+            <div class="faq-content-wrap accordion__content-wrapper">
+              <div class="faq-content-inner accordion__content rte">
+                <p class="faq-answer">{{FAQ_ANSWER_1}}</p>
+              </div>
+            </div>
+          </details>
+        </li>
+
+        <!-- Item 2 -->
+        <li class="faq-item">
+          <details class="accordion__details">
+            <summary class="faq-summary accordion__summary">
+              <h3 class="faq-question accordion__title">{{FAQ_QUESTION_2}}</h3>
+              <span class="faq-icon" aria-hidden="true">
+                <svg viewBox="0 0 12 12">
+                  <line x1="6" y1="1" x2="6" y2="11"/>
+                  <line x1="1" y1="6" x2="11" y2="6"/>
+                </svg>
+              </span>
+            </summary>
+            <div class="faq-content-wrap accordion__content-wrapper">
+              <div class="faq-content-inner accordion__content rte">
+                <p class="faq-answer">{{FAQ_ANSWER_2}}</p>
+              </div>
+            </div>
+          </details>
+        </li>
+
+        <!-- Item 3 -->
+        <li class="faq-item">
+          <details class="accordion__details">
+            <summary class="faq-summary accordion__summary">
+              <h3 class="faq-question accordion__title">{{FAQ_QUESTION_3}}</h3>
+              <span class="faq-icon" aria-hidden="true">
+                <svg viewBox="0 0 12 12">
+                  <line x1="6" y1="1" x2="6" y2="11"/>
+                  <line x1="1" y1="6" x2="11" y2="6"/>
+                </svg>
+              </span>
+            </summary>
+            <div class="faq-content-wrap accordion__content-wrapper">
+              <div class="faq-content-inner accordion__content rte">
+                <p class="faq-answer">{{FAQ_ANSWER_3}}</p>
+              </div>
+            </div>
+          </details>
+        </li>
+
+        <!-- Item 4 -->
+        <li class="faq-item">
+          <details class="accordion__details">
+            <summary class="faq-summary accordion__summary">
+              <h3 class="faq-question accordion__title">{{FAQ_QUESTION_4}}</h3>
+              <span class="faq-icon" aria-hidden="true">
+                <svg viewBox="0 0 12 12">
+                  <line x1="6" y1="1" x2="6" y2="11"/>
+                  <line x1="1" y1="6" x2="11" y2="6"/>
+                </svg>
+              </span>
+            </summary>
+            <div class="faq-content-wrap accordion__content-wrapper">
+              <div class="faq-content-inner accordion__content rte">
+                <p class="faq-answer">{{FAQ_ANSWER_4}}</p>
+              </div>
+            </div>
+          </details>
+        </li>
+
+        <!-- Item 5 -->
+        <li class="faq-item">
+          <details class="accordion__details">
+            <summary class="faq-summary accordion__summary">
+              <h3 class="faq-question accordion__title">{{FAQ_QUESTION_5}}</h3>
+              <span class="faq-icon" aria-hidden="true">
+                <svg viewBox="0 0 12 12">
+                  <line x1="6" y1="1" x2="6" y2="11"/>
+                  <line x1="1" y1="6" x2="11" y2="6"/>
+                </svg>
+              </span>
+            </summary>
+            <div class="faq-content-wrap accordion__content-wrapper">
+              <div class="faq-content-inner accordion__content rte">
+                <p class="faq-answer">{{FAQ_ANSWER_5}}</p>
+              </div>
+            </div>
+          </details>
+        </li>
+
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      /**
+       * FAQ accordion controller.
+       *
+       * Strategy:
+       * - We fully hijack <details>/<summary> native toggle so we control timing.
+       * - e.preventDefault() stops the browser from opening/closing the <details>.
+       * - We manage open state via .open class on <details> and .item-open on <li>.
+       * - CSS grid-template-rows: 0fr ↔ 1fr handles height animation without JS measuring.
+       * - One-at-a-time: opening any item collapses all siblings first.
+       */
+      function initFaq() {
+        var list = document.getElementById('faq-list-teddy');
+        if (!list) return;
+
+        var summaries = list.querySelectorAll('.accordion__summary');
+
+        summaries.forEach(function (summary) {
+          summary.addEventListener('click', function (e) {
+            // Prevent native <details> toggle — we fully control it
+            e.preventDefault();
+
+            var details = summary.closest('.accordion__details');
+            var item    = summary.closest('.faq-item');
+            if (!details) return;
+
+            var isOpen = details.classList.contains('open');
+
+            // Close all sibling accordions (one-at-a-time pattern)
+            list.querySelectorAll('.accordion__details.open').forEach(function (other) {
+              if (other !== details) {
+                other.classList.remove('open');
+                other.removeAttribute('open');
+                var otherItem = other.closest('.faq-item');
+                if (otherItem) otherItem.classList.remove('item-open');
+              }
+            });
+
+            // Toggle this item
+            if (isOpen) {
+              details.classList.remove('open');
+              details.removeAttribute('open');
+              if (item) item.classList.remove('item-open');
+            } else {
+              details.classList.add('open');
+              details.setAttribute('open', '');
+              if (item) item.classList.add('item-open');
+            }
+          });
+        });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initFaq);
+      } else {
+        initFaq();
+      }
+    })();
+  </script>
+
+</section>

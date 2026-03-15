@@ -1,0 +1,34 @@
+{
+  "product_name": "test-product",
+  "competition_url": "",
+  "product_keywords": "",
+  "started_at": "2026-03-15T03:43:35Z",
+  "status": "in_progress",
+  "deployed_url": "",
+  "levels": {
+    "level-0": {
+      "actions": {
+        "fetch-competitor": {
+          "status": "pass",
+          "detail": "{\"action_id\": \"fetch-competitor\", \"passed\": true, \"detail\": \"Output validated\"}",
+          "timestamp": "2026-03-15T03:54:41Z"
+        },
+        "scrape-social": {
+          "status": "pass",
+          "detail": "{\"action_id\": \"scrape-social\", \"passed\": true, \"detail\": \"Output validated\"}",
+          "timestamp": "2026-03-15T03:54:41Z"
+        },
+        "gen-product": {
+          "status": "running",
+          "detail": "",
+          "timestamp": "2026-03-15T03:53:16Z"
+        },
+        "gen-context": {
+          "status": "running",
+          "detail": "",
+          "timestamp": "2026-03-15T03:53:17Z"
+        }
+      }
+    }
+  }
+}
